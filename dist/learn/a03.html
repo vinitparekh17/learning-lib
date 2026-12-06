@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f7f1">
+<meta name="color-scheme" content="light dark">
 <title>A03 — Retrieval, external knowledge, and provenance | SDE Foundations</title>
 <link rel="icon" href="/assets/mark.png" type="image/png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/catalog.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -18,10 +19,13 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
+<div class="theme-setting" hidden><label for="theme-choice">Theme</label>
+<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</div>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -44,37 +48,37 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Title</td>
 <td>Retrieval, external knowledge, and provenance</td>
 </tr>
-<tr class="even">
+<tr>
 <td>ID / revision / date</td>
 <td>A03 · 1.0 · 2026-11-10</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Prerequisites</td>
 <td>S02 versioned evidence, A01 evaluation boundaries, A02 attention; S06 authority bridge below</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Capability developed</td>
 <td>Locate a failed evidence-to-answer stage and defend what a citation actually establishes</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Source-check status</td>
 <td>R15 arXiv v4 methods and experimental setup inspected; R11 mediation passage rechecked</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Experiment status</td>
 <td>Constructed corpus, fixed scores and executed finite checks; no live retriever, language model or semantic verifier evaluated</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Companion</td>
 <td><a href="/answers/a03.html">Hints, worked answers and checks</a></td>
 </tr>
@@ -89,7 +93,7 @@
 <p>All metadata, scores and times in this case are invented. Time is measured in arbitrary units. Revision 2 was published at t=5, revision 3 at t=15. The query arrives at t=20. An authoritative head lookup selects revision 3; this is a system fact, not a conclusion inferred from similarity scores. Current read permission allows tenant A’s D17 only.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Passage</th>
 <th>Tenant / document / revision</th>
 <th>Content fixture</th>
@@ -97,25 +101,25 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>old</td>
 <td>A / D17 / 2</td>
 <td>Delivery reference X</td>
 <td style="text-align: right;">97</td>
 </tr>
-<tr class="even">
+<tr>
 <td>other</td>
 <td>B / D17 / 3</td>
 <td>Delivery reference Z</td>
 <td style="text-align: right;">95</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>note</td>
 <td>A / D17 / 3</td>
 <td>Review notes; no delivery reference</td>
 <td style="text-align: right;">93</td>
 </tr>
-<tr class="even">
+<tr>
 <td>new</td>
 <td>A / D17 / 3</td>
 <td>Delivery reference Y</td>
@@ -144,34 +148,34 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Controlled failure</th>
 <th>Observation to inspect</th>
 <th>Repair candidate and remaining limit</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Correct evidence missing</td>
 <td>Authoritative revision manifest expects the delivery fact, but the indexed corpus lacks <code>new</code></td>
 <td>Repair ingestion/index publication; a larger k cannot recover absent content</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Present but not retrieved</td>
 <td><code>new</code> exists and is eligible, but top-1 is <code>note</code></td>
 <td>Examine query/ranker/index approximation; top-2 repairs this fixture only</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Retrieved but dropped</td>
 <td>Candidate IDs include <code>new</code>; delivered context contains only <code>note</code></td>
 <td>Repair selection/truncation; log the actual context, not merely retrieval results</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Retrieved and supplied but ignored</td>
 <td>Context contains <code>new</code>; answer says X without valid current support</td>
 <td>Evaluate answer construction, contradictory memory and abstention; retriever recall is already adequate</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Cited without support</td>
 <td>Answer says “Payment is settled” and cites <code>new</code></td>
 <td>Resolve the citation and compare the claim with its passage; a delivery reference says nothing about settlement</td>
@@ -200,9 +204,9 @@
 <h2 id="what-the-original-rag-paper-contributes">What the original RAG paper contributes</h2>
 <p>R15 combines a DPR-based retriever, a dense Wikipedia index and a BART generator. Its RAG-Sequence formulation marginalizes one latent passage across an output sequence; RAG-Token marginalizes passages at each output-token step over the retrieved set. During fine-tuning it updates the query encoder and generator while keeping the document encoder/index fixed. These are specific mechanisms, not a definition of every later retrieval pipeline. Inspect §2.1–2.4, pp. 3–4; §3, p. 4 states the corpus setup.</p>
 <p>An original two-passage calculation makes the distinction concrete. Let retrieval weights be 0.6 and 0.4. For a fixed two-token target and its fixed prefix, let conditional token probabilities be (0.8,0.5) under passage 1 and (0.2,0.9) under passage 2. With these hypothetical normalized weights:</p>
-<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>s</mi><mi>e</mi><mi>q</mi><mi>u</mi><mi>e</mi><mi>n</mi><mi>c</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>0.6</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>0.4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.9</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.312</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>s</mi><mi>e</mi><mi>q</mi><mi>u</mi><mi>e</mi><mi>n</mi><mi>c</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>0.6</mn><mo stretchy="false" form="prefix">(</mo><mn>0.8</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>0.5</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.4</mn><mo stretchy="false" form="prefix">(</mo><mn>0.2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>0.9</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.312</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
 P_{sequence}=0.6(0.8)(0.5)+0.4(0.2)(0.9)=0.312,
-</annotation></semantics></math> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>t</mi><mi>o</mi><mi>k</mi><mi>e</mi><mi>n</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0.6</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>0.4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mn>0.6</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>0.4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.9</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mn>0.3696</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+</annotation></semantics></math> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>t</mi><mi>o</mi><mi>k</mi><mi>e</mi><mi>n</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>0.6</mn><mo stretchy="false" form="prefix">(</mo><mn>0.8</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.4</mn><mo stretchy="false" form="prefix">(</mo><mn>0.2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">[</mo><mn>0.6</mn><mo stretchy="false" form="prefix">(</mo><mn>0.5</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.4</mn><mo stretchy="false" form="prefix">(</mo><mn>0.9</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>0.3696</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
 P_{token}=[0.6(0.8)+0.4(0.2)]\,[0.6(0.5)+0.4(0.9)]=0.3696.
 </annotation></semantics></math></p>
 <p>The second expression includes cross-passage contributions between token positions. It does not require fetching a new corpus on each step. Neither number is a probability that the answer is true or a permission decision. The paper’s model is not implemented by our deterministic field selector, and our fixture does not reproduce its experiments.</p>
@@ -228,29 +232,29 @@ P_{token}=[0.6(0.8)+0.4(0.2)]\,[0.6(0.5)+0.4(0.9)]=0.3696.
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Basis</th>
 <th>Inspected locator</th>
 <th>Use and boundary</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>R15, Lewis et al., 2020; arXiv v4 dated 2021-04-12</td>
 <td><a href="https://arxiv.org/pdf/2005.11401v4">Versioned paper</a>, Figure 1 p. 2, §§2.1–2.4 pp. 3–4, §3 opening p. 4</td>
 <td>Concrete retriever/generator model and experimental corpus scope; no performance result adopted</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R11, Saltzer and Schroeder, 1975</td>
 <td><a href="https://web.mit.edu/saltzer/www/publications/protection/Basic.html">Basic Principles</a>, §I.A.3 c, Complete mediation</td>
 <td>Access checks and updating cached decisions; our disclosure protocol is an application design</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Earlier packs</td>
 <td>S02 evidence identity; S06 authority; A01 evaluation; A02 attention limits</td>
 <td>Continuity, not fresh deployment validation</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Original synthesis</td>
 <td>Corpus, fixed scores, failure cases, two-passage calculation, stage accounting and companion checks</td>
 <td>Constructed values and explicit assumptions, not measured model behavior</td>
@@ -268,7 +272,7 @@ P_{token}=[0.6(0.8)+0.4(0.2)]\,[0.6(0.5)+0.4(0.9)]=0.3696.
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

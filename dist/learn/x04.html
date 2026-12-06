@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f7f1">
+<meta name="color-scheme" content="light dark">
 <title>X04 — Information gain and choosing the next experiment | SDE Foundations</title>
 <link rel="icon" href="/assets/mark.png" type="image/png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/catalog.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -18,10 +19,13 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
+<div class="theme-setting" hidden><label for="theme-choice">Theme</label>
+<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</div>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -44,29 +48,29 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID / revision / date</td>
 <td>X04 · 1.0 · 21 November 2026</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Prerequisites</td>
 <td>F02 base rates, F03 measurement and B01 customer evidence</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Capability developed</td>
 <td>Choose the next measurement by how well its possible outcomes distinguish live explanations and improve the next decision.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Evidence</td>
 <td>XR07–XR09. Primary passages and scope below.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Experiment</td>
 <td>Bayesian updates, entropy, decision value and cost checks in the <a href="/answers/x04.html">worked companion</a>.</td>
 </tr>
@@ -76,12 +80,12 @@
 <p>An AI retrieval system’s supported-answer rate falls from 78% to 62%. A dashboard confirms the fall precisely. That measurement establishes the symptom, but it does not identify whether the retriever stopped finding evidence, the generator stopped using available evidence, or the evaluation labels changed. If all three explanations predicted the same dashboard result, repeating it teaches little.</p>
 <p>The next experiment should have outcomes that the competing explanations predict differently. Write the hypotheses and predicted outcomes before collecting more data. This prevents an attractive result from rewriting the question after the fact.</p>
 <p>For a discrete set of hypotheses with probabilities <code>p(h)</code>, uncertainty in bits is</p>
-<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><munder><mo>∑</mo><mi>h</mi></munder><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mo>log</mo><mn>2</mn></msub><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><munder><mo>∑</mo><mi>h</mi></munder><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
 H(H)=-\sum_h p(h)\log_2 p(h).
 </annotation></semantics></math></p>
 <p>Shannon introduced this entropy as a measure of choice under a probability distribution. With base two, the units are bits. The maximum for two possibilities occurs when both are equally likely; certainty has zero entropy. <a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf">Shannon 1948, part I, §§1 and 6</a></p>
 <p>An experiment <code>E</code> can produce outcomes <code>y</code>. Its expected information gain is the prior entropy minus the expected posterior entropy:</p>
-<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>EIG</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><munder><mo>∑</mo><mi>y</mi></munder><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo>∣</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">EIG</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><munder><mo>∑</mo><mi>y</mi></munder><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo>∣</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \operatorname{EIG}(E)=H(H)-\sum_y p(y)H(H\mid y).
 </annotation></semantics></math></p>
 <p>Lindley applied Shannon’s measure to experiments by comparing knowledge before and after an observation, then averaging over possible observations. He also distinguished experiments intended to gain knowledge from decision problems involving losses. <a href="https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-27/issue-4/On-a-Measure-of-the-Information-Provided-by-an-Experiment/10.1214/aoms/1177728069.full">Lindley 1956, pp. 986–990, especially definitions 1–2</a></p>
@@ -89,24 +93,24 @@ H(H)=-\sum_h p(h)\log_2 p(h).
 <p>Use this invented incident model:</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Hypothesis</th>
 <th style="text-align: right;">Prior</th>
 <th>Meaning</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>R</code></td>
 <td style="text-align: right;">0.50</td>
 <td>Retrieved evidence is missing or wrong</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>G</code></td>
 <td style="text-align: right;">0.30</td>
 <td>Evidence is present but generation or prompting fails</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>L</code></td>
 <td style="text-align: right;">0.20</td>
 <td>The evaluation labels or scoring pipeline drifted</td>
@@ -124,7 +128,7 @@ H(H)=-\sum_h p(h)\log_2 p(h).
 <col style="width: 18%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Candidate</th>
 <th>Positive outcome</th>
 <th style="text-align: right;"><code>P(+|R)</code></th>
@@ -134,7 +138,7 @@ H(H)=-\sum_h p(h)\log_2 p(h).
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>A · inspect evidence on sampled failures</td>
 <td>Evidence required by the label is absent</td>
 <td style="text-align: right;">0.80</td>
@@ -142,7 +146,7 @@ H(H)=-\sum_h p(h)\log_2 p(h).
 <td style="text-align: right;">0.50</td>
 <td style="text-align: right;">20 engineer-minutes</td>
 </tr>
-<tr class="even">
+<tr>
 <td>B · replay with a stronger generator</td>
 <td>Supported-answer score recovers</td>
 <td style="text-align: right;">0.10</td>
@@ -150,7 +154,7 @@ H(H)=-\sum_h p(h)\log_2 p(h).
 <td style="text-align: right;">0.30</td>
 <td style="text-align: right;">90 engineer-minutes plus inference</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>C · repeat the aggregate evaluation</td>
 <td>Score remains low</td>
 <td style="text-align: right;">0.70</td>
@@ -173,7 +177,7 @@ H(H)=-\sum_h p(h)\log_2 p(h).
 <li>Prefer a fast reversible probe when a delayed decision is expensive, even if a slower study eventually returns more information.</li>
 </ul>
 <p>The probabilities do not become objective because they appear in a formula. Record whose beliefs they represent, what evidence informed them and how sensitive the ranking is to plausible alternatives.</p>
-<h2 id="ai-engineering-decision-predict-a-large-run-from-small-runs">AI engineering decision — predict a large run from small runs</h2>
+<aside><p><a href="/concepts.html#c-000002">Expected value of sample information in the concept index</a></p><ul><li>Application of · <a href="/learn/f02.html#derive-a-decision-threshold-from-losses">Expected loss</a>. Compare the lowest expected loss before measuring with the average of the lowest losses after each possible result. In X04, experiment C changes beliefs but leaves the same repair optimal after either result, so its gross decision value is zero.</li></ul></aside><h2 id="ai-engineering-decision-predict-a-large-run-from-small-runs">AI engineering decision — predict a large run from small runs</h2>
 <p>The GPT‑4 project faced an expensive constraint: extensive model-specific tuning was infeasible at the scale of the final training run. The team therefore developed infrastructure and optimization methods intended to behave predictably across scales. They fitted a power-law loss model using runs with the same methodology and at most 10,000 times less compute. The prediction was made shortly after the final run started without partial results, and the report says it predicted final loss with high accuracy. <a href="https://cdn.openai.com/papers/gpt-4.pdf">GPT‑4 Technical Report, §3 and §3.1</a></p>
 <p>They also registered predictions for a subset of HumanEval before training completed, extrapolating from models using at most 1,000 times less compute. Predictions were accurate for the reported subset and almost as good across five other difficulty buckets, with an exception on the easiest bucket. The report explicitly notes that some capabilities remained hard to predict. <a href="https://cdn.openai.com/papers/gpt-4.pdf">GPT‑4 Technical Report, §3.2 and figures 1–3</a></p>
 <p>The engineering choice was not merely “train a smaller model.” The small runs preserved the training methodology, the team selected metrics with measurable scale behavior, fitted a relationship, and tested a registered prediction against a held-out full run. This converted many cheaper experiments into evidence about a decision too expensive to repeat freely.</p>
@@ -207,24 +211,24 @@ H(H)=-\sum_h p(h)\log_2 p(h).
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Source</th>
 <th>Inspected locator</th>
 <th>Application boundary</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>XR07 · Claude E. Shannon</td>
 <td><a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf">A Mathematical Theory of Communication</a>, part I, §§1 and 6</td>
 <td>Defines entropy for a probability distribution. Applying it to engineering hypotheses requires an explicit probabilistic observation model.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>XR08 · D. V. Lindley</td>
 <td><a href="https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-27/issue-4/On-a-Measure-of-the-Information-Provided-by-an-Experiment/10.1214/aoms/1177728069.full">On a Measure of the Information Provided by an Experiment</a>, pp. 986–990, definitions 1–2</td>
 <td>Connects prior-to-posterior change with expected information and separates knowledge from decision-loss formulations. The incident likelihoods are original teaching assumptions.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>XR09 · OpenAI</td>
 <td><a href="https://cdn.openai.com/papers/gpt-4.pdf">GPT‑4 Technical Report</a>, §3, §§3.1–3.2 and figures 1–3</td>
 <td>Documents a large-scale AI engineering choice, successful predictions and exceptions. It does not establish that every capability or training regime scales predictably.</td>
@@ -233,12 +237,12 @@ H(H)=-\sum_h p(h)\log_2 p(h).
 </table>
 </div><p>Before acting on an experiment ranking, inspect sensitivity to the priors and likelihoods, verify the result can arrive before the decision deadline, and check that the sampled population, traffic, data, model and evaluation correspond to the production decision.</p>
 </article><nav class="learning-links" aria-label="Lesson resources"><a href="/answers/x04.html">Open worked companion <span aria-hidden="true">→</span></a><a href="/reference/extensions.html#extension-evidence-register">Source register <span aria-hidden="true">→</span></a></nav>
-<section class="lesson-progress"><div><h2 id="study-level-heading">Your study level</h2><p data-level-note>Record what you can do after working through this module.</p><p class="storage-warning" data-storage-warning hidden>Browser storage is unavailable. This level lasts until you leave this page.</p></div><div><label class="sr-only" for="study-level">Study level</label><select id="study-level" data-level="X04"><option value="0">Unstarted</option><option value="1">Recognize</option><option value="2">Reproduce</option><option value="3">Transfer</option><option value="4">Defend</option></select><a href="/progress.html">Mastery levels</a></div></section><nav class="lesson-neighbors" aria-label="Adjacent lessons"><a href="/learn/x03.html"><small>Previous module · X03</small><strong>Approximate membership and the price of forgetting</strong></a></nav></div><aside class="toc-side"><nav aria-label="On this page"><p>On this page</p><ol><li class="h2"><a href="#a-measurement-can-be-accurate-and-still-be-useless">A measurement can be accurate and still be useless</a></li><li class="h2"><a href="#compare-experiments-before-running-them">Compare experiments before running them</a></li><li class="h2"><a href="#information-is-not-the-decision">Information is not the decision</a></li><li class="h2"><a href="#ai-engineering-decision-predict-a-large-run-from-small-runs">AI engineering decision — predict a large run from small runs</a></li><li class="h2"><a href="#a-practical-experiment-card">A practical experiment card</a></li><li class="h2"><a href="#practice">Practice</a></li><li class="h2"><a href="#evidence-and-deployment-questions">Evidence and deployment questions</a></li></ol></nav></aside></div></main>
+<section class="lesson-progress"><div><h2 id="study-level-heading">Your study level</h2><p data-level-note>Record what you can do after working through this module.</p><p class="storage-warning" data-storage-warning hidden>Browser storage is unavailable. This level lasts until you leave this page.</p></div><div><label class="sr-only" for="study-level">Study level</label><select id="study-level" data-level="X04"><option value="0">Unstarted</option><option value="1">Recognize</option><option value="2">Reproduce</option><option value="3">Transfer</option><option value="4">Defend</option></select><a href="/progress.html">Mastery levels</a></div></section><nav class="lesson-neighbors" aria-label="Adjacent lessons"><a href="/learn/x03.html"><small>Previous module · X03</small><strong>Approximate membership and the price of forgetting</strong></a><a href="/learn/x05.html"><small>Next module · X05</small><strong>Safe data migrations without split-brain truth</strong></a></nav></div><aside class="toc-side"><nav aria-label="On this page"><p>On this page</p><ol><li class="h2"><a href="#a-measurement-can-be-accurate-and-still-be-useless">A measurement can be accurate and still be useless</a></li><li class="h2"><a href="#compare-experiments-before-running-them">Compare experiments before running them</a></li><li class="h2"><a href="#information-is-not-the-decision">Information is not the decision</a></li><li class="h2"><a href="#ai-engineering-decision-predict-a-large-run-from-small-runs">AI engineering decision — predict a large run from small runs</a></li><li class="h2"><a href="#a-practical-experiment-card">A practical experiment card</a></li><li class="h2"><a href="#practice">Practice</a></li><li class="h2"><a href="#evidence-and-deployment-questions">Evidence and deployment questions</a></li></ol></nav></aside></div></main>
 <footer class="site-footer"><a href="/">SDE Foundations</a><a href="/reference/sources.html">Source register</a><a href="/reference/execution-index.html">Execution index</a></footer>
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

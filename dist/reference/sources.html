@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f7f1">
+<meta name="color-scheme" content="light dark">
 <title>SDE Foundations — Source Register | SDE Foundations</title>
 <link rel="icon" href="/assets/mark.png" type="image/png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/catalog.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -18,10 +19,13 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link " href="/topics.html"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link active" href="/reference/sources.html" aria-current="page"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link active" href="/reference/sources.html" aria-current="page"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
+<div class="theme-setting" hidden><label for="theme-choice">Theme</label>
+<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</div>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -43,33 +47,33 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Revision</td>
 <td>1.29</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Last updated</td>
 <td>2026-11-16 — Final packaging</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Initialized</td>
 <td>2026-11-01</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Authority</td>
 <td><code>SDE_Foundations_Library_v1.md</code>, §5</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Register purpose</td>
 <td>Preserve source identity, intended use, and verification boundaries for future packs.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Verification convention</td>
 <td><strong>Catalog-checked</strong> is carried from the curriculum’s 1 Nov 2026 source check; it is not permission to make a detailed claim without reopening the cited passage. <strong>Passage verification</strong> is recorded per future pack.</td>
 </tr>
@@ -93,7 +97,7 @@
 <col style="width: 16%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>ID</th>
 <th>Source</th>
 <th>Primary URL</th>
@@ -103,7 +107,7 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>R01</td>
 <td>MIT 6.006: Introduction to Algorithms, Spring 2020 — Demaine, Ku, Solomon</td>
 <td><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/" class="uri">https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/</a></td>
@@ -111,7 +115,7 @@
 <td>Catalog-checked: course index/syllabus</td>
 <td>Reopen lectures/notes before theorem or implementation claims; discrete-math bridge may be needed.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R02</td>
 <td>Mathematics for Machine Learning — Deisenroth, Faisal, Ong (2020)</td>
 <td><a href="https://mml-book.github.io/" class="uri">https://mml-book.github.io/</a></td>
@@ -119,7 +123,7 @@
 <td>Catalog-checked: author index and contents; free PDF linked</td>
 <td>Selected chapters only; not a beginner-first cover-to-cover assignment.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R03</td>
 <td>Patterns of Trustworthy Experimentation: Pre-Experiment Stage — Microsoft Research (2020)</td>
 <td><a href="https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/" class="uri">https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/</a></td>
@@ -127,7 +131,7 @@
 <td>Catalog-checked: primary practitioner article</td>
 <td>Platform experience is contextual, not universal causal evidence.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R04</td>
 <td>Operating Systems: Three Easy Pieces — Arpaci-Dusseau &amp; Arpaci-Dusseau</td>
 <td><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/" class="uri">https://pages.cs.wisc.edu/~remzi/OSTEP/</a></td>
@@ -135,7 +139,7 @@
 <td>Catalog-checked: author index</td>
 <td>C exercises are optional implementation vehicles, not a curriculum requirement.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R05</td>
 <td>CMU 15-445/645, Fall 2025 — Pavlo</td>
 <td><a href="https://15445.courses.cs.cmu.edu/fall2025/schedule.html" class="uri">https://15445.courses.cs.cmu.edu/fall2025/schedule.html</a></td>
@@ -143,7 +147,7 @@
 <td>Catalog-checked: course index/schedule</td>
 <td>Use the archived edition consistently; reopen linked notes for detailed claims.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R06</td>
 <td>Time, Clocks, and the Ordering of Events in a Distributed System — Lamport (1978)</td>
 <td><a href="https://lamport.azurewebsites.net/pubs/time-clocks.pdf" class="uri">https://lamport.azurewebsites.net/pubs/time-clocks.pdf</a></td>
@@ -151,7 +155,7 @@
 <td>Catalog-checked: full text</td>
 <td>Formal model does not cover all modern distributed-system behavior.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R07</td>
 <td>In Search of an Understandable Consensus Algorithm — Ongaro &amp; Ousterhout (2014)</td>
 <td><a href="https://raft.github.io/raft.pdf" class="uri">https://raft.github.io/raft.pdf</a></td>
@@ -159,7 +163,7 @@
 <td>Catalog-checked: full text</td>
 <td>Start with §§2 and 5; do not generalize core trace to all membership/proof details.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R08</td>
 <td>The Tail at Scale — Dean &amp; Barroso (2013)</td>
 <td><a href="https://research.google/pubs/the-tail-at-scale/" class="uri">https://research.google/pubs/the-tail-at-scale/</a></td>
@@ -167,7 +171,7 @@
 <td>Catalog-checked: publisher record/abstract</td>
 <td>ACM full text was inaccessible during curriculum research; find a verified full copy for detailed claims.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R09</td>
 <td>Site Reliability Engineering — Google (2016)</td>
 <td><a href="https://sre.google/sre-book/table-of-contents/" class="uri">https://sre.google/sre-book/table-of-contents/</a></td>
@@ -175,7 +179,7 @@
 <td>Catalog-checked: contents and selected full chapters</td>
 <td>Adapt scale-specific practices to the actual context.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R10</td>
 <td>End-to-End Arguments in System Design — Saltzer, Reed, Clark (1984)</td>
 <td><a href="https://web.mit.edu/saltzer/www/publications/endtoend/endtoend.pdf" class="uri">https://web.mit.edu/saltzer/www/publications/endtoend/endtoend.pdf</a></td>
@@ -183,7 +187,7 @@
 <td>Catalog-checked: full text</td>
 <td>Architectural argument, not a mechanical ban on lower-layer functions.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R11</td>
 <td>The Protection of Information in Computer Systems — Saltzer &amp; Schroeder (1975)</td>
 <td><a href="https://web.mit.edu/saltzer/www/publications/protection/" class="uri">https://web.mit.edu/saltzer/www/publications/protection/</a></td>
@@ -191,7 +195,7 @@
 <td>Catalog-checked: author overview</td>
 <td>Historical mechanisms require context; focus on the principles.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R12</td>
 <td>Above the Clouds: A Berkeley View of Cloud Computing — Armbrust et al. (2009)</td>
 <td><a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2009/EECS-2009-28.html" class="uri">https://www2.eecs.berkeley.edu/Pubs/TechRpts/2009/EECS-2009-28.html</a></td>
@@ -199,7 +203,7 @@
 <td>Catalog-checked: university record/abstract</td>
 <td>Prices and provider landscape are historical, not current forecasts.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R13</td>
 <td>An Introduction to Statistical Learning — James, Witten, Hastie, Tibshirani</td>
 <td><a href="https://www.statlearning.com/" class="uri">https://www.statlearning.com/</a></td>
@@ -207,7 +211,7 @@
 <td>Catalog-checked: author index/contents</td>
 <td>Select one edition consistently; reopen chapters for mathematical claims.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R14</td>
 <td>Attention Is All You Need — Vaswani et al. (2017)</td>
 <td><a href="https://arxiv.org/abs/1706.03762" class="uri">https://arxiv.org/abs/1706.03762</a></td>
@@ -215,7 +219,7 @@
 <td>Catalog-checked: author-submitted metadata/full-paper link</td>
 <td>Original translation results do not establish current product quality.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R15</td>
 <td>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — Lewis et al. (2020)</td>
 <td><a href="https://arxiv.org/abs/2005.11401" class="uri">https://arxiv.org/abs/2005.11401</a></td>
@@ -223,7 +227,7 @@
 <td>Catalog-checked: author-submitted metadata/full-paper link</td>
 <td>Original model is not interchangeable with every later RAG workflow.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R16</td>
 <td>Efficient Memory Management for Large Language Model Serving with PagedAttention — Kwon et al. (2023)</td>
 <td><a href="https://arxiv.org/abs/2309.06180" class="uri">https://arxiv.org/abs/2309.06180</a></td>
@@ -231,7 +235,7 @@
 <td>Catalog-checked: author-submitted metadata/full-paper link</td>
 <td>Reported speedups are workload-specific, not universal.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R17</td>
 <td>Hidden Technical Debt in Machine Learning Systems — Sculley et al. (2015)</td>
 <td><a href="https://papers.nips.cc/paper/5656-hidden-technical-debt-in-machine-learning-systems.pdf" class="uri">https://papers.nips.cc/paper/5656-hidden-technical-debt-in-machine-learning-systems.pdf</a></td>
@@ -239,7 +243,7 @@
 <td>Catalog-checked: conference PDF</td>
 <td>Systems analysis, not an agent benchmark or model algorithm.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R18</td>
 <td>ReAct: Synergizing Reasoning and Acting in Language Models — Yao et al. (2022/2023)</td>
 <td><a href="https://arxiv.org/abs/2210.03629" class="uri">https://arxiv.org/abs/2210.03629</a></td>
@@ -247,7 +251,7 @@
 <td>Catalog-checked: author-submitted metadata/full-paper link</td>
 <td>One research design; not proof of general agent reliability.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R19</td>
 <td>Startup School Week 1: evaluating ideas and talking to users — YC/Hale/Migicovsky (2019)</td>
 <td><a href="https://www.ycombinator.com/blog/startup-school-week-1-recap-kevin-hale-and-eric-migicovsky/" class="uri">https://www.ycombinator.com/blog/startup-school-week-1-recap-kevin-hale-and-eric-migicovsky/</a></td>
@@ -255,7 +259,7 @@
 <td>Catalog-checked: primary transcript</td>
 <td>Practitioner guidance in a startup-selection context.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R20</td>
 <td>FinOps Framework: Unit Economics</td>
 <td><a href="https://www.finops.org/framework/capabilities/unit-economics/" class="uri">https://www.finops.org/framework/capabilities/unit-economics/</a></td>
@@ -263,7 +267,7 @@
 <td>Catalog-checked: current framework page</td>
 <td>Practice framework, not a causal profitability study; recheck before current-framework claims.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R21</td>
 <td>Pricing low-touch SaaS — Stripe / Patrick McKenzie</td>
 <td><a href="https://stripe.com/guides/atlas/saas-pricing" class="uri">https://stripe.com/guides/atlas/saas-pricing</a></td>
@@ -271,7 +275,7 @@
 <td>Catalog-checked: primary practitioner guide</td>
 <td>Historical prices are not current market recommendations.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R22</td>
 <td>Do Things that Don’t Scale — Paul Graham (2013)</td>
 <td><a href="https://paulgraham.com/ds.html" class="uri">https://paulgraham.com/ds.html</a></td>
@@ -290,19 +294,19 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Source</th>
 <th>Passage inspected</th>
 <th>Scope</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>R03 · Microsoft Experimentation Platform, July 31, 2020</td>
 <td>Hypothesis and Success Metrics, Appropriate Unit of Randomization, Counterfactual Logging, and Engineering Design Choices. <a href="https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/">Article</a></td>
 <td>Guidance from Microsoft’s experiments on assignment, exposure logging, and spillovers.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R13 · ISL with Python, 2023 edition</td>
 <td>Chapter 5 author lab, The Validation Set Approach (alternative splits) and The Bootstrap (boot_SE sampling with replacement). <a href="https://github.com/intro-stat-learning/ISLP_labs/blob/stable/Ch05-resample-lab.ipynb">Notebook</a></td>
 <td>Passage verified in the authors’ notebook. The F03 supplier-level paired resampling and invoice protocol are original applications.</td>
@@ -318,24 +322,24 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Priority</th>
 <th>Need</th>
 <th>Affected work</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Completed 2026-11-02</td>
 <td>R01 lecture notes 1, 2, and 4 inspected; precise verified passages below and in F01 §9.</td>
 <td>F01</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Before detailed tail-latency claims</td>
 <td>Obtain and inspect an accessible primary full text or use another primary source.</td>
 <td>S05</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Before current practice claims</td>
 <td>Recheck live framework/vendor pages and label date/version.</td>
 <td>B02 and any current implementation discussion</td>
@@ -351,24 +355,24 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Material</th>
 <th>Inspected locator and supported role</th>
 <th>Applicability boundary</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/477c78e0af2df61fa205bcc6cb613ceb_MIT6_006S20_lec1.pdf">Lecture 1 PDF</a></td>
 <td>pp. 2–3: Correctness, Efficiency, Model of Computation; p. 4 running-time example also inspected</td>
 <td>Formal correctness and operation-count model; no historical hardware timing estimates carried into F01</td>
 </tr>
-<tr class="even">
+<tr>
 <td><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/79a07dc1cb47d76dae2ffedc701e3d2b_MIT6_006S20_lec2.pdf">Lecture 2 PDF</a></td>
 <td>p. 1 Data Structure Interfaces; p. 4 Amortized Analysis</td>
 <td>Interface/representation distinction and sequence-level cost; not current runtime documentation</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf">Lecture 4 PDF</a></td>
 <td>p. 2 Direct Access Array; p. 3 Chaining; p. 4 Universal / Dynamic</td>
 <td>Collision and load assumptions, expected/amortized bounds; not universal worst-case O(1)</td>
@@ -394,34 +398,34 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Inspected passage</th>
 <th>Role in B01</th>
 <th>Boundary</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Migicovsky 17:03–20:25</td>
 <td>Past specifics and listening</td>
 <td>Practitioner advice</td>
 </tr>
-<tr class="even">
+<tr>
 <td>20:25–25:41</td>
 <td>Existing attempts and alternatives</td>
 <td>Interview method, not observed demand</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>30:31–33:44</td>
 <td>Cost, frequency, budget, authority</td>
 <td>Early-customer selection context</td>
 </tr>
-<tr class="even">
+<tr>
 <td>38:21 to segment end</td>
 <td>Compliments and hypotheticals</td>
 <td>Qualitative guidance</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Hale 02:13–03:49</td>
 <td>Source’s investor-growth context</td>
 <td>Not a requirement for every viable business</td>
@@ -438,24 +442,24 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Printed locator</th>
 <th>Supported foundation</th>
 <th>Limit</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>§6.2.1 pp. 178–180, eqs. 6.9–6.14</td>
 <td>Joint counts, marginal and conditional fractions</td>
 <td>Discrete probability model</td>
 </tr>
-<tr class="even">
+<tr>
 <td>§6.3 pp. 184–185, eqs. 6.20–6.26</td>
 <td>Sum/product rules and Bayes derivation</td>
 <td>Requires nonzero conditioning probability</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>§6.4.1 p. 187, Definition 6.3, eq. 6.29</td>
 <td>Discrete expected value</td>
 <td>Does not supply application-specific costs</td>
@@ -472,39 +476,39 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Material</th>
 <th>Inspected locator and use</th>
 <th>Boundary</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf">Chapter 7, Scheduling</a></td>
 <td>§7.2 p. 2, §§7.6–7.8 pp. 6–10. Turnaround, response, time slicing, amortization, and waiting/overlap.</td>
 <td>No current scheduler implementation or historical timing estimate adopted.</td>
 </tr>
-<tr class="even">
+<tr>
 <td><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-multi.pdf">Chapter 10, Multiprocessor Scheduling</a></td>
 <td>§10.1 pp. 2–3. Cache hierarchy and temporal/spatial locality.</td>
 <td>Background only. Full multiprocessor concurrency material is deferred.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf">Chapter 13, Address Spaces</a></td>
 <td>§13.3 pp. 3–5. Process address-space abstraction.</td>
 <td>Virtual addresses do not establish physical placement.</td>
 </tr>
-<tr class="even">
+<tr>
 <td><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf">Chapter 18, Paging</a></td>
 <td>§18.1 pp. 1–4. Pages, frames, page tables, and offsets.</td>
 <td>S01’s sizes and identity mapping are hypothetical.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf">Chapter 19, TLBs</a></td>
 <td>§§19.1–19.2 pp. 1–5, Figure 19.1 and array example.</td>
 <td>Translation caching and reuse. S01 uses a separately constructed trace.</td>
 </tr>
-<tr class="even">
+<tr>
 <td><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf">Chapter 21, Beyond Physical Memory</a></td>
 <td>§§21.2–21.3 pp. 3–5. Present bit and nonresident-page handling; Figure 21.2 p. 6 also inspected.</td>
 <td>Narrow clarification that a TLB miss does not imply storage I/O. No page-fault timing claim.</td>
@@ -529,29 +533,29 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Mechanism</th>
 <th>Locator</th>
 <th>Boundary</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Matrix product and dimensions</td>
 <td>§2.2 pp. 22–23, eqs. 2.13–2.14</td>
 <td>Row-by-column multiplication</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Length, dot product, angle</td>
 <td>§§3.1–3.2.1 p. 72, eqs. 3.4–3.5 and §3.4 p. 76, eqs. 3.24–3.25</td>
 <td>Nonzero vectors for cosine</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Scalar slope</td>
 <td>§5.1 pp. 141–142, definitions 5.1–5.2</td>
 <td>Difference quotient and derivative</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Gradient update</td>
 <td>§7.1 p. 228, eqs. 7.5–7.6</td>
 <td>Step size matters. F04 derives its own quadratic-specific interval.</td>
@@ -571,34 +575,34 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Source and locator</th>
 <th>Verified role</th>
 <th>Scope</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><a href="https://15445.courses.cs.cmu.edu/fall2025/notes/03-storage1.pdf">03 Database Storage I</a>, §§7–10 pp. 3–4</td>
 <td>Pages, heap organization, slots and record IDs</td>
 <td>S02’s twelve-row layout is constructed</td>
 </tr>
-<tr class="even">
+<tr>
 <td><a href="https://15445.courses.cs.cmu.edu/fall2025/notes/08-indexes1.pdf">08 Indexes and Filters I</a>, §§1–2 pp. 1–2</td>
 <td>Index entries, internal routing, leaf payloads and splits</td>
 <td>The two-level index and its page counts are original model assumptions</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><a href="https://15445.courses.cs.cmu.edu/fall2025/notes/21-logging.pdf">21 Database Logging</a>, §2 pp. 1–2 and §6 pp. 4–5</td>
 <td>STEAL/FORCE policy choices and durable WAL ordering</td>
 <td>Toy model restricts home writes until durable commit</td>
 </tr>
-<tr class="even">
+<tr>
 <td><a href="https://15445.courses.cs.cmu.edu/fall2025/notes/22-recovery.pdf">22 Database Crash Recovery</a>, recovery phases pp. 5–6</td>
 <td>ARIES analysis, redo and undo</td>
 <td>Context for why the restricted model needs fewer mechanisms</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R04 <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/file-journaling.pdf">OSTEP chapter 42</a>, p. 11 data-journaling sequence and Recovery</td>
 <td>Durable journal commit versus checkpoint</td>
 <td>File-system analogy only</td>
@@ -618,29 +622,29 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Source and locator</th>
 <th>Verified role</th>
 <th>Scope</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><a href="https://15445.courses.cs.cmu.edu/fall2025/notes/17-concurrencycontrol.pdf">17 Concurrency Control Theory</a>, §3 p. 2 and §6 pp. 3–4</td>
 <td>Transaction boundaries, serial schedules, conflict dependencies, acyclic-graph criterion. External actions are outside database rollback.</td>
 <td>Fixed-object history reasoning. No current engine behavior inferred.</td>
 </tr>
-<tr class="even">
+<tr>
 <td><a href="https://15445.courses.cs.cmu.edu/fall2025/notes/18-twophaselocking.pdf">18 Two-Phase Locking</a>, §§1–3 pp. 1–3</td>
 <td>Exclusive locking, growing/shrinking phases, rigorous lock retention, waits-for cycles</td>
 <td>S03 states its full lock-retention contract explicitly and does not rely on variant names alone.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><a href="https://15445.courses.cs.cmu.edu/fall2025/notes/20-multiversioning.pdf">20 Multi-Version Concurrency Control</a>, §1 pp. 1–2</td>
 <td>Snapshot visibility, conflicting writers, write skew</td>
 <td>No claim that versioned storage always provides serializability.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R06 <a href="https://lamport.azurewebsites.net/pubs/time-clocks.pdf">Time, Clocks, and the Ordering of Events in a Distributed System</a>, pp. 559–561, Partial Ordering, Logical Clocks, Ordering the Events Totally</td>
 <td>Happened-before, Clock Condition and non-converse, IR1/IR2, total-order tie breaking, synchronization assumptions</td>
 <td>Logical counters do not supply freshness, authorization, or a complete distributed protocol.</td>
@@ -814,7 +818,7 @@
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

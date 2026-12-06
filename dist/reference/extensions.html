@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f7f1">
+<meta name="color-scheme" content="light dark">
 <title>Extensions — Continue beyond the foundation | SDE Foundations</title>
 <link rel="icon" href="/assets/mark.png" type="image/png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/catalog.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -18,8 +19,11 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link " href="/topics.html"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link active" href="/reference/extensions.html" aria-current="page"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
+<div class="theme-setting" hidden><label for="theme-choice">Theme</label>
+<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</div>
 <a class="side-progress" href="/progress.html">
 <span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
@@ -47,7 +51,7 @@
 <col style="width: 25%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Module</th>
 <th>Capability</th>
 <th>Prerequisites</th>
@@ -55,127 +59,127 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><a href="/learn/x01.html">X01 — Cache correctness</a></td>
 <td>Reject late fills and distinguish freshness, ordering and authority</td>
 <td>F01, S02, S03</td>
 <td>Produced, checked and audited</td>
 </tr>
-<tr class="even">
+<tr>
 <td><a href="/answers/x01.html">X01 worked companion</a></td>
 <td>Reconstruct failure histories, compare ten schedules and test boundary cases</td>
 <td>Attempt X01 practice first</td>
 <td>Produced, checked and mapping-audited</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><a href="/learn/x02.html">X02 — When does a retry prevent recovery?</a></td>
 <td>Budget recovery capacity and remaining time</td>
 <td>S05, S06, C03</td>
 <td>Produced, checked and audited</td>
 </tr>
-<tr class="even">
+<tr>
 <td><a href="/answers/x02.html">X02 worked companion</a></td>
 <td>Reproduce queue and deadline calculations</td>
 <td>X02 practice</td>
 <td>Produced, checked and mapping-audited</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><a href="/learn/x03.html">X03 — Approximate membership and the price of forgetting</a></td>
 <td>Price avoided negative work while preserving snapshot completeness</td>
 <td>F01, F02, S02</td>
 <td>Produced, checked and audited</td>
 </tr>
-<tr class="even">
+<tr>
 <td><a href="/answers/x03.html">X03 worked companion</a></td>
 <td>Reproduce sizing, load and stale-snapshot decisions</td>
 <td>X03 practice</td>
 <td>Produced, checked and mapping-audited</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><a href="/learn/x04.html">X04 — Information gain and choosing the next experiment</a></td>
 <td>Choose a discriminating measurement and price its decision value</td>
 <td>F02, F03, B01</td>
 <td>Produced, checked and audited</td>
 </tr>
-<tr class="even">
+<tr>
 <td><a href="/answers/x04.html">X04 worked companion</a></td>
 <td>Reproduce Bayesian updates, entropy and decision-loss checks</td>
 <td>X04 practice</td>
 <td>Produced, checked and mapping-audited</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><a href="/reference/extension-audit-01.html">Extension audit 01</a></td>
 <td>Recheck evidence boundaries, exercise mappings, examples and generated navigation</td>
 <td>X01–X04</td>
 <td>Passed on 21 November 2026</td>
 </tr>
-<tr class="even">
+<tr>
 <td><a href="/learn/x05.html">X05 — Safe data migrations without split-brain truth</a></td>
 <td>Preserve one authority through expand, backfill, cutover and contract</td>
 <td>S02, S03, S04, C03</td>
 <td>Produced, checked and audited</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><a href="/answers/x05.html">X05 worked companion</a></td>
 <td>Reproduce stale-backfill, capacity, compatibility and constraint decisions</td>
 <td>X05 practice</td>
 <td>Produced, checked and mapping-audited</td>
 </tr>
-<tr class="even">
+<tr>
 <td><a href="/learn/x06.html">X06 — AI release gates under distribution shift</a></td>
 <td>Join offline slices, shadow traffic, bounded exposure, delayed outcomes and rollback</td>
 <td>F03, A01, A04, C05, X04</td>
 <td>Produced, checked and audited</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><a href="/answers/x06.html">X06 worked companion</a></td>
 <td>Reproduce slice gates, disagreement strata, risk budget and delay calculations</td>
 <td>X06 practice</td>
 <td>Produced, checked and mapping-audited</td>
 </tr>
-<tr class="even">
+<tr>
 <td><a href="/reference/extension-audit-02.html">Extension audit 02</a></td>
 <td>Recheck X05–X06 evidence, example boundaries, mappings and generated navigation</td>
 <td>X05–X06</td>
 <td>Passed on 23 November 2026</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><a href="/learn/x07.html">X07 — Backups are not recovery</a></td>
 <td>Prove restore chains, dependency order, recovery objectives and external-effect reconciliation</td>
 <td>S02, S04, S06, X05</td>
 <td>Produced, checked and audited</td>
 </tr>
-<tr class="even">
+<tr>
 <td><a href="/answers/x07.html">X07 worked companion</a></td>
 <td>Reproduce recovery-point, critical-path, chain-closure and reconciliation decisions</td>
 <td>X07 practice</td>
 <td>Produced, checked and mapping-audited</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><a href="/learn/x08.html">X08 — Point-in-time feature correctness</a></td>
 <td>Reconstruct what a model could know across late events, mutable data and separate serving/training paths</td>
 <td>F03, A01, A04, X06</td>
 <td>Produced, checked and audited</td>
 </tr>
-<tr class="even">
+<tr>
 <td><a href="/answers/x08.html">X08 worked companion</a></td>
 <td>Reproduce availability cutoffs, mutable versions, window boundaries and parity decisions</td>
 <td>X08 practice</td>
 <td>Produced, checked and mapping-audited</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><a href="/reference/extension-audit-03.html">Extension audit 03</a></td>
 <td>Recheck X07–X08 evidence, example boundaries, mappings and generated navigation</td>
 <td>X07–X08</td>
 <td>Passed on 24 November 2026</td>
 </tr>
-<tr class="even">
+<tr>
 <td><a href="/learn/x09.html">X09 — Safe configuration rollout and control-plane blast radius</a></td>
 <td>Bound globally propagated configuration with semantic validation, staged scope, ordered application and independent rollback</td>
 <td>S06, X05, X06, X07</td>
 <td>Produced and checked; audit 04 pending</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><a href="/answers/x09.html">X09 worked companion</a></td>
 <td>Reproduce exposure, guardrail, version-authority, stale-state and rollback-independence decisions</td>
 <td>X09 practice</td>
@@ -194,7 +198,7 @@
 <col style="width: 25%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Order</th>
 <th>Proposed extension</th>
 <th>Why it compounds</th>
@@ -202,13 +206,13 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Next</td>
 <td>X10 — Selective labels and decision feedback</td>
 <td>Reason when deployed decisions determine which outcomes become observable</td>
 <td>F02, F03, A01, X06, X08</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Review</td>
 <td>Extension audit 04</td>
 <td>Recheck X09–X10 evidence boundaries, examples and navigation before selecting more work</td>
@@ -227,129 +231,129 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>ID</th>
 <th>Primary source and inspected passages</th>
 <th>Use and limits</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>XR01</td>
 <td><a href="https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf">Nishtala et al., Scaling Memcache at Facebook, NSDI 2013</a>, §3.2.1, printed p.388; inspected 2026-11-20</td>
 <td>Historical lease-token mechanism; no current default or throughput prediction</td>
 </tr>
-<tr class="even">
+<tr>
 <td>XR02</td>
 <td><a href="https://www.rfc-editor.org/rfc/rfc9111.html">RFC 9111, HTTP Caching</a>, §§4.2–4.2.3, 4.4 and 6; inspected 2026-11-20</td>
 <td>HTTP freshness/age and scope; application-cache example remains an original model</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>XR03</td>
 <td><a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">Marc Brooker, “Timeouts, retries, and backoff with jitter,” AWS Builders’ Library</a>, “Retries and backoff” and final five paragraphs of “Jitter”; inspected 2026-11-20</td>
 <td>Production experience with burst timing and retry guidance; X02 queue and deadline values are invented</td>
 </tr>
-<tr class="even">
+<tr>
 <td>XR04</td>
 <td><a href="https://sre.google/sre-book/addressing-cascading-failures/">Mike Ulrich, “Addressing Cascading Failures,” Google SRE</a>, “Retries” and “Queue Management”; inspected 2026-11-20</td>
 <td>Retry feedback, aggregate limits and waiting costs; no universal retry budget</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>XR05</td>
 <td><a href="https://courses.cs.washington.edu/courses/csep521/21wi/readings/bloom_cacm.pdf">Burton H. Bloom, “Space/Time Trade-offs in Hash Coding with Allowable Errors,” CACM 13(7), 1970</a>, printed pp. 422–423 and 425–426, equations 16–17 and Table I; inspected 2026-11-20</td>
 <td>Original one-sided membership model and analytical trade-off; deployment freshness is outside scope</td>
 </tr>
-<tr class="even">
+<tr>
 <td>XR06</td>
 <td><a href="https://research.google.com/archive/bigtable-osdi06.pdf">Chang et al., “Bigtable: A Distributed Storage System for Structured Data,” OSDI 2006</a>, §6 “Bloom filters,” proceedings p. 211 / PDF printed p. 7; inspected 2026-11-20</td>
 <td>Deployed SSTable decision and qualitative disk-seek outcome; no universal percentage or sizing rule</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>XR07</td>
 <td><a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf">Claude E. Shannon, “A Mathematical Theory of Communication,” Bell System Technical Journal 27, 1948</a>, part I, §§1 and 6; inspected 2026-11-21</td>
 <td>Entropy of a probability distribution; engineering hypothesis likelihoods remain model inputs</td>
 </tr>
-<tr class="even">
+<tr>
 <td>XR08</td>
 <td><a href="https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-27/issue-4/On-a-Measure-of-the-Information-Provided-by-an-Experiment/10.1214/aoms/1177728069.full">D. V. Lindley, “On a Measure of the Information Provided by an Experiment,” Annals of Mathematical Statistics 27(4), 1956</a>, pp. 986–990, definitions 1–2; inspected 2026-11-21</td>
 <td>Prior-to-posterior expected information and experimental-design framing; distinct from a specified loss function</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>XR09</td>
 <td><a href="https://cdn.openai.com/papers/gpt-4.pdf">OpenAI, GPT‑4 Technical Report, 2023</a>, §3, §§3.1–3.2 and figures 1–3; inspected 2026-11-21</td>
 <td>Small-run scaling evidence, registered predictions, observed success and exceptions; no claim that every capability scales predictably</td>
 </tr>
-<tr class="even">
+<tr>
 <td>XR10</td>
 <td><a href="https://stripe.com/blog/online-migrations">Jacqueline Xu, Stripe, “Online migrations at scale”</a>, “Why are migrations hard?”, “A pattern for online migrations,” parts 1–4 and Conclusion; inspected 2026-11-22</td>
 <td>Production migration of hundreds of millions of live Subscription objects, staged decision and reported no-downtime outcome; no claim that dual writes are atomic</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>XR11</td>
 <td><a href="https://www.postgresql.org/docs/current/sql-altertable.html">PostgreSQL 19 documentation, <code>ALTER TABLE</code></a>, <code>ADD table_constraint [ NOT VALID ]</code>, <code>VALIDATE CONSTRAINT</code>, Notes and examples; inspected 2026-11-22</td>
 <td>Current PostgreSQL constraint enforcement/validation and lock boundary; exact behavior remains version- and operation-specific</td>
 </tr>
-<tr class="even">
+<tr>
 <td>XR12</td>
 <td><a href="https://github.blog/news-insights/company-news/gh-ost-github-s-online-migration-tool-for-mysql/">Shlomi Noach, GitHub, “gh-ost”</a>, existing landscape, trigger limitations, Pauseable, operation modes and “gh-ost at GitHub”; inspected 2026-11-22</td>
 <td>GitHub’s production MySQL constraint, triggerless/binlog choice and adoption; not a universal migration tool recommendation</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>XR13</td>
 <td><a href="https://research.google.com/pubs/archive/aad9f93b86b7addfea4c419b9100c6cdd26cacea.pdf">Breck et al., “The ML Test Score,” IEEE Big Data 2017</a>, Model 6, Infra 4 and 6–7, Monitor 2–7; inspected 2026-11-22</td>
 <td>Production-readiness tests from experience and interviews across real ML systems; no universal metrics or release thresholds</td>
 </tr>
-<tr class="even">
+<tr>
 <td>XR14</td>
 <td><a href="https://www.uber.com/sa/en/blog/raising-the-bar-on-ml-model-deployment-safety/">Wang, Wang and Li, Uber, “Raising the Bar on ML Model Deployment Safety”</a>, Introduction, safe deployment practices, Built for Adoption, Data Quality at Scale and Continuous Validation; inspected 2026-11-22</td>
 <td>Uber’s 2025 scale, safeguards, adoption and reported detection improvement; transfer requires a local loss model and platform evidence</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>XR15</td>
 <td><a href="https://proceedings.neurips.cc/paper/2019/file/846c260d715e5b854ffad5f70a516c88-Paper.pdf">Rabanser, Günnemann and Lipton, “Failing Loudly,” NeurIPS 2019</a>, Abstract, §3.1 and §5; inspected 2026-11-22</td>
 <td>Empirical shift-detector comparison and documented representation/sample boundaries; not a universal detector or quality guarantee</td>
 </tr>
-<tr class="even">
+<tr>
 <td>XR16</td>
 <td><a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/">GitLab, “Postmortem of database outage of January 31”</a>, Timeline, Broken recovery procedures, Recovering GitLab.com, Root cause analysis and Improving recovery procedures; inspected 2026-11-23</td>
 <td>Documents the 2017 failure, unavailable/missing recovery paths, six-hour snapshot choice, reported data loss, approximately 18-hour storage-bound restore and follow-up; not current GitLab architecture or a universal restore estimate</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>XR17</td>
 <td><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_backing_up_data_periodic_recovery_testing_data.html">AWS Well-Architected, REL09-BP04</a>, Desired outcome, Common anti-patterns and Implementation steps 1–7; <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-database-disaster-recovery/testing.html">AWS Prescriptive Guidance, Testing to achieve confidence</a>, checks, considerations, drift and observability; inspected 2026-11-23</td>
 <td>Current provider guidance on tested restore evidence, corruption cases and objective measurement; not proof that a configured workload meets its objectives</td>
 </tr>
-<tr class="even">
+<tr>
 <td>XR18</td>
 <td><a href="https://www.postgresql.org/docs/current/continuous-archiving.html">PostgreSQL 19 documentation, Continuous Archiving and Point-in-Time Recovery</a>, §§25.3.2–25.3.3 and 25.3.6; inspected 2026-11-23</td>
 <td>Current base/incremental/WAL dependency and timeline semantics; deployed-version and tool behavior still requires local inspection</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>XR19</td>
 <td><a href="https://www.uber.com/us/en/blog/taming-ml-firehose/">Uber, “Taming the ML Firehose: Scaling Feature Consistency”</a>, Problem, Solution, Scale Challenges, Online Architecture Deep Dive, High Throughput and Conclusion; inspected 2026-11-24</td>
 <td>Documents online/offline mismatches, exact inference-feature logging, scale constraints and reported rollout outcomes; no proof that logging is complete, unbiased or economical elsewhere</td>
 </tr>
-<tr class="even">
+<tr>
 <td>XR20</td>
 <td><a href="https://medium.com/airbnb-engineering/chronon-a-declarative-feature-engineering-framework-b7b8ce796e04">Nikhil Simha, Airbnb, “Chronon — A declarative feature Engineering framework”</a>, entity sources, computation contexts/types and conclusion; <a href="https://chronon.ai/authoring_features/Join.html">Chronon Join documentation</a>, timeline and accuracy scenarios; inspected 2026-11-24</td>
 <td>Airbnb’s shared online/offline computation decision, temporal/snapshot semantics and reported adoption/productivity; source history and chosen accuracy mode remain local obligations</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>XR21</td>
 <td><a href="https://github.com/feast-dev/feast/blob/master/docs/getting-started/concepts/point-in-time-joins.md">Feast, “Point-in-time joins”</a>, full page, especially “Retrieving features as of the event time”; inspected 2026-11-24</td>
 <td>Current event-time versus optional created-time filtering semantics; availability meaning and store support remain deployment inputs</td>
 </tr>
-<tr class="even">
+<tr>
 <td>XR22</td>
 <td><a href="https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/">Cloudflare, “Details of the Cloudflare outage on July 2, 2019”</a>, “The events of July 2,” “What happened,” “How Cloudflare operates,” “WAF Threats,” “Quicksilver” and “What went wrong,” lines 886–922 and 935–981; inspected 2026-11-25</td>
 <td>Documents the urgency constraint, functional-test gap, seconds-scale global distribution, CPU exhaustion, operator-access coupling and mitigation; not current Cloudflare architecture or a universal rollout prescription</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>XR23</td>
 <td><a href="https://sre.google/workbook/configuration-design/">Google SRE Workbook, “Configuration Design and Best Practices”</a>, “Semantic validation,” “Ownership and Change Tracking” and “Safe Configuration Change Application,” lines 143–182; inspected 2026-11-25</td>
 <td>Grounds semantic validation, provenance, gradual application, rollback and loss-of-control safeguards; workload limits and stale-state policy remain local decisions</td>
 </tr>
-<tr class="even">
+<tr>
 <td>XR24</td>
 <td><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops04-bp01.html">AWS Well-Architected, OPS04-BP01</a>, “Implementation guidance,” lines 37–42 and implementation steps; inspected 2026-11-25</td>
 <td>Current guidance for fault-aligned fractional stages, health signals and bake time; does not prove any deployed gate is sufficient</td>
@@ -374,7 +378,7 @@
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

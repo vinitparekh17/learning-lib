@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f7f1">
+<meta name="color-scheme" content="light dark">
 <title>X02 — Worked retry decisions and checks | SDE Foundations</title>
 <link rel="icon" href="/assets/mark.png" type="image/png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/catalog.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -18,10 +19,13 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
+<div class="theme-setting" hidden><label for="theme-choice">Theme</label>
+<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</div>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -48,29 +52,29 @@
 <p>Replay the same arrival trace against policies with zero retries and a bounded retry budget. Include a short transient disconnect and a sustained capacity loss, then restore capacity with a queue still present. Count logical requests that return valid evidence by their deadline divided by all eligible original requests. Alongside it record attempts per logical request, outstanding work after cancellation, peak queue and time to drain. Control model version, output requirements and cache state. A retry that rescues the disconnect but prolongs overload calls for different treatment of those failure classes. Stop admitting retries when the added load prevents the queue from draining within the recovery target. Production thresholds require measured service curves and an agreed recovery target.</p>
 <h2 id="reproduce-the-arithmetic">Reproduce the arithmetic</h2>
 <p>The following checks use a deterministic teaching model with a single queue and inclusive deadline.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode python" tabindex="0" aria-label="Code example"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> trace(retries, seconds):</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    queue <span class="op">=</span> <span class="dv">40</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    history <span class="op">=</span> [queue]</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(seconds):</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        queue <span class="op">=</span> <span class="bu">max</span>(<span class="dv">0</span>, queue <span class="op">+</span> <span class="dv">90</span> <span class="op">+</span> retries <span class="op">-</span> <span class="dv">100</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        history.append(queue)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> history</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> [trace(r, <span class="dv">4</span>)[<span class="op">-</span><span class="dv">1</span>] <span class="cf">for</span> r <span class="kw">in</span> (<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">15</span>)] <span class="op">==</span> [<span class="dv">0</span>, <span class="dv">20</span>, <span class="dv">40</span>, <span class="dv">60</span>]</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> trace(<span class="dv">2</span>, <span class="dv">5</span>) <span class="op">==</span> [<span class="dv">40</span>, <span class="dv">32</span>, <span class="dv">24</span>, <span class="dv">16</span>, <span class="dv">8</span>, <span class="dv">0</span>]</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> trace(<span class="dv">3</span>, <span class="dv">5</span>)[<span class="op">-</span><span class="dv">1</span>] <span class="op">==</span> <span class="dv">5</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">max</span>(r <span class="cf">for</span> r <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">101</span>) <span class="cf">if</span> trace(r, <span class="dv">8</span>)[<span class="op">-</span><span class="dv">1</span>] <span class="op">==</span> <span class="dv">0</span>) <span class="op">==</span> <span class="dv">5</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="dv">560</span> <span class="op">+</span> <span class="dv">30</span> <span class="op">+</span> <span class="dv">150</span> <span class="op">+</span> <span class="dv">60</span> <span class="op">==</span> <span class="dv">800</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="dv">560</span> <span class="op">+</span> <span class="dv">31</span> <span class="op">+</span> <span class="dv">150</span> <span class="op">+</span> <span class="dv">60</span> <span class="op">&gt;</span> <span class="dv">800</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="dv">610</span> <span class="op">+</span> <span class="dv">150</span> <span class="op">+</span> <span class="dv">60</span> <span class="op">==</span> <span class="dv">820</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> (<span class="dv">1</span> <span class="op">+</span> <span class="dv">2</span>) <span class="op">**</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">9</span></span></code></pre></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python" tabindex="0" aria-label="Code example"><code class="sourceCode python"><span id="cb1-1"><a href="/answers/x02.html#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> trace(retries, seconds):</span>
+<span id="cb1-2"><a href="/answers/x02.html#cb1-2" aria-hidden="true" tabindex="-1"></a>    queue <span class="op">=</span> <span class="dv">40</span></span>
+<span id="cb1-3"><a href="/answers/x02.html#cb1-3" aria-hidden="true" tabindex="-1"></a>    history <span class="op">=</span> [queue]</span>
+<span id="cb1-4"><a href="/answers/x02.html#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(seconds):</span>
+<span id="cb1-5"><a href="/answers/x02.html#cb1-5" aria-hidden="true" tabindex="-1"></a>        queue <span class="op">=</span> <span class="bu">max</span>(<span class="dv">0</span>, queue <span class="op">+</span> <span class="dv">90</span> <span class="op">+</span> retries <span class="op">-</span> <span class="dv">100</span>)</span>
+<span id="cb1-6"><a href="/answers/x02.html#cb1-6" aria-hidden="true" tabindex="-1"></a>        history.append(queue)</span>
+<span id="cb1-7"><a href="/answers/x02.html#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> history</span>
+<span id="cb1-8"><a href="/answers/x02.html#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="/answers/x02.html#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> [trace(r, <span class="dv">4</span>)[<span class="op">-</span><span class="dv">1</span>] <span class="cf">for</span> r <span class="kw">in</span> (<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">15</span>)] <span class="op">==</span> [<span class="dv">0</span>, <span class="dv">20</span>, <span class="dv">40</span>, <span class="dv">60</span>]</span>
+<span id="cb1-10"><a href="/answers/x02.html#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> trace(<span class="dv">2</span>, <span class="dv">5</span>) <span class="op">==</span> [<span class="dv">40</span>, <span class="dv">32</span>, <span class="dv">24</span>, <span class="dv">16</span>, <span class="dv">8</span>, <span class="dv">0</span>]</span>
+<span id="cb1-11"><a href="/answers/x02.html#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> trace(<span class="dv">3</span>, <span class="dv">5</span>)[<span class="op">-</span><span class="dv">1</span>] <span class="op">==</span> <span class="dv">5</span></span>
+<span id="cb1-12"><a href="/answers/x02.html#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">max</span>(r <span class="cf">for</span> r <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">101</span>) <span class="cf">if</span> trace(r, <span class="dv">8</span>)[<span class="op">-</span><span class="dv">1</span>] <span class="op">==</span> <span class="dv">0</span>) <span class="op">==</span> <span class="dv">5</span></span>
+<span id="cb1-13"><a href="/answers/x02.html#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="dv">560</span> <span class="op">+</span> <span class="dv">30</span> <span class="op">+</span> <span class="dv">150</span> <span class="op">+</span> <span class="dv">60</span> <span class="op">==</span> <span class="dv">800</span></span>
+<span id="cb1-14"><a href="/answers/x02.html#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="dv">560</span> <span class="op">+</span> <span class="dv">31</span> <span class="op">+</span> <span class="dv">150</span> <span class="op">+</span> <span class="dv">60</span> <span class="op">&gt;</span> <span class="dv">800</span></span>
+<span id="cb1-15"><a href="/answers/x02.html#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="dv">610</span> <span class="op">+</span> <span class="dv">150</span> <span class="op">+</span> <span class="dv">60</span> <span class="op">==</span> <span class="dv">820</span></span>
+<span id="cb1-16"><a href="/answers/x02.html#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> (<span class="dv">1</span> <span class="op">+</span> <span class="dv">2</span>) <span class="op">**</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">9</span></span></code></pre></div>
 <p>A complete answer explains both limits on another attempt, shows where the time goes, and states which real measurements would change the decision.</p>
 </article></div><aside class="toc-side"><nav aria-label="On this page"><p>On this page</p><ol><li class="h2"><a href="#leave-capacity-for-recovery">1. Leave capacity for recovery</a></li><li class="h2"><a href="#use-the-users-deadline">2. Use the user’s deadline</a></li><li class="h2"><a href="#count-attempts-through-the-stack">3. Count attempts through the stack</a></li><li class="h2"><a href="#test-the-outcome-people-receive">4. Test the outcome people receive</a></li><li class="h2"><a href="#reproduce-the-arithmetic">Reproduce the arithmetic</a></li></ol></nav></aside></div></main>
 <footer class="site-footer"><a href="/">SDE Foundations</a><a href="/reference/sources.html">Source register</a><a href="/reference/execution-index.html">Execution index</a></footer>
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f7f1">
+<meta name="color-scheme" content="light dark">
 <title>X08 — Point-in-time feature correctness | SDE Foundations</title>
 <link rel="icon" href="/assets/mark.png" type="image/png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/catalog.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -18,8 +19,11 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
+<div class="theme-setting" hidden><label for="theme-choice">Theme</label>
+<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</div>
 <a class="side-progress" href="/progress.html">
 <span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
@@ -44,29 +48,29 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID / revision / date</td>
 <td>X08 · 1.0 · 24 November 2026</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Prerequisites</td>
 <td>F03 measurement, A01 distribution change, A04 serving and X06 release evidence</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Capability developed</td>
 <td>Reconstruct the feature vector that was actually knowable at prediction time, despite late events, mutable dimensions, backfills and separate online/offline pipelines.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Evidence</td>
 <td>XR19–XR21. Production engineering reports and current feature-store semantics below.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Experiment</td>
 <td>Event/availability-time joins, correction versions, window boundaries and parity checks in the <a href="/answers/x08.html">worked companion</a>.</td>
 </tr>
@@ -94,29 +98,29 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Clock</th>
 <th>Meaning</th>
 <th>Example</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Prediction time <code>t_p</code></td>
 <td>When the model had to decide</td>
 <td>Claim submitted at 10:00</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Event time <code>t_e</code></td>
 <td>When the underlying fact occurred</td>
 <td>Payment occurred at 09:45</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Availability time <code>t_a</code></td>
 <td>When the feature system could read the fact</td>
 <td>Payment reached the feature pipeline at 10:07</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Revision time <code>t_r</code></td>
 <td>When a prior fact was corrected or superseded</td>
 <td>Customer tier corrected at 11:00</td>
@@ -133,7 +137,7 @@ t_p-W \le t_e &lt; t_p \quad\text{and}\quad t_a \le t_p.
 <p>Use an invented prediction at 10:00 and three transactions:</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Event</th>
 <th style="text-align: right;">Amount</th>
 <th>Event time</th>
@@ -141,19 +145,19 @@ t_p-W \le t_e &lt; t_p \quad\text{and}\quad t_a \le t_p.
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>E1</td>
 <td style="text-align: right;">40</td>
 <td>09:10</td>
 <td>09:11</td>
 </tr>
-<tr class="even">
+<tr>
 <td>E2</td>
 <td style="text-align: right;">90</td>
 <td>09:45</td>
 <td>10:07</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>E3</td>
 <td style="text-align: right;">30</td>
 <td>10:05</td>
@@ -168,19 +172,19 @@ t_p-W \le t_e &lt; t_p \quad\text{and}\quad t_a \le t_p.
 <p>Suppose customer <code>C7</code> has two versions with the same effective time:</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Value</th>
 <th>Effective event time</th>
 <th>Available/revision time</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>risk_tier=low</code></td>
 <td>08:00</td>
 <td>08:02</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>risk_tier=high</code></td>
 <td>08:00</td>
 <td>11:00</td>
@@ -222,24 +226,24 @@ t_p-W \le t_e &lt; t_p \quad\text{and}\quad t_a \le t_p.
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Strategy</th>
 <th>Strongest evidence</th>
 <th>Main limit</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Exact inference logging</td>
 <td>Reproduces what an existing model consumed</td>
 <td>Does not create unlogged experimental features; logging can drop or bias</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Shared online/offline computation</td>
 <td>Recomputes known and new features with one definition</td>
 <td>Correctness still depends on source history, clocks and execution mode</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Hybrid</td>
 <td>Logged baseline features plus point-in-time backfilled experiments</td>
 <td>Must prove keys, timestamps and versions align across both sources</td>
@@ -284,24 +288,24 @@ t_p-W \le t_e &lt; t_p \quad\text{and}\quad t_a \le t_p.
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Source</th>
 <th>Inspected locator</th>
 <th>Application boundary</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>XR19 · Uber</td>
 <td><a href="https://www.uber.com/us/en/blog/taming-ml-firehose/">Taming the ML Firehose</a>, Problem, Solution, Scale Challenges, Online Architecture, High Throughput and Conclusion</td>
 <td>Documents Uber’s observed skew, feature-logging decision, scale trade-offs and reported rollout results. It does not prove logging is complete, unbiased or affordable for another workload.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>XR20 · Airbnb / Chronon</td>
 <td><a href="https://medium.com/airbnb-engineering/chronon-a-declarative-feature-engineering-framework-b7b8ce796e04">Chronon engineering report</a>, computation contexts/types and conclusion; <a href="https://chronon.ai/authoring_features/Join.html">Chronon Join</a>, timeline and accuracy scenarios</td>
 <td>Documents a shared online/offline computation design, temporal versus snapshot semantics and Airbnb’s reported adoption/productivity. It does not make an arbitrary source bitemporal or guarantee a caller chose the right accuracy mode.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>XR21 · Feast</td>
 <td><a href="https://github.com/feast-dev/feast/blob/master/docs/getting-started/concepts/point-in-time-joins.md">Point-in-time joins</a>, full page, especially “Retrieving features as of the event time”</td>
 <td>Current implementation semantics distinguish event-time filtering from optional created-time filtering. Availability meaning and offline-store support remain deployment inputs.</td>
@@ -315,7 +319,7 @@ t_p-W \le t_e &lt; t_p \quad\text{and}\quad t_a \le t_p.
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

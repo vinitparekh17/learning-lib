@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f7f1">
+<meta name="color-scheme" content="light dark">
 <title>F04 — Vectors, transformations, and optimization | SDE Foundations</title>
 <link rel="icon" href="/assets/mark.png" type="image/png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/catalog.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -18,10 +19,13 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
+<div class="theme-setting" hidden><label for="theme-choice">Theme</label>
+<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</div>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -44,33 +48,33 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID, revision, date</td>
 <td>F04 · 1.0 · 2026-11-05</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Prerequisites</td>
 <td>Arithmetic and elementary algebra. The slope derivation starts from subtraction and division. F02 supplies the distinction between a score and an event probability.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Capability</td>
 <td>Trace a similarity score to its inputs, check a model update by hand, and decide what evidence would justify using it.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Source check</td>
 <td>Selected passages of the authors’ January 2024 draft of <em>Mathematics for Machine Learning</em> (R02), listed below.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Experiment status</td>
 <td>Original hypothetical cases. Exact arithmetic and ranking checks executed.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Companion</td>
 <td><a href="/answers/f04.html">Hints, worked solutions, and executable checks</a></td>
 </tr>
@@ -84,29 +88,29 @@
 <p>To calculate Dq, take one row at a time. Multiply corresponding coordinates by the query weights and add. The first row gives 2 × 1 + 0 × 0 = 2. The second gives 3 and the third gives 0. This row-by-column calculation is a <strong>dot product</strong>. In one multiplication we have a score for each passage.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Quantity</th>
 <th>Shape</th>
 <th>Meaning of one entry</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>D</td>
 <td>3 × 2</td>
 <td>Count for one passage and one reference type</td>
 </tr>
-<tr class="even">
+<tr>
 <td>q</td>
 <td>2 × 1</td>
 <td>Query weight for one reference type</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Dq</td>
 <td>3 × 1</td>
 <td>Score for one passage</td>
 </tr>
-<tr class="even">
+<tr>
 <td>DᵀD</td>
 <td>2 × 2</td>
 <td>Sum across passages of products of two feature counts</td>
@@ -119,7 +123,7 @@
 <p>The Euclidean norm is a vector’s length. Square its coordinates, add them, and take the square root. Passage B has length √(3² + 4²) = 5. Its unit vector is (3/5, 4/5)ᵀ. Dividing each coordinate by the same positive length preserves its proportions and makes its length one. For nonzero q and d, the dot product of their unit vectors is the cosine of the angle between them.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Passage</th>
 <th style="text-align: right;">Raw score against q</th>
 <th style="text-align: right;">Length</th>
@@ -127,19 +131,19 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>A (2, 0)</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr>
 <td>B (3, 4)</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">3/5</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>C (0, 2)</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">2</td>
@@ -154,15 +158,15 @@
 <p>Suppose the same service wants to estimate active review time. Let x count pages and y measure review minutes. Choose the model ŷ = wx, where w is minutes per page. The model assumes proportionate time and a zero intercept. An intake task with a fixed setup cost could violate that assumption. Use two constructed training cases, (x, y) = (1, 2) and (2, 4). The design matrix now has shape 2 × 1, with rows [1] and [2]. Multiplying by the single weight gives two predictions.</p>
 <p>Start at w = 1. The predictions are 1 and 2 minutes. Subtract the targets to get residuals −1 and −2 minutes. Average their squares to obtain a <strong>mean squared error</strong> of (1 + 4)/2 = 2.5 minutes². Squaring prevents an underestimate from canceling an overestimate and makes a two-minute error contribute four times as much as a one-minute error. A stakeholder who cares mainly about missed deadlines may want a different evaluation measure.</p>
 <p>Keeping w symbolic exposes the whole loss curve:</p>
-<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>w</mi><mo>−</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mi>/</mi><mn>2</mn><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">L(w) = [(w-2)^2+(2w-4)^2]/2 = (5/2)(w-2)^2.</annotation></semantics></math></p>
+<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>w</mi><mo>−</mo><mn>4</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mi>/</mi><mn>2</mn><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">L(w) = [(w-2)^2+(2w-4)^2]/2 = (5/2)(w-2)^2.</annotation></semantics></math></p>
 <p>The square reaches zero at w = 2, so this dataset has an exact fit. Knowing that answer makes this an effective debugging case. We can check whether the update heads toward a known minimum and calculate how far it goes.</p>
 <h2 id="derive-the-slope-before-choosing-a-step">Derive the slope before choosing a step</h2>
 <p>Perturb w by a small nonzero amount h. Expanding the square gives</p>
-<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>5</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>h</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>h</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">L(w+h)-L(w) = 5(w-2)h+(5/2)h^2.</annotation></semantics></math></p>
+<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo>+</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>5</mn><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>h</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><msup><mi>h</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">L(w+h)-L(w) = 5(w-2)h+(5/2)h^2.</annotation></semantics></math></p>
 <p>Divide by h to get the change in loss per unit change in w. The quotient is 5(w−2) + (5/2)h. As h approaches zero the last term vanishes. The <strong>derivative</strong> is therefore L′(w) = 5(w−2). At w = 1 the slope is −5. Increasing w a little lowers the loss. After crossing w = 2 the slope becomes positive and a further increase raises the loss. With several weights, the gradient collects one partial derivative per weight, each calculated with the other weights fixed. Here one scalar gives the entire gradient.</p>
 <p>Gradient descent uses the update w_new = w − ηL′(w), with a positive step size η. For η = 0.1, the first step goes from 1 to 1.5. The two predictions become 1.5 and 3. Their residuals are −0.5 and −1, so the new mean squared error is (0.25 + 1)/2 = 0.625 minutes². Verify the loss both ways, from the predictions and from the simplified quadratic. Agreement catches mistakes such as missing the division by two.</p>
 <p>What makes this particular step safe? Subtract the optimum from both sides of the update:</p>
-<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mrow><mi>n</mi><mi>e</mi><mi>w</mi></mrow></msub><mo>−</mo><mn>2</mn><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>5</mn><mi>η</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">w_{new}-2=(1-5η)(w-2).</annotation></semantics></math></p>
+<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mrow><mi>n</mi><mi>e</mi><mi>w</mi></mrow></msub><mo>−</mo><mn>2</mn><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>5</mn><mi>η</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">w_{new}-2=(1-5η)(w-2).</annotation></semantics></math></p>
 <p>Each update scales the distance from the optimum by |1−5η|. Starting away from the optimum, the loss decreases exactly when that factor is less than one, or 0 &lt; η &lt; 0.4. At η = 0.2 the update lands on the optimum in one step. At η = 0.4 it bounces to the other side at the same distance. A larger step can increase the loss even though the slope was correct. This range comes from the curvature of this specific quadratic and the chosen units. Changing the loss scaling changes its derivative and the suitable step size.</p>
 <h2 id="decide-whether-the-fit-earns-a-trial">Decide whether the fit earns a trial</h2>
 <p>Consider one invented held-out two-page invoice that takes two minutes because its evidence is already assembled. At w = 1 the prediction is exact. After the training step, w = 1.5 predicts three minutes and the squared error rises from zero to one minute². That single case establishes a counterexample to the claim that every new case improves when training loss falls. Estimating an average effect across new invoices requires a representative evaluation set.</p>
@@ -185,34 +189,34 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Claim or calculation</th>
 <th>Source and inspected locator</th>
 <th>Scope</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Product dimensions and row-by-column sum</td>
 <td>R02 §2.2, printed pp. 22–23, equations 2.13–2.14</td>
 <td>Matrix multiplication</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Euclidean length, dot product, angle</td>
 <td>R02 §§3.1–3.2.1, p. 72, equations 3.4–3.5, and §3.4, p. 76, equations 3.24–3.25</td>
 <td>Cosine uses two nonzero vectors</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Derivative as limiting slope</td>
 <td>R02 §5.1, pp. 141–142, definitions 5.1–5.2</td>
 <td>Scalar differentiable function</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Gradient descent update</td>
 <td>R02 §7.1, p. 228, equations 7.5–7.6</td>
 <td>Book uses a row gradient and transposes it for a column update. The scalar case has one component.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Document ranking, loss curve, stable step interval, held-out case</td>
 <td>Original constructed examples above and checks in the companion</td>
 <td>Conditional arithmetic. Actual relevance labels, time distributions, and operating costs require application evidence.</td>
@@ -226,7 +230,7 @@
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

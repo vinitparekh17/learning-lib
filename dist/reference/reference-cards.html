@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f7f1">
+<meta name="color-scheme" content="light dark">
 <title>SDE Foundations — Reference Cards | SDE Foundations</title>
 <link rel="icon" href="/assets/mark.png" type="image/png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/catalog.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -18,10 +19,13 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link " href="/topics.html"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link active" href="/reference.html" aria-current="page"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link active" href="/reference.html" aria-current="page"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
+<div class="theme-setting" hidden><label for="theme-choice">Theme</label>
+<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</div>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -41,29 +45,29 @@
 <h2 id="foundations">Foundations</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Module</th>
 <th>Question</th>
 <th>Recall cue</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>[[SDE_F01</td>
 <td>F01]]</td>
 <td>Is the algorithm correct and under what model?</td>
 </tr>
-<tr class="even">
+<tr>
 <td>[[SDE_F02</td>
 <td>F02]]</td>
 <td>What should we do under uncertainty?</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>[[SDE_F03</td>
 <td>F03]]</td>
 <td>Did the system improve or the measurement change?</td>
 </tr>
-<tr class="even">
+<tr>
 <td>[[SDE_F04</td>
 <td>F04]]</td>
 <td>What computation sits underneath learning?</td>
@@ -78,39 +82,39 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Module</th>
 <th>Question</th>
 <th>Recall cue</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>[[SDE_S01</td>
 <td>S01]]</td>
 <td>Why do equivalent algorithms cost differently?</td>
 </tr>
-<tr class="even">
+<tr>
 <td>[[SDE_S02</td>
 <td>S02]]</td>
 <td>How do we preserve trustworthy history?</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>[[SDE_S03</td>
 <td>S03]]</td>
 <td>How do concurrent valid actions violate a global rule?</td>
 </tr>
-<tr class="even">
+<tr>
 <td>[[SDE_S04</td>
 <td>S04]]</td>
 <td>What survives failures and partitions?</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>[[SDE_S05</td>
 <td>S05]]</td>
 <td>What happens when demand meets finite capacity?</td>
 </tr>
-<tr class="even">
+<tr>
 <td>[[SDE_S06</td>
 <td>S06]]</td>
 <td>Where do reliability and authority meet?</td>
@@ -125,34 +129,34 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Module</th>
 <th>Question</th>
 <th>Recall cue</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>[[SDE_A01</td>
 <td>A01]]</td>
 <td>Will the learned behavior generalize?</td>
 </tr>
-<tr class="even">
+<tr>
 <td>[[SDE_A02</td>
 <td>A02]]</td>
 <td>What does attention compute?</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>[[SDE_A03</td>
 <td>A03]]</td>
 <td>Is the answer supported by current permitted evidence?</td>
 </tr>
-<tr class="even">
+<tr>
 <td>[[SDE_A04</td>
 <td>A04]]</td>
 <td>What limits inference serving?</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>[[SDE_A05</td>
 <td>A05]]</td>
 <td>How should an agent be evaluated and bounded?</td>
@@ -167,24 +171,24 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Module</th>
 <th>Question</th>
 <th>Recall cue</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>[[SDE_B01</td>
 <td>B01]]</td>
 <td>Is there a recurring problem and authorized commitment?</td>
 </tr>
-<tr class="even">
+<tr>
 <td>[[SDE_B02</td>
 <td>B02]]</td>
 <td>Does each useful outcome fund its work?</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>[[SDE_B03</td>
 <td>B03]]</td>
 <td>Can customers find, adopt and keep the offer?</td>
@@ -199,39 +203,39 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Module</th>
 <th>Decision</th>
 <th>Key boundary</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>[[SDE_C01</td>
 <td>C01]]</td>
 <td>Where must duplicate-effect prevention live?</td>
 </tr>
-<tr class="even">
+<tr>
 <td>[[SDE_C02</td>
 <td>C02]]</td>
 <td>Does better model quality improve customer outcome?</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>[[SDE_C03</td>
 <td>C03]]</td>
 <td>Which optimization buys useful capacity?</td>
 </tr>
-<tr class="even">
+<tr>
 <td>[[SDE_C04</td>
 <td>C04]]</td>
 <td>Which product boundary is viable?</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>[[SDE_C05</td>
 <td>C05]]</td>
 <td>How far should autonomy go?</td>
 </tr>
-<tr class="even">
+<tr>
 <td>[[SDE_C06</td>
 <td>C06]]</td>
 <td>How should architecture respond to supplier change?</td>
@@ -251,7 +255,7 @@
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

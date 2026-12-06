@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f7f1">
+<meta name="color-scheme" content="light dark">
 <title>F03 — Hints and worked answers | SDE Foundations</title>
 <link rel="icon" href="/assets/mark.png" type="image/png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/catalog.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -18,10 +19,13 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
+<div class="theme-setting" hidden><label for="theme-choice">Theme</label>
+<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</div>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -43,29 +47,29 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID and revision</td>
 <td>F03 answers · 1.0 · 2026-11-03</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Prerequisite</td>
 <td><a href="/learn/f03.html">F03 learning pack</a></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Capability</td>
 <td>Audit a measurement claim and design a comparison that can answer it</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Evidence</td>
 <td>R03 and R13 locators are in the core pack. All data below are constructed.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Check status</td>
 <td>Exact arithmetic executed on the included examples. The live experiment is a design exercise.</td>
 </tr>
@@ -97,24 +101,24 @@
 <col style="width: 36%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Measure</th>
 <th style="text-align: right;">A</th>
 <th style="text-align: right;">B</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Cost per eligible case</td>
 <td style="text-align: right;">420 / 100 = 4.20</td>
 <td style="text-align: right;">480 / 100 = 4.80</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Cost per verified success</td>
 <td style="text-align: right;">420 / 84 = 5.00</td>
 <td style="text-align: right;">480 / 89 ≈ 5.39</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Extra cost per net extra verified success on this suite</td>
 <td style="text-align: right;">—</td>
 <td style="text-align: right;">(480 − 420) / (89 − 84) = 12.00</td>
@@ -132,28 +136,28 @@
 <h2 id="assessment-criteria">Assessment criteria</h2>
 <p>A complete plan names the decision, population, case, assignment unit, denominator, outcome window, data split, independent units, exclusions, guardrails, cost, stopping rule, and inference boundary. It identifies a concrete mechanism for leakage, selection, or interference and changes the design to address it. The rubric describes an answer a learner could produce. No learner assessment was performed.</p>
 <h2 id="reproducible-arithmetic">Reproducible arithmetic</h2>
-<div class="sourceCode" id="cb1"><pre class="sourceCode python" tabindex="0" aria-label="Code example"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> fractions <span class="im">import</span> Fraction <span class="im">as</span> F</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> (F(<span class="dv">72</span>, <span class="dv">80</span>), F(<span class="dv">12</span>, <span class="dv">20</span>)), (F(<span class="dv">19</span>, <span class="dv">20</span>), F(<span class="dv">52</span>, <span class="dv">80</span>))</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> F(<span class="dv">71</span>, <span class="dv">100</span>) <span class="op">-</span> F(<span class="dv">84</span>, <span class="dv">100</span>) <span class="op">==</span> F(<span class="op">-</span><span class="dv">13</span>, <span class="dv">100</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> routine_weight <span class="kw">in</span> (F(<span class="dv">4</span>, <span class="dv">5</span>), F(<span class="dv">1</span>, <span class="dv">2</span>)):</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> total(rates):</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> routine_weight <span class="op">*</span> rates[<span class="dv">0</span>] <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> routine_weight) <span class="op">*</span> rates[<span class="dv">1</span>]</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> total(b) <span class="op">-</span> total(a) <span class="op">==</span> F(<span class="dv">5</span>, <span class="dv">100</span>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">sum</span>((<span class="dv">76</span>, <span class="dv">8</span>, <span class="dv">13</span>, <span class="dv">3</span>)) <span class="op">==</span> <span class="dv">100</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> (<span class="dv">76</span> <span class="op">+</span> <span class="dv">13</span>) <span class="op">-</span> (<span class="dv">76</span> <span class="op">+</span> <span class="dv">8</span>) <span class="op">==</span> <span class="dv">5</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> F(<span class="dv">420</span>, <span class="dv">84</span>) <span class="op">&lt;</span> F(<span class="dv">52</span>, <span class="dv">10</span>) <span class="op">&lt;</span> F(<span class="dv">480</span>, <span class="dv">89</span>)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> F(<span class="dv">480</span> <span class="op">-</span> <span class="dv">420</span>, <span class="dv">89</span> <span class="op">-</span> <span class="dv">84</span>) <span class="op">==</span> <span class="dv">12</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>waits <span class="op">=</span> [<span class="dv">1</span>] <span class="op">*</span> <span class="dv">9</span> <span class="op">+</span> [<span class="dv">21</span>]</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">sum</span>(waits) <span class="op">==</span> <span class="bu">sum</span>([<span class="dv">3</span>] <span class="op">*</span> <span class="dv">10</span>)</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">sum</span>(t <span class="op">&gt;</span> <span class="dv">10</span> <span class="cf">for</span> t <span class="kw">in</span> waits) <span class="op">==</span> <span class="dv">1</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"PASS: workload mix, paired counts, budget, marginal cost, and deadline example"</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python" tabindex="0" aria-label="Code example"><code class="sourceCode python"><span id="cb1-1"><a href="/answers/f03.html#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> fractions <span class="im">import</span> Fraction <span class="im">as</span> F</span>
+<span id="cb1-2"><a href="/answers/f03.html#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="/answers/f03.html#cb1-3" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> (F(<span class="dv">72</span>, <span class="dv">80</span>), F(<span class="dv">12</span>, <span class="dv">20</span>)), (F(<span class="dv">19</span>, <span class="dv">20</span>), F(<span class="dv">52</span>, <span class="dv">80</span>))</span>
+<span id="cb1-4"><a href="/answers/f03.html#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> F(<span class="dv">71</span>, <span class="dv">100</span>) <span class="op">-</span> F(<span class="dv">84</span>, <span class="dv">100</span>) <span class="op">==</span> F(<span class="op">-</span><span class="dv">13</span>, <span class="dv">100</span>)</span>
+<span id="cb1-5"><a href="/answers/f03.html#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> routine_weight <span class="kw">in</span> (F(<span class="dv">4</span>, <span class="dv">5</span>), F(<span class="dv">1</span>, <span class="dv">2</span>)):</span>
+<span id="cb1-6"><a href="/answers/f03.html#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> total(rates):</span>
+<span id="cb1-7"><a href="/answers/f03.html#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> routine_weight <span class="op">*</span> rates[<span class="dv">0</span>] <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> routine_weight) <span class="op">*</span> rates[<span class="dv">1</span>]</span>
+<span id="cb1-8"><a href="/answers/f03.html#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> total(b) <span class="op">-</span> total(a) <span class="op">==</span> F(<span class="dv">5</span>, <span class="dv">100</span>)</span>
+<span id="cb1-9"><a href="/answers/f03.html#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">sum</span>((<span class="dv">76</span>, <span class="dv">8</span>, <span class="dv">13</span>, <span class="dv">3</span>)) <span class="op">==</span> <span class="dv">100</span></span>
+<span id="cb1-10"><a href="/answers/f03.html#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> (<span class="dv">76</span> <span class="op">+</span> <span class="dv">13</span>) <span class="op">-</span> (<span class="dv">76</span> <span class="op">+</span> <span class="dv">8</span>) <span class="op">==</span> <span class="dv">5</span></span>
+<span id="cb1-11"><a href="/answers/f03.html#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> F(<span class="dv">420</span>, <span class="dv">84</span>) <span class="op">&lt;</span> F(<span class="dv">52</span>, <span class="dv">10</span>) <span class="op">&lt;</span> F(<span class="dv">480</span>, <span class="dv">89</span>)</span>
+<span id="cb1-12"><a href="/answers/f03.html#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> F(<span class="dv">480</span> <span class="op">-</span> <span class="dv">420</span>, <span class="dv">89</span> <span class="op">-</span> <span class="dv">84</span>) <span class="op">==</span> <span class="dv">12</span></span>
+<span id="cb1-13"><a href="/answers/f03.html#cb1-13" aria-hidden="true" tabindex="-1"></a>waits <span class="op">=</span> [<span class="dv">1</span>] <span class="op">*</span> <span class="dv">9</span> <span class="op">+</span> [<span class="dv">21</span>]</span>
+<span id="cb1-14"><a href="/answers/f03.html#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">sum</span>(waits) <span class="op">==</span> <span class="bu">sum</span>([<span class="dv">3</span>] <span class="op">*</span> <span class="dv">10</span>)</span>
+<span id="cb1-15"><a href="/answers/f03.html#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">sum</span>(t <span class="op">&gt;</span> <span class="dv">10</span> <span class="cf">for</span> t <span class="kw">in</span> waits) <span class="op">==</span> <span class="dv">1</span></span>
+<span id="cb1-16"><a href="/answers/f03.html#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"PASS: workload mix, paired counts, budget, marginal cost, and deadline example"</span>)</span></code></pre></div>
 </article></div><aside class="toc-side"><nav aria-label="On this page"><p>On this page</p><ol><li class="h2"><a href="#hints">Hints</a></li><li class="h2"><a href="#the-dashboard-and-the-common-workload">1. The dashboard and the common workload</a></li><li class="h2"><a href="#pair-the-outcomes">2. Pair the outcomes</a></li><li class="h2"><a href="#assignment-and-interference">3. Assignment and interference</a></li><li class="h2"><a href="#cost-and-decision">4. Cost and decision</a></li><li class="h2"><a href="#an-adjudication-and-stopping-plan">5. An adjudication and stopping plan</a></li><li class="h2"><a href="#debugging-assistant-transfer">6. Debugging assistant transfer</a></li><li class="h2"><a href="#assessment-criteria">Assessment criteria</a></li><li class="h2"><a href="#reproducible-arithmetic">Reproducible arithmetic</a></li></ol></nav></aside></div></main>
 <footer class="site-footer"><a href="/">SDE Foundations</a><a href="/reference/sources.html">Source register</a><a href="/reference/execution-index.html">Execution index</a></footer>
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

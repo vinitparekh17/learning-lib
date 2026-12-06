@@ -289,7 +289,12 @@ function findResults(documents, query, scopeValue) {
     }
     if (best) results.push(best);
   }
-  return results.sort((a, b) => b.score - a.score || a.doc.title.localeCompare(b.doc.title)).slice(0, 14);
+  const destinations = new Set();
+  return results.sort((a, b) => b.score - a.score || a.doc.title.localeCompare(b.doc.title)).filter(result => {
+    if (destinations.has(result.section.url)) return false;
+    destinations.add(result.section.url);
+    return true;
+  }).slice(0, 14);
 }
 
 function snippet(text, lower, terms) {
@@ -321,7 +326,7 @@ function renderResults(results) {
     link.className = "search-result";
     link.href = section.url;
     const label = document.createElement("small");
-    label.textContent = doc.category === "references" ? "Reference" : doc.key + (doc.category === "answers" ? " · Worked answers" : " · Lesson");
+    label.textContent = doc.category === "concepts" ? "Concepts" : doc.category === "references" ? "Reference" : doc.key + (doc.category === "answers" ? " · Worked answers" : " · Lesson");
     const title = document.createElement("strong");
     appendHighlighted(title, doc.title, terms);
     link.append(label, title);

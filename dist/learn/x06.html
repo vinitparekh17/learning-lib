@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f7f1">
+<meta name="color-scheme" content="light dark">
 <title>X06 — AI release gates under distribution shift | SDE Foundations</title>
 <link rel="icon" href="/assets/mark.png" type="image/png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/catalog.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -18,10 +19,13 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
+<div class="theme-setting" hidden><label for="theme-choice">Theme</label>
+<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</div>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 31</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -44,29 +48,29 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID / revision / date</td>
 <td>X06 · 1.0 · 22 November 2026</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Prerequisites</td>
 <td>F03 measurement, A01 generalization, A04 serving, C05 decision risk and X04 experiment choice</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Capability developed</td>
 <td>Build an AI release ladder that joins offline slice evidence, live shadowing, bounded user exposure, delayed outcomes and a rehearsed rollback into one decision.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Evidence</td>
 <td>XR13–XR15. Primary paper and production passages below.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Experiment</td>
 <td>Slice, shadow, exposure-budget and rollback checks in the <a href="/answers/x06.html">worked companion</a>.</td>
 </tr>
@@ -92,7 +96,7 @@
 <col style="width: 23%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Stage</th>
 <th style="text-align: right;">Candidate exposure</th>
 <th>Question answered</th>
@@ -100,43 +104,43 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>0 · Manifest</td>
 <td style="text-align: right;">None</td>
 <td>Can we identify and restore the complete compatible bundle?</td>
 <td>Missing artifact lineage or rollback rehearsal</td>
 </tr>
-<tr class="even">
+<tr>
 <td>1 · Offline slices</td>
 <td style="text-align: right;">Saved data</td>
 <td>Does quality meet absolute and relative gates on decision-relevant populations?</td>
 <td>Any critical slice crosses its loss threshold</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>2 · Replay/backtest</td>
 <td style="text-align: right;">Historical production trace</td>
 <td>Does the entire pipeline reproduce features, outputs, latency and costs?</td>
 <td>Training-serving skew or capacity breach</td>
 </tr>
-<tr class="even">
+<tr>
 <td>3 · Shadow</td>
 <td style="text-align: right;">Live inputs, no candidate decisions</td>
 <td>Can the candidate load and behave on current traffic without affecting users?</td>
 <td>Runtime error, unexplained divergence or excess compute</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>4 · Canary</td>
 <td style="text-align: right;">Small stable user cohort</td>
 <td>Do user-facing and delayed outcomes remain inside an exposure budget?</td>
 <td>Guardrail breach or exhausted risk budget</td>
 </tr>
-<tr class="even">
+<tr>
 <td>5 · Ramp</td>
 <td style="text-align: right;">Increasing cohorts</td>
 <td>Does evidence remain valid across time, region, caller and load?</td>
 <td>Slice regression, drift or rollback degradation</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>6 · Steady state</td>
 <td style="text-align: right;">Full traffic</td>
 <td>Is the model, data and outcome relationship still acceptable?</td>
@@ -149,7 +153,7 @@
 <p>Use an invented validation population:</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Slice</th>
 <th style="text-align: right;">Share</th>
 <th style="text-align: right;">Baseline supported decision</th>
@@ -158,21 +162,21 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Common documents</td>
 <td style="text-align: right;">90%</td>
 <td style="text-align: right;">90.0%</td>
 <td style="text-align: right;">91.5%</td>
 <td style="text-align: right;">+1.5 pp</td>
 </tr>
-<tr class="even">
+<tr>
 <td>State-specific forms</td>
 <td style="text-align: right;">5%</td>
 <td style="text-align: right;">82.0%</td>
 <td style="text-align: right;">74.0%</td>
 <td style="text-align: right;">−8.0 pp</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Low-quality scans</td>
 <td style="text-align: right;">5%</td>
 <td style="text-align: right;">70.0%</td>
@@ -241,24 +245,24 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Source</th>
 <th>Inspected locator</th>
 <th>Application boundary</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>XR13 · Breck et al., Google</td>
 <td><a href="https://research.google.com/pubs/archive/aad9f93b86b7addfea4c419b9100c6cdd26cacea.pdf">The ML Test Score</a>, Model 6, Infra 4 and 6–7, Monitor 2–7</td>
 <td>Production-readiness controls drawn from interviews and experience across real systems. It supplies tests, not universal metrics or thresholds.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>XR14 · Wang, Wang and Li, Uber</td>
 <td><a href="https://www.uber.com/sa/en/blog/raising-the-bar-on-ml-model-deployment-safety/">Raising the Bar on ML Model Deployment Safety</a>, Introduction, “ML Model Safe Deployment Practices,” “Built for Adoption,” “Data Quality at Scale with Hue,” and “Continuous Validation”</td>
 <td>Documents Uber’s 2025 scale, chosen safeguards, adoption and reported time-to-detection improvement. It does not prove the same controls or rates fit another loss model.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>XR15 · Rabanser, Günnemann and Lipton</td>
 <td><a href="https://proceedings.neurips.cc/paper/2019/file/846c260d715e5b854ffad5f70a516c88-Paper.pdf">Failing Loudly</a>, Abstract, §3.1 and §5</td>
 <td>Empirical comparison of shift detectors under studied datasets and perturbations. It demonstrates useful methods and failure boundaries, not a universal detector or quality guarantee.</td>
@@ -272,7 +276,7 @@
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

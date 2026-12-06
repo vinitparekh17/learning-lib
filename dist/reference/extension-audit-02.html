@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f7f1">
+<meta name="color-scheme" content="light dark">
 <title>Extension audit 02 — X05–X06 | SDE Foundations</title>
 <link rel="icon" href="/assets/mark.png" type="image/png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/catalog.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -18,10 +19,13 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link " href="/topics.html"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link active" href="/reference.html" aria-current="page"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link active" href="/reference.html" aria-current="page"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
+<div class="theme-setting" hidden><label for="theme-choice">Theme</label>
+<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</div>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 30</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -43,25 +47,25 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Result</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Scope</td>
 <td>X05–X06 lessons, worked companions, XR10–XR15 evidence boundaries, generated routes, search, links and navigation</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Audit date</td>
 <td>23 November 2026</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Outcome</td>
 <td>Passed. No factual claim or worked result required correction; two concrete gaps were selected for the next balanced Cloud/AI batch.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Learner state</td>
 <td>Not inspected or inferred. Browser progress remains learner-controlled.</td>
 </tr>
@@ -79,7 +83,7 @@
 <col style="width: 25%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Extension</th>
 <th>Primary-passage boundary</th>
 <th>Companion and example check</th>
@@ -87,13 +91,13 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><a href="/learn/x05.html">X05 — Safe data migrations</a></td>
 <td>XR10 supports Stripe’s constraints, four-phase dual-write/read/write/removal sequence, offline identity discovery, production read comparison and reported no-downtime outcome. XR11 supports PostgreSQL’s separation of new-write enforcement from historical validation with <code>NOT VALID</code>/<code>VALIDATE CONSTRAINT</code>, including its lock boundary and rewrite caveats. XR12 supports GitHub’s reported trigger-related lock failures, binlog-driven <code>gh-ost</code> design, pause/test controls and production adoption. The lesson does not claim dual writes are atomic or that either database mechanism transfers unchanged.</td>
 <td>Five practice items map to five worked sections. The executable model rejects stale revision 41 after live revision 42, surfaces equal-revision conflicts, reproduces 9,600 seconds of modeled copy/rescan work and checks three contract states.</td>
 <td>Pass</td>
 </tr>
-<tr class="even">
+<tr>
 <td><a href="/learn/x06.html">X06 — AI release gates</a></td>
 <td>XR13 supports slice gates, pre-serving validation, canaries, rollback and continuous skew/quality monitoring. XR14 supports Uber’s stated platform scale, mandatory backtesting, live shadowing, gradual rollout, automatic rollback, reported shadow adoption and reduction from days to hours for surfaced regressions. XR15 supports two-sample shift detection while explicitly exposing representation-driven false negatives and sample-regime limits. The lesson treats drift as a diagnostic signal rather than a quality verdict.</td>
 <td>Five practice items map to five worked sections. The executable model reproduces the 88.60%/89.65% aggregate result, rejects the hidden −8-point slice regression, reconstructs 32% versus 2.53% shadow disagreement, derives the 1/60 exposure ceiling and counts 140,000 decisions before seven-day labels mature.</td>
@@ -118,41 +122,41 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Check</th>
 <th>Observed result</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Practice-to-companion mapping</td>
 <td>10 practice items and 10 numbered worked sections; exact mapping in X05–X06</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Executable companion examples</td>
 <td>Two Python blocks executed; all assertions passed</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Evidence IDs</td>
 <td>XR10–XR15 present once each and mapped to lesson evidence tables</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Invented-input boundary</td>
 <td>Both lessons and companions label synthetic values and deny production-threshold inference</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Markdown build</td>
 <td>Completed from saved source</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Internal routes and fragments</td>
 <td>Every generated internal target resolved</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Search catalogue</td>
 <td>Lessons, companions, roadmap and this audit indexed with distinct URLs</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Navigation</td>
 <td>X05 and X06 remain in Cloud/AI topic routes, full curriculum and progress; this audit is exposed from the homepage and reference page</td>
 </tr>
@@ -181,7 +185,7 @@
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

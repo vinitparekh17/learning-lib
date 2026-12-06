@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f7f1">
+<meta name="color-scheme" content="light dark">
 <title>A01 — Learning, generalization, and distribution change | SDE Foundations</title>
 <link rel="icon" href="/assets/mark.png" type="image/png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/catalog.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -18,10 +19,13 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
+<div class="theme-setting" hidden><label for="theme-choice">Theme</label>
+<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</div>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -44,33 +48,33 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID / revision / date</td>
 <td>A01 · 1.0 · 2026-11-09</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Prerequisites</td>
 <td>F02 expectations and loss, F03 comparison design, F04 fitted weights; optional bridge below</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Capability developed</td>
 <td>Design a comparison that tests the intended deployment instead of rewarding memorization or future information</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Source-check status</td>
 <td>R13 Python edition and author labs; R02 January 2024 draft. Inspected locators below.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Experiment status</td>
 <td>Original constructed datasets; exact Python arithmetic and split checks executed. No real model benchmark or deployment trial.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Companion</td>
 <td><a href="/answers/a01.html">Hints, worked answers and checks</a></td>
 </tr>
@@ -84,7 +88,7 @@
 <h2 id="fit-a-small-predictor-before-a-large-one">Fit a small predictor before a large one</h2>
 <p>Reuse F04’s zero-intercept model, predicted minutes = wx. Its strong assumption is that time grows proportionally with pages, without fixed setup time. Use two invented training cases: (1 page, 2 minutes) and (2 pages, 4 minutes).</p>
 <p>The squared loss for one case is (prediction − outcome)². The mean squared error (MSE) averages it over cases. Here:</p>
-<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>w</mi><mo>−</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>w</mi><mo>−</mo><mn>4</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
 L(w)=\frac{(w-2)^2+(2w-4)^2}{2}=\frac52(w-2)^2.
 </annotation></semantics></math></p>
 <p>Thus w=2 minimizes training MSE, with value zero. A constant baseline predicts the training mean, 3 minutes, for every case; its training MSE is 1 minute². Squared errors penalize large deviations heavily. Also report mean absolute error (MAE), in minutes, so an operator can interpret the scale. Neither metric alone measures whether scheduling actually improves customer outcomes.</p>
@@ -98,7 +102,7 @@ w_\lambda=\frac{10}{5+2\lambda}.
 <p>The positive curvature 5+2λ makes this the unique minimum. For λ=0, 2.5 and 7.5, the weights are 2, 1 and 0.5. In this example units and loss scaling are fixed; multiplying features or replacing mean loss by sum loss changes the numerical meaning of λ. The penalty is a preference for smaller weights, not evidence that smaller weights are always better.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Candidate</th>
 <th>Weight / prediction rule</th>
 <th style="text-align: right;">Training MSE</th>
@@ -106,25 +110,25 @@ w_\lambda=\frac{10}{5+2\lambda}.
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Constant baseline</td>
 <td>Always 3</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2.5</td>
 </tr>
-<tr class="even">
+<tr>
 <td>λ=0</td>
 <td>2x</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">2.5</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>λ=2.5</td>
 <td>x</td>
 <td style="text-align: right;">2.5</td>
 <td style="text-align: right;">0</td>
 </tr>
-<tr class="even">
+<tr>
 <td>λ=7.5</td>
 <td>0.5x</td>
 <td style="text-align: right;">5.625</td>
@@ -146,7 +150,7 @@ w_\lambda=\frac{10}{5+2\lambda}.
 <col style="width: 25%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Document</th>
 <th>Organization</th>
 <th>Template family</th>
@@ -155,28 +159,28 @@ w_\lambda=\frac{10}{5+2\lambda}.
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>D1</td>
 <td>A</td>
 <td>X</td>
 <td>D1r1, D1r2</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr>
 <td>D2</td>
 <td>A</td>
 <td>Y</td>
 <td>D2r1, D2r2</td>
 <td style="text-align: right;">4</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>D3</td>
 <td>B</td>
 <td>X</td>
 <td>D3r1, D3r2</td>
 <td style="text-align: right;">6</td>
 </tr>
-<tr class="even">
+<tr>
 <td>D4</td>
 <td>B</td>
 <td>Z</td>
@@ -196,29 +200,29 @@ w_\lambda=\frac{10}{5+2\lambda}.
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Intended claim</th>
 <th>Proposed holdout</th>
 <th>What it still cannot establish</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>New documents from existing suppliers</td>
 <td>Later intake period; no document family crosses partitions; features reconstructed as of intake</td>
 <td>Performance for unknown suppliers or changed review procedures</td>
 </tr>
-<tr class="even">
+<tr>
 <td>New suppliers, possibly familiar templates</td>
 <td>Entire organizations held out; retain all revisions of each document together</td>
 <td>Unseen-template performance if templates overlap</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>New template families</td>
 <td>Entire template families held out</td>
 <td>New-organization behavior unless also separated</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Both unseen organizations and templates</td>
 <td>Disconnected organization/template components held out</td>
 <td>Future stability or representativeness of missing components</td>
@@ -249,29 +253,29 @@ w_\lambda=\frac{10}{5+2\lambda}.
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Basis</th>
 <th>Inspected locator</th>
 <th>Supported use and limit</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>R13, James, Witten, Hastie, Tibshirani and Taylor, Python edition, 2023</td>
 <td><a href="https://hastie.su.domains/ISLP/ISLP_website.pdf.download.html">Author download page</a>, §2.2.1 printed p. 28; §5.1.1 p. 202; §6.2.1 p. 240</td>
 <td>Training versus unseen error, held-out fitting and quadratic penalty. No book dataset result transferred.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R13 author labs, stable snapshot accessed 2026-11-09</td>
 <td><a href="https://github.com/intro-stat-learning/ISLP_labs/blob/stable/Ch05-resample-lab.ipynb">Chapter 5</a>, The Validation Set Approach; <a href="https://github.com/intro-stat-learning/ISLP_labs/blob/stable/Ch06-varselect-lab.ipynb">Chapter 6</a>, Choosing Among Models Using the Validation Set Approach and Cross-Validation, and Evaluating Test Error of Cross-Validated Ridge</td>
 <td>Fold-local selection and separation of tuning from final evaluation. These passages were read; the authors’ experiments were not rerun.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R02, January 2024 author draft</td>
 <td><a href="https://mml-book.github.io/book/mml-book.pdf">PDF</a>, §§8.2.1–8.2.2 pp. 259–261, eqs. 8.6–8.10</td>
 <td>Hypothesis class, empirical loss and fixed-predictor expected risk.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Original design and derivations</td>
 <td>Tables, split proposals, graph example, mixture reversal and companion Python</td>
 <td>Constructed teaching cases. Group/time split policy follows the declared deployment question, not a universal split recipe.</td>
@@ -290,7 +294,7 @@ w_\lambda=\frac{10}{5+2\lambda}.
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

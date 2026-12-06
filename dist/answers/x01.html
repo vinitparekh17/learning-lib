@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f7f1">
+<meta name="color-scheme" content="light dark">
 <title>X01 — Hints, worked answers, and finite checks | SDE Foundations</title>
 <link rel="icon" href="/assets/mark.png" type="image/png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/catalog.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -18,10 +19,13 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
+<div class="theme-setting" hidden><label for="theme-choice">Theme</label>
+<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</div>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -43,21 +47,21 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID / revision / date</td>
 <td>X01 companion · 1.0 · 2026-11-20</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Lesson</td>
 <td><a href="/learn/x01.html">Cache correctness, invalidation, and stale fills</a></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Experiment status</td>
 <td>Python checks below executed. They enumerate ten legal single-reader/single-writer schedules and explicit failure fixtures. No live cache or concurrent deployment tested.</td>
 </tr>
@@ -86,69 +90,69 @@
 <p>Useful evidence includes source-read lag, guard-state recovery behavior, rejection rate, source saturation during cache outages and end-to-end latency with permission checks enabled. Correctness requirements and measured costs together can reverse the cache choice. No actual permission system is tested here.</p>
 <h2 id="executable-finite-checks">Executable finite checks</h2>
 <p>Run with Python 3. Each model step is atomic. Schedules omit network loss, multiple writers, replication, crash recovery and real concurrency. The negative fixtures deliberately violate one premise and must expose the defect. The unit tests establish behavior of this model, not a deployed protocol.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode python" tabindex="0" aria-label="Code example"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> permutations</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> fractions <span class="im">import</span> Fraction</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simulate(order, guarded):</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    db, generation, cache <span class="op">=</span> <span class="dv">7</span>, <span class="dv">0</span>, <span class="va">None</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    token <span class="op">=</span> observed <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    invalidated <span class="op">=</span> <span class="va">False</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    violations <span class="op">=</span> []</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> step <span class="kw">in</span> order:</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> step <span class="op">==</span> <span class="st">"T"</span>:</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>            token <span class="op">=</span> generation</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> step <span class="op">==</span> <span class="st">"R"</span>:</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>            observed <span class="op">=</span> db</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> step <span class="op">==</span> <span class="st">"C"</span>:</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>            db <span class="op">=</span> <span class="dv">8</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> step <span class="op">==</span> <span class="st">"I"</span>:</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>            generation <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>            cache <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>            invalidated <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> step <span class="op">==</span> <span class="st">"F"</span>:</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> guarded <span class="kw">or</span> token <span class="op">==</span> generation:</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>                cache <span class="op">=</span> observed</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> invalidated <span class="kw">and</span> cache <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> cache <span class="op">&lt;</span> db:</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>            violations.append(step)</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> cache, violations</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>orders <span class="op">=</span> [p <span class="cf">for</span> p <span class="kw">in</span> permutations(<span class="st">"TRFCI"</span>)</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>          <span class="cf">if</span> p.index(<span class="st">"T"</span>) <span class="op">&lt;</span> p.index(<span class="st">"R"</span>) <span class="op">&lt;</span> p.index(<span class="st">"F"</span>)</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>          <span class="kw">and</span> p.index(<span class="st">"C"</span>) <span class="op">&lt;</span> p.index(<span class="st">"I"</span>)]</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(orders) <span class="op">==</span> <span class="dv">10</span></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>bad <span class="op">=</span> [<span class="st">""</span>.join(p) <span class="cf">for</span> p <span class="kw">in</span> orders <span class="cf">if</span> simulate(p, <span class="va">False</span>)[<span class="dv">1</span>]]</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> bad <span class="op">==</span> [<span class="st">"TRCIF"</span>], bad</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">all</span>(<span class="kw">not</span> simulate(p, <span class="va">True</span>)[<span class="dv">1</span>] <span class="cf">for</span> p <span class="kw">in</span> orders)</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> simulate(<span class="st">"TRCIF"</span>, <span class="va">True</span>)[<span class="dv">0</span>] <span class="kw">is</span> <span class="va">None</span></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> simulate(<span class="st">"CITRF"</span>, <span class="va">True</span>)[<span class="dv">0</span>] <span class="op">==</span> <span class="dv">8</span></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="co"># Broken ordering: source observation before token acquisition.</span></span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> simulate(<span class="st">"RCITF"</span>, <span class="va">True</span>)[<span class="dv">0</span>] <span class="op">==</span> <span class="dv">7</span></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> simulate(<span class="st">"RCITF"</span>, <span class="va">True</span>)[<span class="dv">1</span>] <span class="op">==</span> [<span class="st">"F"</span>]</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> guarded_fill(generation, token, observed):</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> observed <span class="cf">if</span> token <span class="op">==</span> generation <span class="cf">else</span> <span class="va">None</span></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="co"># Fresh token, stale replica: token validity does not prove data freshness.</span></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> guarded_fill(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">7</span>) <span class="op">==</span> <span class="dv">7</span></span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="co"># A reset generation makes an old token valid again.</span></span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> guarded_fill(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">7</span>) <span class="op">==</span> <span class="dv">7</span></span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> guarded_fill(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">7</span>) <span class="kw">is</span> <span class="va">None</span></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fresh(now, inserted, ttl):</span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> now <span class="op">&lt;</span> inserted <span class="op">+</span> ttl</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="dv">100</span> <span class="op">+</span> <span class="dv">60</span> <span class="op">-</span> <span class="dv">1</span> <span class="op">==</span> <span class="dv">159</span></span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="dv">120</span> <span class="op">+</span> <span class="dv">30</span> <span class="op">-</span> <span class="dv">1</span> <span class="op">==</span> <span class="dv">149</span></span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> fresh(<span class="dv">149</span>, <span class="dv">120</span>, <span class="dv">30</span>)</span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> fresh(<span class="dv">150</span>, <span class="dv">120</span>, <span class="dv">30</span>)</span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> fresh(<span class="dv">151</span>, <span class="dv">120</span>, <span class="dv">30</span>)</span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> fresh(<span class="dv">120</span>, <span class="dv">120</span>, <span class="dv">0</span>)</span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="dv">1000</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> Fraction(<span class="dv">95</span>, <span class="dv">100</span>)) <span class="op">==</span> <span class="dv">50</span></span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="dv">1000</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> Fraction(<span class="dv">80</span>, <span class="dv">100</span>)) <span class="op">==</span> <span class="dv">200</span></span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> Fraction(<span class="dv">200</span>, <span class="dv">50</span>) <span class="op">==</span> <span class="dv">4</span></span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"PASS: 10 schedules; expected stale-fill counterexample; guarded invariant;"</span>)</span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"late-token, replica and reset fixtures; TTL boundaries; exact load arithmetic"</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python" tabindex="0" aria-label="Code example"><code class="sourceCode python"><span id="cb1-1"><a href="/answers/x01.html#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> permutations</span>
+<span id="cb1-2"><a href="/answers/x01.html#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> fractions <span class="im">import</span> Fraction</span>
+<span id="cb1-3"><a href="/answers/x01.html#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="/answers/x01.html#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simulate(order, guarded):</span>
+<span id="cb1-5"><a href="/answers/x01.html#cb1-5" aria-hidden="true" tabindex="-1"></a>    db, generation, cache <span class="op">=</span> <span class="dv">7</span>, <span class="dv">0</span>, <span class="va">None</span></span>
+<span id="cb1-6"><a href="/answers/x01.html#cb1-6" aria-hidden="true" tabindex="-1"></a>    token <span class="op">=</span> observed <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb1-7"><a href="/answers/x01.html#cb1-7" aria-hidden="true" tabindex="-1"></a>    invalidated <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb1-8"><a href="/answers/x01.html#cb1-8" aria-hidden="true" tabindex="-1"></a>    violations <span class="op">=</span> []</span>
+<span id="cb1-9"><a href="/answers/x01.html#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> step <span class="kw">in</span> order:</span>
+<span id="cb1-10"><a href="/answers/x01.html#cb1-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> step <span class="op">==</span> <span class="st">"T"</span>:</span>
+<span id="cb1-11"><a href="/answers/x01.html#cb1-11" aria-hidden="true" tabindex="-1"></a>            token <span class="op">=</span> generation</span>
+<span id="cb1-12"><a href="/answers/x01.html#cb1-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> step <span class="op">==</span> <span class="st">"R"</span>:</span>
+<span id="cb1-13"><a href="/answers/x01.html#cb1-13" aria-hidden="true" tabindex="-1"></a>            observed <span class="op">=</span> db</span>
+<span id="cb1-14"><a href="/answers/x01.html#cb1-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> step <span class="op">==</span> <span class="st">"C"</span>:</span>
+<span id="cb1-15"><a href="/answers/x01.html#cb1-15" aria-hidden="true" tabindex="-1"></a>            db <span class="op">=</span> <span class="dv">8</span></span>
+<span id="cb1-16"><a href="/answers/x01.html#cb1-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> step <span class="op">==</span> <span class="st">"I"</span>:</span>
+<span id="cb1-17"><a href="/answers/x01.html#cb1-17" aria-hidden="true" tabindex="-1"></a>            generation <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb1-18"><a href="/answers/x01.html#cb1-18" aria-hidden="true" tabindex="-1"></a>            cache <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb1-19"><a href="/answers/x01.html#cb1-19" aria-hidden="true" tabindex="-1"></a>            invalidated <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb1-20"><a href="/answers/x01.html#cb1-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> step <span class="op">==</span> <span class="st">"F"</span>:</span>
+<span id="cb1-21"><a href="/answers/x01.html#cb1-21" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> guarded <span class="kw">or</span> token <span class="op">==</span> generation:</span>
+<span id="cb1-22"><a href="/answers/x01.html#cb1-22" aria-hidden="true" tabindex="-1"></a>                cache <span class="op">=</span> observed</span>
+<span id="cb1-23"><a href="/answers/x01.html#cb1-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> invalidated <span class="kw">and</span> cache <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> cache <span class="op">&lt;</span> db:</span>
+<span id="cb1-24"><a href="/answers/x01.html#cb1-24" aria-hidden="true" tabindex="-1"></a>            violations.append(step)</span>
+<span id="cb1-25"><a href="/answers/x01.html#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> cache, violations</span>
+<span id="cb1-26"><a href="/answers/x01.html#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="/answers/x01.html#cb1-27" aria-hidden="true" tabindex="-1"></a>orders <span class="op">=</span> [p <span class="cf">for</span> p <span class="kw">in</span> permutations(<span class="st">"TRFCI"</span>)</span>
+<span id="cb1-28"><a href="/answers/x01.html#cb1-28" aria-hidden="true" tabindex="-1"></a>          <span class="cf">if</span> p.index(<span class="st">"T"</span>) <span class="op">&lt;</span> p.index(<span class="st">"R"</span>) <span class="op">&lt;</span> p.index(<span class="st">"F"</span>)</span>
+<span id="cb1-29"><a href="/answers/x01.html#cb1-29" aria-hidden="true" tabindex="-1"></a>          <span class="kw">and</span> p.index(<span class="st">"C"</span>) <span class="op">&lt;</span> p.index(<span class="st">"I"</span>)]</span>
+<span id="cb1-30"><a href="/answers/x01.html#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(orders) <span class="op">==</span> <span class="dv">10</span></span>
+<span id="cb1-31"><a href="/answers/x01.html#cb1-31" aria-hidden="true" tabindex="-1"></a>bad <span class="op">=</span> [<span class="st">""</span>.join(p) <span class="cf">for</span> p <span class="kw">in</span> orders <span class="cf">if</span> simulate(p, <span class="va">False</span>)[<span class="dv">1</span>]]</span>
+<span id="cb1-32"><a href="/answers/x01.html#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> bad <span class="op">==</span> [<span class="st">"TRCIF"</span>], bad</span>
+<span id="cb1-33"><a href="/answers/x01.html#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">all</span>(<span class="kw">not</span> simulate(p, <span class="va">True</span>)[<span class="dv">1</span>] <span class="cf">for</span> p <span class="kw">in</span> orders)</span>
+<span id="cb1-34"><a href="/answers/x01.html#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> simulate(<span class="st">"TRCIF"</span>, <span class="va">True</span>)[<span class="dv">0</span>] <span class="kw">is</span> <span class="va">None</span></span>
+<span id="cb1-35"><a href="/answers/x01.html#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> simulate(<span class="st">"CITRF"</span>, <span class="va">True</span>)[<span class="dv">0</span>] <span class="op">==</span> <span class="dv">8</span></span>
+<span id="cb1-36"><a href="/answers/x01.html#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="/answers/x01.html#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="co"># Broken ordering: source observation before token acquisition.</span></span>
+<span id="cb1-38"><a href="/answers/x01.html#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> simulate(<span class="st">"RCITF"</span>, <span class="va">True</span>)[<span class="dv">0</span>] <span class="op">==</span> <span class="dv">7</span></span>
+<span id="cb1-39"><a href="/answers/x01.html#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> simulate(<span class="st">"RCITF"</span>, <span class="va">True</span>)[<span class="dv">1</span>] <span class="op">==</span> [<span class="st">"F"</span>]</span>
+<span id="cb1-40"><a href="/answers/x01.html#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="/answers/x01.html#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> guarded_fill(generation, token, observed):</span>
+<span id="cb1-42"><a href="/answers/x01.html#cb1-42" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> observed <span class="cf">if</span> token <span class="op">==</span> generation <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb1-43"><a href="/answers/x01.html#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-44"><a href="/answers/x01.html#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="co"># Fresh token, stale replica: token validity does not prove data freshness.</span></span>
+<span id="cb1-45"><a href="/answers/x01.html#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> guarded_fill(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">7</span>) <span class="op">==</span> <span class="dv">7</span></span>
+<span id="cb1-46"><a href="/answers/x01.html#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="co"># A reset generation makes an old token valid again.</span></span>
+<span id="cb1-47"><a href="/answers/x01.html#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> guarded_fill(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">7</span>) <span class="op">==</span> <span class="dv">7</span></span>
+<span id="cb1-48"><a href="/answers/x01.html#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> guarded_fill(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">7</span>) <span class="kw">is</span> <span class="va">None</span></span>
+<span id="cb1-49"><a href="/answers/x01.html#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-50"><a href="/answers/x01.html#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fresh(now, inserted, ttl):</span>
+<span id="cb1-51"><a href="/answers/x01.html#cb1-51" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> now <span class="op">&lt;</span> inserted <span class="op">+</span> ttl</span>
+<span id="cb1-52"><a href="/answers/x01.html#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-53"><a href="/answers/x01.html#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="dv">100</span> <span class="op">+</span> <span class="dv">60</span> <span class="op">-</span> <span class="dv">1</span> <span class="op">==</span> <span class="dv">159</span></span>
+<span id="cb1-54"><a href="/answers/x01.html#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="dv">120</span> <span class="op">+</span> <span class="dv">30</span> <span class="op">-</span> <span class="dv">1</span> <span class="op">==</span> <span class="dv">149</span></span>
+<span id="cb1-55"><a href="/answers/x01.html#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> fresh(<span class="dv">149</span>, <span class="dv">120</span>, <span class="dv">30</span>)</span>
+<span id="cb1-56"><a href="/answers/x01.html#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> fresh(<span class="dv">150</span>, <span class="dv">120</span>, <span class="dv">30</span>)</span>
+<span id="cb1-57"><a href="/answers/x01.html#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> fresh(<span class="dv">151</span>, <span class="dv">120</span>, <span class="dv">30</span>)</span>
+<span id="cb1-58"><a href="/answers/x01.html#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> fresh(<span class="dv">120</span>, <span class="dv">120</span>, <span class="dv">0</span>)</span>
+<span id="cb1-59"><a href="/answers/x01.html#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="dv">1000</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> Fraction(<span class="dv">95</span>, <span class="dv">100</span>)) <span class="op">==</span> <span class="dv">50</span></span>
+<span id="cb1-60"><a href="/answers/x01.html#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="dv">1000</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> Fraction(<span class="dv">80</span>, <span class="dv">100</span>)) <span class="op">==</span> <span class="dv">200</span></span>
+<span id="cb1-61"><a href="/answers/x01.html#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> Fraction(<span class="dv">200</span>, <span class="dv">50</span>) <span class="op">==</span> <span class="dv">4</span></span>
+<span id="cb1-62"><a href="/answers/x01.html#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"PASS: 10 schedules; expected stale-fill counterexample; guarded invariant;"</span>)</span>
+<span id="cb1-63"><a href="/answers/x01.html#cb1-63" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"late-token, replica and reset fixtures; TTL boundaries; exact load arithmetic"</span>)</span></code></pre></div>
 <h2 id="assessment-criteria">Assessment criteria</h2>
 <p>A useful answer reproduces the failure without appealing to a vague “race condition,” locates the atomic boundary, and names at least one assumption that the fix cannot enforce. A stronger transfer applies the same reasoning to a generated-answer cache or a mutable revision pointer. These criteria do not record your level automatically.</p>
 </article></div><aside class="toc-side"><nav aria-label="On this page"><p>On this page</p><ol><li class="h2"><a href="#hints">Hints</a></li><li class="h2"><a href="#delete-succeeds-and-an-old-value-returns">1. Delete succeeds and an old value returns</a></li><li class="h2"><a href="#ten-schedules-and-one-final-stale-fill">2. Ten schedules and one final stale fill</a></li><li class="h2"><a href="#three-premise-changes">3. Three premise changes</a></li><li class="h2"><a href="#ttl-arithmetic">4. TTL arithmetic</a></li><li class="h2"><a href="#load-and-equivalence">5. Load and equivalence</a></li><li class="h2"><a href="#a-defensible-policy">6. A defensible policy</a></li><li class="h2"><a href="#executable-finite-checks">Executable finite checks</a></li><li class="h2"><a href="#assessment-criteria">Assessment criteria</a></li></ol></nav></aside></div></main>
@@ -156,7 +160,7 @@
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

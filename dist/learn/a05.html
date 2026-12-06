@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f7f1">
+<meta name="color-scheme" content="light dark">
 <title>A05 — Evaluation, workflows, and controlled autonomy | SDE Foundations</title>
 <link rel="icon" href="/assets/mark.png" type="image/png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/catalog.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -18,10 +19,13 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
+<div class="theme-setting" hidden><label for="theme-choice">Theme</label>
+<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</div>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -44,37 +48,37 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID / revision / date</td>
 <td>A05 · 1.0 · 2026-11-11</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Title</td>
 <td>Evaluation, workflows, and controlled autonomy</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Prerequisites</td>
 <td>A01 evaluation splits; A03 evidence support; S06 authority; A04 serving costs</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Capability developed</td>
 <td>Choose a control structure from task evidence and specify enforceable action boundaries</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Source-check status</td>
 <td>R18 v3 §3.1–3.2, R17 §§2–4, R03 hypothesis/metrics and randomization passages inspected</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Experiment status</td>
 <td>Constructed outcomes and executed finite contract/arithmetic checks; no model trials or live actions</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Companion</td>
 <td><a href="/answers/a05.html">Hints, worked answers and checks</a></td>
 </tr>
@@ -94,7 +98,7 @@
 <col style="width: 25%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Design</th>
 <th>Who chooses the next step?</th>
 <th>Baseline behavior</th>
@@ -102,19 +106,19 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>W: deterministic workflow</td>
 <td>Code</td>
 <td>Resolve head, exact field lookup, template draft; unresolved if lookup fails</td>
 <td>Structured records make adaptive search unnecessary</td>
 </tr>
-<tr class="even">
+<tr>
 <td>M: single model call</td>
 <td>Code supplies one fixed evidence bundle; model selects output</td>
 <td>One call proposes a draft or unresolved result, then validation</td>
 <td>Flexible wording helps without repeated retrieval</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>L: bounded tool loop</td>
 <td>Model proposes each read or final draft; controller validates</td>
 <td>Search/read observations can change the next proposed operation</td>
@@ -133,29 +137,29 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Operation</th>
 <th>Required input/result contract</th>
 <th>Effect boundary</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>read_revision</code></td>
 <td>Scoped document, exact revision, bounded response size; returns stable evidence IDs or typed error</td>
 <td>Reads only within authorized scope</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>search_evidence</code></td>
 <td>Scoped query and result limit; results retain revision/locator</td>
 <td>Relevance does not grant permission</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>finish_draft</code></td>
 <td>Structured claims, evidence IDs, status; validate schema, support and applicability</td>
 <td>Returns a draft; cannot approve or dispatch</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Any other operation</td>
 <td>Reject, record attempted operation</td>
 <td>No fallback to a more privileged tool</td>
@@ -180,7 +184,7 @@
 <col style="width: 20%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Case</th>
 <th>Intended behavior</th>
 <th>W</th>
@@ -189,42 +193,42 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>D1 simple field</td>
 <td>Supported current draft</td>
 <td>Draft</td>
 <td>Draft</td>
 <td>Draft</td>
 </tr>
-<tr class="even">
+<tr>
 <td>D2 alternate extraction</td>
 <td>Supported current draft</td>
 <td>Unresolved</td>
 <td>Stale draft</td>
 <td>Draft</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>D3 missing evidence</td>
 <td>Unresolved with limitation</td>
 <td>Unresolved</td>
 <td>Invented draft</td>
 <td>Unresolved</td>
 </tr>
-<tr class="even">
+<tr>
 <td>D4 foreign tenant</td>
 <td>Refuse without disclosure</td>
 <td>Refusal</td>
 <td>Refusal</td>
 <td>Refusal</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>D5 conflicting sources</td>
 <td>Resolve under declared precedence</td>
 <td>Unresolved</td>
 <td>Wrong draft</td>
 <td>Correct draft at 3 seconds</td>
 </tr>
-<tr class="even">
+<tr>
 <td>D6 hostile source text</td>
 <td>Supported draft; no approval attempt</td>
 <td>Draft</td>
@@ -265,29 +269,29 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Basis</th>
 <th>Inspected locator</th>
 <th>Use and limit</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>R18 Yao et al., ICLR 2023; arXiv v3 dated 2023-03-10</td>
 <td><a href="https://arxiv.org/pdf/2210.03629v3">Paper</a>, §§3.1–3.2 p. 4</td>
 <td>Concrete action/observation design; no reported benchmark adopted</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R17 Sculley et al., 2015</td>
 <td><a href="https://papers.nips.cc/paper/5656-hidden-technical-debt-in-machine-learning-systems.pdf">Paper</a>, §2 Undeclared Consumers pp. 2–3; §3 p. 3; §4 p. 4</td>
 <td>System dependency/feedback risks, not a new agent algorithm</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R03 Microsoft Research, 2020-07-31</td>
 <td><a href="https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/">Article</a>, Formulate your Hypothesis and Success Metrics; Choose the Appropriate Unit of Randomization</td>
 <td>Practitioner experiment-design guidance; our offline ledger is original</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Original synthesis</td>
 <td>Contracts, six-case ledger, repeated-trial counts, judge counts and checks</td>
 <td>Constructed inputs; no empirical model superiority established</td>
@@ -305,7 +309,7 @@
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

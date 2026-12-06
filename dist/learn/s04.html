@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f7f1">
+<meta name="color-scheme" content="light dark">
 <title>S04 — Replication, consensus, and partial failure | SDE Foundations</title>
 <link rel="icon" href="/assets/mark.png" type="image/png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/catalog.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -18,10 +19,13 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
+<div class="theme-setting" hidden><label for="theme-choice">Theme</label>
+<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</div>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -44,33 +48,33 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID / revision / date</td>
 <td>S04 · 1.0 · 2026-11-06</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Prerequisites</td>
 <td>S03 histories, epochs and receipts; S02 durable commit and immutable evidence</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Capability developed</td>
 <td>Trace a leader failure, defend a commitment boundary, and distinguish client uncertainty from repeated effects</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Source-check status</td>
 <td>R07 extended Raft paper and R10 author-hosted paper inspected. Exact locators below.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Experiment status</td>
 <td>Executed finite quorum, voting, log-repair and application-replay checks. No live cluster tested.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Companion</td>
 <td><a href="/answers/s04.html">Hints, worked answers, and checks</a></td>
 </tr>
@@ -97,7 +101,7 @@
 <col style="width: 18%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: right;">Event</th>
 <th>A</th>
 <th>B</th>
@@ -106,49 +110,49 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td style="text-align: right;">1</td>
 <td>Persist entry 5, term 2, approval k</td>
 <td>Prefix through 4</td>
 <td>Prefix through 4</td>
 <td>Waiting</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: right;">2</td>
 <td>Send entry 5</td>
 <td>Check predecessor (4,1), persist entry 5, reply</td>
 <td>Unreachable</td>
 <td>Waiting</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: right;">3</td>
 <td>Receive B’s success; majority A+B holds entry 5</td>
 <td>Has entry 5, may not know it is committed</td>
 <td>Still through 4</td>
 <td>Waiting</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: right;">4</td>
 <td>Advance commitment, apply approval, then crash before reply</td>
 <td>No commit notification received</td>
 <td>Still through 4</td>
 <td>Timeout</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: right;">5</td>
 <td>Down</td>
 <td>Seek election in term 3</td>
 <td>Vote for B</td>
 <td>Outcome unknown</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: right;">6</td>
 <td>Down</td>
 <td>Replicate no-op at index 6, term 3, to C after entry 5</td>
 <td>Persist entries 5 and 6</td>
 <td>Outcome unknown</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: right;">7</td>
 <td>Down</td>
 <td>Commit through 6, apply 5 then 6</td>
@@ -179,7 +183,7 @@
 <col style="width: 25%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Design choice</th>
 <th>What it buys under its model</th>
 <th>Cost or remaining gap</th>
@@ -187,25 +191,25 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>One durable server with recovery</td>
 <td>Simple local persistence</td>
 <td>Machine/device failure can halt service or lose unavailable data</td>
 <td>Required recovery window and actual restore tests</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Three-member consensus group</td>
 <td>Majority progress despite one unavailable member</td>
 <td>Durable replication and communication on the critical path</td>
 <td>Storage latency, network delay, correlated outages</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Five-member consensus group</td>
 <td>Majority of three can remain after two unavailable members</td>
 <td>More replicated storage and operational work</td>
 <td>Failure-domain analysis justifies the extra tolerance</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Async copy plus early success</td>
 <td>Lower acknowledgement dependency</td>
 <td>Latest acknowledged decisions can be absent after failover</td>
@@ -232,29 +236,29 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Basis</th>
 <th>Inspected locator</th>
 <th>Use and scope</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>R07, Ongaro/Ousterhout, extended version, May 20, 2014</td>
 <td><a href="https://raft.github.io/raft.pdf">Paper</a>, §2 pp. 1–2; Figure 2 p. 4; §§5.1–5.4 pp. 4–9</td>
 <td>Replicated state, durable protocol state, election and log rules, current-term restriction. Fixed membership here.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R07, same edition</td>
 <td>§5.6 pp. 9–10; §8 p. 13</td>
 <td>Timing/progress distinction, client retries and authoritative reads. No benchmark result adopted.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R10, Saltzer/Reed/Clark, 1984</td>
 <td><a href="https://web.mit.edu/saltzer/www/publications/endtoend/endtoend.pdf">Author copy</a>, PDF p. 6 Duplicate message suppression; p. 7 Transaction management</td>
 <td>Application-level retry and acknowledgement meaning. No historical performance figure adopted.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Original case and checks</td>
 <td>Trace tables, majority arithmetic, companion model</td>
 <td>Constructed inputs. The checks are not a full Raft implementation or proof.</td>
@@ -273,7 +277,7 @@
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

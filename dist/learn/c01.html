@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f7f1">
+<meta name="color-scheme" content="light dark">
 <title>C01 — Where must duplicate-effect prevention live? | SDE Foundations</title>
 <link rel="icon" href="/assets/mark.png" type="image/png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/catalog.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -18,10 +19,13 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
+<div class="theme-setting" hidden><label for="theme-choice">Theme</label>
+<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</div>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -44,37 +48,37 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID / revision / date</td>
 <td>C01 · 1.0 · 2026-11-07</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Type</td>
 <td>Synthesis decision memo</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Prerequisites</td>
 <td>F01 remembered state and invariants; S02 durable evidence; S03 atomic decisions; S04 replicated decisions</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Capability developed</td>
 <td>Place duplicate prevention at the boundary that controls the promised effect, and revise a retry policy when that boundary changes</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Source-check status</td>
 <td>R10 author-copy pp. 2, 6–7 and R07 §8 p. 13 inspected; supporting passages and limits below</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Experiment status</td>
 <td>Executed finite state and crash-cut checks; no real payment, network, database or consensus deployment tested</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Companion</td>
 <td><a href="/answers/c01.html">Worked analysis and executable checks</a></td>
 </tr>
@@ -100,7 +104,7 @@
 <col style="width: 25%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Step</th>
 <th>Application / client</th>
 <th>Provider</th>
@@ -108,31 +112,31 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>1</td>
 <td>Worker sends payment for D17</td>
 <td>Receives request</td>
 <td>No local completed receipt</td>
 </tr>
-<tr class="even">
+<tr>
 <td>2</td>
 <td>Waits for reply</td>
 <td>Executes payment</td>
 <td>One external effect</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>3</td>
 <td>Reply is lost; worker crashes</td>
 <td>Effect remains</td>
 <td>Application still lacks outcome</td>
 </tr>
-<tr class="even">
+<tr>
 <td>4</td>
 <td>Replacement retries the payment</td>
 <td>Executes new request</td>
 <td>Two external effects</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>5</td>
 <td>Replacement saves “paid”</td>
 <td></td>
@@ -151,39 +155,39 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Option</th>
 <th>Useful contribution</th>
 <th>Missing guarantee or cost</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Disable repeated UI clicks</td>
 <td>Reduces accidental concurrent submissions</td>
 <td>Does not cover restart, retries or another client</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Worker-local set of seen keys</td>
 <td>Fast filtering within one process</td>
 <td>Another worker or a crash loses the shared history</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Transport or queue duplicate filtering</td>
 <td>Can reduce redundant delivery</td>
 <td>A new message can represent the same business operation; completion boundary may end before the provider effect</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Atomic application receipt plus guarded approval</td>
 <td>Prevents duplicate approval, preserves evidence and resolves its lost reply</td>
 <td>Does not atomically control an independent provider</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Durable intent plus provider-enforced payment identity</td>
 <td>Allows repeated delivery while preventing repeated provider effects under the contract</td>
 <td>Requires provider cooperation, retained identities, monitoring and reconciliation</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Stop after an uncertain attempt</td>
 <td>Avoids blindly creating a second attempt</td>
 <td>Can leave an operation incomplete indefinitely; delayed first attempts still need resolution</td>
@@ -225,29 +229,29 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Basis</th>
 <th>Verified locator</th>
 <th>Role and boundary</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>R10, Saltzer, Reed and Clark, 1984</td>
 <td><a href="https://web.mit.edu/saltzer/www/publications/endtoend/endtoend.pdf">Author copy</a>, p. 2 principle; p. 6 Duplicate message suppression; p. 7 Transaction management</td>
 <td>Placement and acknowledgement argument; no historical performance figure adopted</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R07, Ongaro and Ousterhout, extended 2014 paper</td>
 <td><a href="https://raft.github.io/raft.pdf">Primary PDF</a>, §8 p. 13</td>
 <td>Retried commands, remembered responses and authoritative reads; not an external payment guarantee</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>F01, S02, S03, S04</td>
 <td>Existing packs, especially F01 §7 exercise 6, S03 “Add the delayed request,” S04 retry contract</td>
 <td>Prior continuity, not newly measured deployment evidence</td>
 </tr>
-<tr class="even">
+<tr>
 <td>This memo and companion</td>
 <td>Original histories, conditional proof and finite checks</td>
 <td>Hypothetical provider contract; no current product guarantee asserted</td>
@@ -266,7 +270,7 @@
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

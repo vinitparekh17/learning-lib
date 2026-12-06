@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f7f1">
+<meta name="color-scheme" content="light dark">
 <title>B02 — Unit economics, pricing units, and sensitivity | SDE Foundations</title>
 <link rel="icon" href="/assets/mark.png" type="image/png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/catalog.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -18,10 +19,13 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
+<div class="theme-setting" hidden><label for="theme-choice">Theme</label>
+<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</div>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -44,37 +48,37 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID / revision / date</td>
 <td>B02 · 1.0 · 2026-11-12</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Title</td>
 <td>Unit economics, pricing units, and sensitivity</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Prerequisites</td>
 <td>F02 expected values; B01 problem and commitment evidence; A05 outcome contracts</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Capability developed</td>
 <td>Build a cost model with defensible units, expose its breakpoints and choose the next measurement</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Source-check status</td>
 <td>R20 unit metrics, R21 packaging and R12 elasticity passages inspected</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Experiment status</td>
 <td>Original hypothetical ledger; exact arithmetic and sensitivity checks executed; no customer or billing experiment</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Companion</td>
 <td><a href="/answers/b02.html">Hints, worked answers and executable checks</a></td>
 </tr>
@@ -98,34 +102,34 @@
 <col style="width: 40%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Cost category</th>
 <th>Assigned rule</th>
 <th style="text-align: right;">Monthly amount</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Compute and storage directly attributable to processing</td>
 <td>0.4 U per attempted case, including internal calls</td>
 <td style="text-align: right;">400 U</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Routine verification</td>
 <td>2 active minutes per attempted case × 0.5 U/minute</td>
 <td style="text-align: right;">1,000 U</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Routine support</td>
 <td>0.2 U per attempted case</td>
 <td style="text-align: right;">200 U</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Additional failure handling</td>
 <td>2 U per failed case, beyond routine review/support</td>
 <td style="text-align: right;">400 U</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Fixed service overhead</td>
 <td>1,500 U per month within the stated capacity range</td>
 <td style="text-align: right;">1,500 U</td>
@@ -134,7 +138,7 @@
 </table>
 </div><p>Assume the review labor can be purchased proportionally at this rate. If it is salaried staff already paid regardless of work, the cash-cost classification changes: record the committed salary and usable capacity separately rather than counting both salary and the same minutes as expenses. Similarly, failure support must exclude minutes already in routine verification. Every ledger category needs an owner and a non-overlap rule.</p>
 <p>Expected variable cost per attempt is</p>
-<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0.4</mn><mo>+</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>0.2</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn><mo>=</mo><mn>3.6</mn><mo>−</mo><mn>2</mn><mi>p</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0.4</mn><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>0.5</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.2</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mn>2</mn><mo>=</mo><mn>3.6</mn><mo>−</mo><mn>2</mn><mi>p</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
 c=0.4+2(0.5)+0.2+(1-p)2=3.6-2p.
 </annotation></semantics></math></p>
 <p>At p=0.8, c=2 U. Total variable cost is 2,000 U; variable cost per successful case is 2,000/800=2.5 U. Including the fixed overhead gives 3,500/800=4.375 U per success. Reporting only the 0.4 U compute charge omits most of the delivery cost.</p>
@@ -142,7 +146,7 @@ c=0.4+2(0.5)+0.2+(1-p)2=3.6-2p.
 <h2 id="contribution-is-not-profit">Contribution is not profit</h2>
 <p>Suppose P=4 U per verified success, with all qualifying invoices collectible, no refunds and no payment fees in this toy model. Expected revenue is NpP=3,200 U. <strong>Contribution</strong> is revenue minus variable delivery cost: 1,200 U. It is the amount left to cover fixed costs, not company profit.</p>
 <p>Our modeled monthly operating remainder is</p>
-<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Π</mi><mo>=</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mi>P</mi><mo>−</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>F</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Π</mi><mo>=</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mi>P</mi><mo>−</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>F</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \Pi=N(pP-c)-F.
 </annotation></semantics></math></p>
 <p>Here it is 1,200−1,500=−300 U. This remainder excludes taxes, financing, acquisition costs, unlisted development and other expenses; even a positive value would not establish total company profitability. Actual cash flow also depends on collection timing and upfront payments. A positive accrued margin cannot fund next week’s payroll if cash arrives later.</p>
@@ -161,39 +165,39 @@ c=0.4+2(0.5)+0.2+(1-p)2=3.6-2p.
 <col style="width: 36%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Change from baseline</th>
 <th style="text-align: right;">Contribution per attempt</th>
 <th style="text-align: right;">Monthly remainder at N=1,000</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>p=0.6</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">−1,500</td>
 </tr>
-<tr class="even">
+<tr>
 <td>p=0.8</td>
 <td style="text-align: right;">1.2</td>
 <td style="text-align: right;">−300</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>p=0.9</td>
 <td style="text-align: right;">1.8</td>
 <td style="text-align: right;">300</td>
 </tr>
-<tr class="even">
+<tr>
 <td>P=3, p=0.8</td>
 <td style="text-align: right;">0.4</td>
 <td style="text-align: right;">−1,100</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>P=5, p=0.8</td>
 <td style="text-align: right;">2.0</td>
 <td style="text-align: right;">500</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Routine support becomes 0.7, p=0.8, P=4</td>
 <td style="text-align: right;">0.7</td>
 <td style="text-align: right;">−800</td>
@@ -215,24 +219,24 @@ c=0.4+2(0.5)+0.2+(1-p)2=3.6-2p.
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Offer hypothesis</th>
 <th>Revenue driver</th>
 <th>Main question to test</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Per attempted case</td>
 <td>Accepted submissions</td>
 <td>Will buyers pay for unresolved work; can duplicate billing be prevented?</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Per verified successful case</td>
 <td>Agreed outcome evidence</td>
 <td>Who verifies success, resolves disputes and pays failure costs?</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Subscription with included usage and overage</td>
 <td>Account, allowance, extra work</td>
 <td>Does the allowance cover variable workload without surprising either side?</td>
@@ -262,29 +266,29 @@ c=0.4+2(0.5)+0.2+(1-p)2=3.6-2p.
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Basis</th>
 <th>Inspected locator</th>
 <th>Scope</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>R20 FinOps Foundation</td>
 <td><a href="https://www.finops.org/framework/capabilities/unit-economics/">Unit Economics</a>, Define Unit Metrics which support Organizational Goals; Definition; accessed 2026-11-12</td>
 <td>Technical versus business metrics and documented scope; practitioner framework</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R21 Patrick McKenzie / Stripe</td>
 <td><a href="https://stripe.com/guides/atlas/saas-pricing">Pricing low-touch SaaS</a>, introduction and Pricing and packaging for things with no physical form</td>
 <td>Packaging guidance; case anecdotes and historical prices are not demand estimates</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R12 Armbrust et al., 2009</td>
 <td><a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2009/EECS-2009-28.pdf">Berkeley report</a>, §6.1 Elasticity: Shifting the Risk, printed p. 10</td>
 <td>Historical provisioning-risk argument; no current rates adopted</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Original derivations</td>
 <td>Ledger, alternatives, thresholds, tiers, retry extension and companion script</td>
 <td>Hypothetical inputs, executed arithmetic; no business experiment</td>
@@ -302,7 +306,7 @@ c=0.4+2(0.5)+0.2+(1-p)2=3.6-2p.
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

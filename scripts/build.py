@@ -8,6 +8,7 @@ import shutil
 import subprocess
 
 from lxml import etree, html as dom
+from concepts import graph, metadata, resolve
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
@@ -86,7 +87,7 @@ def link_nav(section, page):
     return active, current
 
 def shell(title, section, main, crumb="", body_class="", module=""):
-    heading = {"home": "Overview", "paths": "Study paths", "topics": "Topics", "progress": "My progress", "reference": "Reference"}[section]
+    heading = {"home": "Overview", "paths": "Study paths", "topics": "Topics", "progress": "My progress", "reference": "Reference", "concepts": "Concepts"}[section]
     primary = [
         ("home", "/", "Overview", "home"),
         ("paths", "/paths.html", "Study paths", "route"),
@@ -95,6 +96,7 @@ def shell(title, section, main, crumb="", body_class="", module=""):
         ("progress", "/progress.html", "My progress", "progress"),
     ]
     docs_nav = [
+        ("concepts", "/concepts.html", "Concept index", "grid"),
         ("reference", "/reference.html", "Reference", "books"),
         ("sources", "/reference/sources.html", "Source register", "source"),
     ]
@@ -110,9 +112,10 @@ def shell(title, section, main, crumb="", body_class="", module=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f7f1">
+<meta name="color-scheme" content="light dark">
 <title>{esc(title)}</title>
 <link rel="icon" href="/assets/mark.png" type="image/png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/catalog.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -126,6 +129,9 @@ def shell(title, section, main, crumb="", body_class="", module=""):
 <div class="sidebar-label">Learn</div>{study_nav}
 <div class="sidebar-label reference-nav">Library</div>{ref_nav}
 </nav>
+<div class="theme-setting" hidden><label for="theme-choice">Theme</label>
+<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</div>
 <a class="side-progress" href="/progress.html">
 <span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / {len(modules)}</strong></span>
 <span class="meter"><span data-meter></span></span>
@@ -146,21 +152,19 @@ def shell(title, section, main, crumb="", body_class="", module=""):
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>
 </html>"""
 
 def write(url, page):
-    file = DIST / (url.lstrip("/") or "index.html")
-    file.parent.mkdir(parents=True, exist_ok=True)
-    file.write_text(page, encoding="utf-8")
+    pages[url.lstrip("/") or "index.html"] = page
 
-def document(path):
+def document(path, source=None):
     result = subprocess.run(
-        ["pandoc", "-f", "markdown+tex_math_single_backslash+wikilinks_title_after_pipe+autolink_bare_uris-raw_html", "--mathml", "--wrap=none", "-t", "html5", str(path)],
-        capture_output=True, text=True, check=True,
+        ["pandoc", "-f", "markdown+tex_math_single_backslash+wikilinks_title_after_pipe+autolink_bare_uris-raw_html", "--mathml", "--wrap=none", "-t", "html5", str(path) if source is None else "-"],
+        input=source, capture_output=True, encoding="utf-8", check=True,
     )
     if result.stderr:
         raise ValueError(f"{path.name}: {result.stderr.strip()}")
@@ -298,15 +302,16 @@ def diagram(original):
 """)
 
 def decorate(tree, stem):
+    for solution in tree.xpath(".//div[contains(concat(' ',normalize-space(@class),' '),' solution ')]"):
+        solution.tag = "details"
+        summary = dom.Element("summary")
+        summary.text = "Show worked reasoning"
+        solution.insert(0, summary)
     for link in tree.xpath(".//a[@href]"):
         target = link.attrib["href"]
-        name, separator, fragment = target.partition("#")
-        if not name or name.startswith(("https://", "http://", "mailto:")):
+        if target.startswith(("https://", "http://", "mailto:")):
             continue
-        name = name.removesuffix(".md")
-        if name not in docs:
-            raise ValueError(f"{stem}: Unknown Markdown link {target}")
-        link.attrib["href"] = route_url(name) + (separator + fragment)
+        link.attrib["href"] = resolve(stem, target, routes, anchors)
         link.attrib.pop("title", None)
     for table in tree.xpath(".//table"):
         wrapper = dom.Element("div", {"class": "table-scroll", "tabindex": "0", "role": "region", "aria-label": "Scrollable table"})
@@ -315,7 +320,7 @@ def decorate(tree, stem):
     for paragraph in tree.xpath(".//p[math[@display='block']]"):
         paragraph.attrib.update({"class": "math-scroll", "tabindex": "0", "role": "region", "aria-label": "Equation"})
     for pre in tree.xpath(".//pre"):
-        if "mermaid" in pre.get("class", "").split():
+        if not stem.startswith("concepts/") and "mermaid" in pre.get("class", "").split():
             pre.getparent().replace(pre, diagram(pre))
             continue
         pre.attrib.update({"tabindex": "0", "aria-label": "Code example"})
@@ -366,6 +371,7 @@ def render_doc(stem, tree, first):
 </section>'''))
     toc = toc_for(tree, is_export)
     decorate(tree, stem)
+    add_concept_links(tree, stem)
     label = (f'{TRACKS[key[0]]["name"]} <span aria-hidden="true">/</span> {key}' if is_lesson
              else f'{key} <span aria-hidden="true">/</span> Worked companion' if is_answer else "Reference")
     parent_href = f"/topics.html?track={key[0]}#track-{key[0]}" if is_lesson else modules[key]["url"] if is_answer else "/reference.html"
@@ -418,15 +424,99 @@ def render_doc(stem, tree, first):
         category = "answers" if is_answer else "modules" if is_lesson else "references"
         index.append(section_index(tree, url, doc_title, category, key, key[0] if key else ""))
 
-if DIST.exists():
-    shutil.rmtree(DIST)
-shutil.copytree(ROOT / "assets", DIST / "assets")
+def concept_link(key):
+    concept = concepts[key]
+    return f'<a href="{esc(concept.url)}">{esc(concept.data["title"])}</a>'
+
+
+def relationship_list(key):
+    items = []
+    for edge in concepts[key].data.get("relationships", []):
+        items.append(f'<li>{esc(edge["type"])} · {concept_link(edge["target"])}. {esc(edge["explanation"])}</li>')
+    for other, edge in incoming[key]:
+        items.append(f'<li>Incoming link from {concept_link(other)} ({esc(edge["type"])}). {esc(edge["explanation"])}</li>')
+    return '<ul>' + ''.join(items) + '</ul>' if items else ''
+
+
+def add_concept_links(tree, stem):
+    for key, concept in concepts.items():
+        if concept.source != stem or not concept.fragment:
+            continue
+        heading = tree.xpath(".//*[@id=$anchor]", anchor=concept.fragment)
+        if heading:
+            node = heading[0]
+            while node.getnext() is not None and node.getnext().tag not in {"h1", "h2", "h3", "h4", "h5", "h6"}:
+                node = node.getnext()
+            node.addnext(dom.fragment_fromstring(f'<aside><p><a href="/concepts.html#{key}">{esc(concept.data["title"])} in the concept index</a></p>{relationship_list(key)}</aside>'))
+
+
+def concept_summary(key):
+    data = concepts[key].data
+    domains = ", ".join([data["primary_domain"], *data.get("secondary_domains", [])])
+    objectives = " ".join(data["objectives"])
+    evidence = data.get("evidence", "")
+    verified = data.get("last_verified", "")
+    return (f'<p>{esc(objectives)}</p><p>{esc(domains)} · {esc(data["archetype"])} · {esc(data["maturity"])}</p>'
+            + (f'<p>{esc(evidence)}</p>' if evidence else '')
+            + (f'<p>Last verified {esc(verified)}</p>' if verified else ''))
+
+
+def render_concepts():
+    cards = []
+    for key, concept in sorted(concepts.items(), key=lambda item: item[1].data["title"].casefold()):
+        data = concept.data
+        summary = concept_summary(key)
+        related = relationship_list(key)
+        cards.append(f'<section id="{key}"><h2>{concept_link(key)}</h2>{summary}{related}</section>')
+        search_text = " ".join([*data.get("aliases", []), *data["objectives"], data["primary_domain"]])
+        sections = [{"url": concept.url, "section": data["title"], "text": search_text}]
+        if concept.source in standalone:
+            tree, first = docs[concept.source]
+            decorate(tree, concept.source)
+            add_concept_links(tree, concept.source)
+            sections.extend(section_index(tree, concept.url, data["title"], "concepts", key, "")["sections"])
+            tree.remove(first)
+            body = etree.tostring(tree, method="html", encoding="unicode")
+            main = (f'<article class="prose"><a href="/concepts.html">Concept index</a>'
+                    f'<h1 id="{esc(first.get("id"))}">{esc(data["title"])}</h1>{summary}{body}{related}</article>')
+            write(concept.url, shell(data["title"], "concepts", main, data["title"]))
+        index.append({"url": concept.url, "title": data["title"], "key": key, "category": "concepts", "track": "", "sections": sections})
+    intro = page_intro("Library", "Concept index", "Find a concept, its explanation and its applications.")
+    write("/concepts.html", shell("Concept index | SDE Foundations", "concepts", intro + '<div class="prose">' + "".join(cards) + '</div>'))
+    index.append({"url": "/concepts.html", "title": "Concept index", "category": "concepts", "key": "", "track": "",
+                  "sections": [{"url": "/concepts.html", "section": "Concept index", "text": "Browse concepts and their relationships."}]})
 
 docs = {}
+routes = {"concept-index": "/concepts.html"}
 for path in sorted(CONTENT.glob("*.md")):
     stem = path.stem
-    route_url(stem)
+    if stem == "concept-index":
+        continue
+    routes[stem] = route_url(stem)
     docs[stem] = document(path)
+
+records, _ = metadata(CONTENT / "concept-index.md")
+entries = [(record, "concept-index", record["canonical"]) for record in records]
+standalone = set()
+for path in sorted((CONTENT / "concepts").rglob("*.md")):
+    stem = path.relative_to(CONTENT).with_suffix("").as_posix()
+    record, body = metadata(path)
+    if "title" in record or "canonical" in record:
+        raise ValueError(f"{path}: standalone title comes from H1 and canonical location from the file")
+    tree, first = document(path, body)
+    record["title"] = clean_text(first)
+    docs[stem] = tree, first
+    routes[stem] = f'/concepts/{record["slug"]}.html'
+    entries.append((record, stem, ""))
+    standalone.add(stem)
+
+anchors = {stem: set(tree.xpath(".//*[@id]/@id")) for stem, (tree, _) in docs.items()}
+anchors["concept-index"] = {record["id"] for record, _, _ in entries}
+headings = {stem: set(tree.xpath(".//*[self::h2 or self::h3 or self::h4 or self::h5 or self::h6]/@id")) for stem, (tree, _) in docs.items()}
+for record in records:
+    if "#" not in record["canonical"] or not record["canonical"].split("#")[1]:
+        raise ValueError(f'{record["id"]}: canonical explanation needs a heading fragment')
+concepts, incoming = graph(entries, routes, headings)
 
 modules = {}
 for letter in TRACKS:
@@ -467,8 +557,11 @@ for heading in docs["SDE_SOURCES"][0].xpath("./h2[@id] | ./h3[@id]"):
         register_anchors[match[1]] = "#" + heading.attrib["id"]
 
 index = []
+pages = {}
 for stem, (tree, first) in docs.items():
-    render_doc(stem, tree, first)
+    if stem not in standalone:
+        render_doc(stem, tree, first)
+render_concepts()
 
 write("/", shell("SDE Foundations | Study library", "home", home_page(), body_class="overview-page"))
 write("/paths.html", shell("Study paths | SDE Foundations", "paths", paths_page()))
@@ -477,10 +570,17 @@ write("/progress.html", shell("My progress | SDE Foundations", "progress", progr
 write("/reference.html", shell("Reference | SDE Foundations", "reference", reference_page()))
 write("/404.html", shell("Page not found | SDE Foundations", "home", page_intro("404", "Page not found", "Return to the overview or search the library.")))
 
-(DIST / "assets/catalog.js").write_text(
+write("/assets/catalog.js",
     "window.sdeCatalog = " + json.dumps({"modules": modules, "levels": LEVELS}, ensure_ascii=False, separators=(",", ":")) + ";\n",
-    encoding="utf-8",
 )
-(DIST / "assets/search.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-(DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
-print(f"Rendered {len(docs)} Markdown documents and indexed {sum(len(doc['sections']) for doc in index)} sections.")
+write("/assets/search.json", json.dumps(index, ensure_ascii=False, separators=(",", ":")))
+write("/robots.txt", "User-agent: *\nDisallow: /\n")
+# Finish validation and rendering before replacing the generated site.
+if DIST.exists():
+    shutil.rmtree(DIST)
+shutil.copytree(ROOT / "assets", DIST / "assets")
+for relative_path, page in pages.items():
+    file = DIST / relative_path
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_text(page, encoding="utf-8", newline="\n")
+print(f"Rendered {len(docs)} Markdown documents and {len(concepts)} concepts; indexed {sum(len(doc['sections']) for doc in index)} sections.")

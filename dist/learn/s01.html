@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f7f1">
+<meta name="color-scheme" content="light dark">
 <title>S01 — Resource models, locality, and abstraction costs | SDE Foundations</title>
 <link rel="icon" href="/assets/mark.png" type="image/png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/catalog.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -18,10 +19,13 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
+<div class="theme-setting" hidden><label for="theme-choice">Theme</label>
+<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</div>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -44,37 +48,37 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID / title</td>
 <td>S01 · Resource models, locality, and abstraction costs</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Revision / date</td>
 <td>1.1 · 2026-11-04</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Prerequisites</td>
 <td>F01 operation counts and invariants. Optional units bridge below. F03 helps with the benchmark design.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Capability developed</td>
 <td>Predict a limiting resource, expose representation costs, and design a measurement that could overturn the prediction</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Source-check status</td>
 <td>R04 author-hosted OSTEP chapters inspected. Exact passages and version limits appear in the evidence ledger.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Experiment status</td>
 <td>Original address-trace simulator and arithmetic executed. No hardware timing experiment performed.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Companion</td>
 <td><a href="/answers/s01.html">Hints, worked answers, and reproducible checks</a></td>
 </tr>
@@ -87,7 +91,7 @@
 <h2 id="a-units-bridge-and-a-useful-cost-model">A units bridge and a useful cost model</h2>
 <p>A byte is an addressable storage unit in our model. A record has fields occupying several bytes. A cache line is the fixed block our toy data cache transfers at once. A page is the separately chosen unit of virtual-memory translation. Those two units serve different purposes.</p>
 <p>Let W be counted operations and r an assumed upper bound on the rate of those same operations per second. W/r has units of seconds. Let D be required bytes transferred across a named boundary and b an assumed upper bound on that boundary’s bytes per second during the task. D/b is another time demand. Both rates must bound the resources available to this workload. A measured rate from a different workload is only a planning estimate, not automatically a valid upper bound. For a simplified machine where both resource limits apply,</p>
-<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>≥</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>W</mi><mi>/</mi><mi>r</mi><mo>,</mo><mi>D</mi><mi>/</mi><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>≥</mo><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>W</mi><mi>/</mi><mi>r</mi><mo>,</mo><mi>D</mi><mi>/</mi><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
 T \geq \max(W/r, D/b).
 </annotation></semantics></math></p>
 <p>This is a lower bound under the declared rates, not a runtime estimator. Perfect overlap would be needed to reach the larger term with no other cost. Dependencies, translation work, scheduling, setup, or waiting can lengthen execution. Summing the terms also requires assumptions about overlap. “Bytes accessed” must identify whether it counts requested field bytes, cache-line fills, or traffic from main memory. A miss in one cache can be served by another.</p>
@@ -110,24 +114,24 @@ T \geq \max(W/r, D/b).
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Layout</th>
 <th>Addresses visited for values</th>
 <th>Additional accesses</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Packed array</td>
 <td>0, 8, 16, 24, 32, 40, 48, 56</td>
 <td>None</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Packed linked nodes</td>
 <td>0, 16, 32, 48, 64, 80, 96, 112</td>
 <td>Next pointer at each value address + 8</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Scattered linked nodes</td>
 <td>0, 256, 64, 320, 128, 384, 192, 448</td>
 <td>Next pointer at each value address + 8</td>
@@ -138,7 +142,7 @@ T \geq \max(W/r, D/b).
 <p>For a packed list, each pair of nodes shares a line. Loading a node’s pointer reuses the line containing its value. The scattered list visits eight different lines and eight different pages. Each pointer still hits the same line and page as its preceding value. A list pointer carries the address of the next node, so the next value address depends on a previous load. An array’s next address follows from its base and index. That dependency difference motivates a latency hypothesis even when both access the same number of values.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Derived count</th>
 <th style="text-align: right;">Array</th>
 <th style="text-align: right;">Packed list</th>
@@ -146,37 +150,37 @@ T \geq \max(W/r, D/b).
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Value / pointer loads per pass</td>
 <td style="text-align: right;">8 / 0</td>
 <td style="text-align: right;">8 / 8</td>
 <td style="text-align: right;">8 / 8</td>
 </tr>
-<tr class="even">
+<tr>
 <td>First-pass data-cache misses</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">8</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>First-pass line-fill bytes</td>
 <td style="text-align: right;">64</td>
 <td style="text-align: right;">128</td>
 <td style="text-align: right;">256</td>
 </tr>
-<tr class="even">
+<tr>
 <td>First-pass TLB misses</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">8</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Second-pass data-cache misses</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">8</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Second-pass TLB misses</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
@@ -229,44 +233,44 @@ T \geq \max(W/r, D/b).
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Claim / role</th>
 <th>Inspected location</th>
 <th>Evidence type and boundary</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Scheduling clocks, time sharing, fixed-cost trade-off</td>
 <td><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf">Ch. 7</a> §§7.2, 7.6–7.8, pp. 2, 6–10</td>
 <td>Textbook mechanisms. No quoted latency table or current scheduler claim.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Cache hierarchy and locality</td>
 <td><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-multi.pdf">Ch. 10</a> §10.1, pp. 2–3</td>
 <td>Only this background is used. Multiprocessor coherence algorithms are outside S01.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Virtual address-space abstraction</td>
 <td><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf">Ch. 13</a> §13.3, pp. 3–5</td>
 <td>Process view versus physical placement.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Pages, frames, translation</td>
 <td><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf">Ch. 18</a> §18.1, pp. 1–4</td>
 <td>Mechanism. Our page size and mapping are hypothetical.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Translation caching and locality</td>
 <td><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf">Ch. 19</a> §§19.1–19.2, pp. 1–5</td>
 <td>Translation control flow and array example. Our numerical trace is independently constructed.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Nonresident page handling</td>
 <td><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf">Ch. 21</a> §§21.2–21.3</td>
 <td>Distinguishes translation misses from absent data pages. No fault-cost estimate.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Resource bound, layouts, batching, benchmark design</td>
 <td>Derivations in this pack and checks in companion</td>
 <td>Original models and proposed protocol. Executed simulation checks model bookkeeping, not hardware behavior.</td>
@@ -285,7 +289,7 @@ T \geq \max(W/r, D/b).
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

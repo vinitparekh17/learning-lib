@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f7f1">
+<meta name="color-scheme" content="light dark">
 <title>S05 — Queues, tail latency, and cloud elasticity | SDE Foundations</title>
 <link rel="icon" href="/assets/mark.png" type="image/png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/catalog.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -18,10 +19,13 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
+<div class="theme-setting" hidden><label for="theme-choice">Theme</label>
+<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</div>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -44,33 +48,33 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID / revision / date</td>
 <td>S05 · 1.0 · 2026-11-07</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Prerequisites</td>
 <td>F02 probability and denominators, F03 workload comparisons, S01 service cost and batching</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Capability developed</td>
 <td>Trace waiting work and compare overload policies against a deadline and resource budget</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Source-check status</td>
 <td>R08 author-hosted full text accessed; R09 chapters 21–22 and R12 §6.1 inspected. Locators below.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Experiment status</td>
 <td>Constructed workloads and executed Python scheduling/arithmetic checks. No real service benchmark.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Companion</td>
 <td><a href="/answers/s05.html">Hints, worked answers, and checks</a></td>
 </tr>
@@ -80,7 +84,7 @@
 <p>The invoice service receives a burst of documents. Processing an ordinary document takes one second in our fictional model, yet a reviewer waits eight seconds for one of them. The missing time is waiting behind other work. Optimizing the one-second operation may help, but choosing a queue size, admission rule or capacity policy requires understanding the entire arrival-to-completion interval.</p>
 <p>An arrival is a request entering the measured boundary. Service time is time occupying the worker. Waiting time precedes service. Response time here ends when the complete result is ready. We exclude network transfer, review and storage commit time from this small model. A production end-to-end clock must include those stages when they matter to the promise.</p>
 <p>Let arrival, start, service duration and finish for request i be a_i, b_i, s_i and f_i. For one non-preemptive first-in, first-out worker:</p>
-<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo>,</mo><msub><mi>f</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>f</mi><mi>i</mi></msub><mo>=</mo><msub><mi>b</mi><mi>i</mi></msub><mo>+</mo><msub><mi>s</mi><mi>i</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>W</mi><mi>i</mi></msub><mo>=</mo><msub><mi>b</mi><mi>i</mi></msub><mo>−</mo><msub><mi>a</mi><mi>i</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>T</mi><mi>i</mi></msub><mo>=</mo><msub><mi>f</mi><mi>i</mi></msub><mo>−</mo><msub><mi>a</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo>,</mo><msub><mi>f</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>f</mi><mi>i</mi></msub><mo>=</mo><msub><mi>b</mi><mi>i</mi></msub><mo>+</mo><msub><mi>s</mi><mi>i</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>W</mi><mi>i</mi></msub><mo>=</mo><msub><mi>b</mi><mi>i</mi></msub><mo>−</mo><msub><mi>a</mi><mi>i</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>T</mi><mi>i</mi></msub><mo>=</mo><msub><mi>f</mi><mi>i</mi></msub><mo>−</mo><msub><mi>a</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
 b_i=\max(a_i,f_{i-1}),\quad f_i=b_i+s_i,\quad W_i=b_i-a_i,\quad T_i=f_i-a_i.
 </annotation></semantics></math></p>
 <p>“Non-preemptive” means a started job runs to completion. The worker is work-conserving: it does not idle while an eligible job waits. The recurrence follows directly from those rules. It is a baseline to test, not a promise that every queue behaves this way.</p>
@@ -97,7 +101,7 @@ b_i=\max(a_i,f_{i-1}),\quad f_i=b_i+s_i,\quad W_i=b_i-a_i,\quad T_i=f_i-a_i.
 <col style="width: 13%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Job</th>
 <th style="text-align: right;">Service</th>
 <th style="text-align: right;">Start</th>
@@ -107,7 +111,7 @@ b_i=\max(a_i,f_{i-1}),\quad f_i=b_i+s_i,\quad W_i=b_i-a_i,\quad T_i=f_i-a_i.
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>J1</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">0</td>
@@ -115,7 +119,7 @@ b_i=\max(a_i,f_{i-1}),\quad f_i=b_i+s_i,\quad W_i=b_i-a_i,\quad T_i=f_i-a_i.
 <td style="text-align: right;">0</td>
 <td>Yes</td>
 </tr>
-<tr class="even">
+<tr>
 <td>J2</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
@@ -123,7 +127,7 @@ b_i=\max(a_i,f_{i-1}),\quad f_i=b_i+s_i,\quad W_i=b_i-a_i,\quad T_i=f_i-a_i.
 <td style="text-align: right;">1</td>
 <td>Yes</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>J3</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">2</td>
@@ -131,7 +135,7 @@ b_i=\max(a_i,f_{i-1}),\quad f_i=b_i+s_i,\quad W_i=b_i-a_i,\quad T_i=f_i-a_i.
 <td style="text-align: right;">2</td>
 <td>No</td>
 </tr>
-<tr class="even">
+<tr>
 <td>J4</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">6</td>
@@ -139,7 +143,7 @@ b_i=\max(a_i,f_{i-1}),\quad f_i=b_i+s_i,\quad W_i=b_i-a_i,\quad T_i=f_i-a_i.
 <td style="text-align: right;">6</td>
 <td>No</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>J5</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">7</td>
@@ -147,7 +151,7 @@ b_i=\max(a_i,f_{i-1}),\quad f_i=b_i+s_i,\quad W_i=b_i-a_i,\quad T_i=f_i-a_i.
 <td style="text-align: right;">7</td>
 <td>No</td>
 </tr>
-<tr class="even">
+<tr>
 <td>J6</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">8</td>
@@ -175,7 +179,7 @@ b_i=\max(a_i,f_{i-1}),\quad f_i=b_i+s_i,\quad W_i=b_i-a_i,\quad T_i=f_i-a_i.
 <col style="width: 17%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Policy</th>
 <th style="text-align: right;">On-time / offered</th>
 <th style="text-align: right;">Rejected</th>
@@ -185,7 +189,7 @@ b_i=\max(a_i,f_{i-1}),\quad f_i=b_i+s_i,\quad W_i=b_i-a_i,\quad T_i=f_i-a_i.
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>One worker, FIFO</td>
 <td style="text-align: right;">2/6</td>
 <td style="text-align: right;">0</td>
@@ -193,7 +197,7 @@ b_i=\max(a_i,f_{i-1}),\quad f_i=b_i+s_i,\quad W_i=b_i-a_i,\quad T_i=f_i-a_i.
 <td style="text-align: right;">9</td>
 <td style="text-align: right;">9</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Deadline admission, one worker</td>
 <td style="text-align: right;">4/6</td>
 <td style="text-align: right;">2</td>
@@ -201,7 +205,7 @@ b_i=\max(a_i,f_{i-1}),\quad f_i=b_i+s_i,\quad W_i=b_i-a_i,\quad T_i=f_i-a_i.
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">4</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>One worker, paired batches</td>
 <td style="text-align: right;">2/6</td>
 <td style="text-align: right;">0</td>
@@ -209,7 +213,7 @@ b_i=\max(a_i,f_{i-1}),\quad f_i=b_i+s_i,\quad W_i=b_i-a_i,\quad T_i=f_i-a_i.
 <td style="text-align: right;">7.5</td>
 <td style="text-align: right;">7.5</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Two workers ready at zero</td>
 <td style="text-align: right;">5/6</td>
 <td style="text-align: right;">0</td>
@@ -217,7 +221,7 @@ b_i=\max(a_i,f_{i-1}),\quad f_i=b_i+s_i,\quad W_i=b_i-a_i,\quad T_i=f_i-a_i.
 <td style="text-align: right;">9</td>
 <td style="text-align: right;">5</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Second worker ready at two</td>
 <td style="text-align: right;">4/6</td>
 <td style="text-align: right;">0</td>
@@ -234,7 +238,7 @@ b_i=\max(a_i,f_{i-1}),\quad f_i=b_i+s_i,\quad W_i=b_i-a_i,\quad T_i=f_i-a_i.
 <p>Start empty. For four seconds, work arrives at 3 units/s and capacity is 2 units/s. Backlog grows at 1 unit/s, so Q(4)=4. Afterward arrivals drop to 1 unit/s. The spare 1 unit/s drains those four units over four more seconds. The backlog reaches zero at t=8. If the burst rate persists, it never drains under this capacity.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Time t (seconds)</th>
 <th style="text-align: right;">0</th>
 <th style="text-align: right;">1</th>
@@ -248,7 +252,7 @@ b_i=\max(a_i,f_{i-1}),\quad f_i=b_i+s_i,\quad W_i=b_i-a_i,\quad T_i=f_i-a_i.
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Outstanding work Q(t)</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">1</td>
@@ -266,7 +270,7 @@ b_i=\max(a_i,f_{i-1}),\quad f_i=b_i+s_i,\quad W_i=b_i-a_i,\quad T_i=f_i-a_i.
 <p>For m independent identical workers and mean service demand E[S], the nominal busy-load ratio is <code>ρ = λ E[S]/m</code>, with λ measured in requests/s. It compares offered work to worker time. Under the assumed service model, sustained ρ&gt;1 forces accumulation or rejection. ρ&lt;1 does not guarantee a deadline: our finite burst can fit into a long low-load interval and still produce late requests. Shared locks, storage or external quotas also break the assumption that m workers supply m independent units of service capacity.</p>
 <h2 id="a-small-component-tail-becomes-a-request-tail">A small component tail becomes a request tail</h2>
 <p>Suppose a different workflow waits for all 20 parallel evidence lookups. Assume each lookup independently exceeds threshold d with probability 0.02. The whole request exceeds d whenever at least one lookup does. The complement calculation gives</p>
-<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>max</mo><mi>i</mi></munder><msub><mi>T</mi><mi>i</mi></msub><mo>&gt;</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>0.02</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>20</mn></msup><mo>≈</mo><mn>0.3324</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><munder><mi mathvariant="normal">max</mi><mi>i</mi></munder><msub><mi>T</mi><mi>i</mi></msub><mo>&gt;</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>0.02</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>20</mn></msup><mo>≈</mo><mn>0.3324</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
 P(\max_i T_i&gt;d)=1-(1-0.02)^{20}\approx 0.3324.
 </annotation></semantics></math></p>
 <p>Thus a two-percent component exceedance becomes about 33.24% in this constructed fan-out model. This is an original calculation using F02 probability. R08 discusses the underlying amplification mechanism and head-of-line blocking, but its reported workload measurements are not our inputs.</p>
@@ -297,34 +301,34 @@ P(\max_i T_i&gt;d)=1-(1-0.02)^{20}\approx 0.3324.
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Basis</th>
 <th>Inspected locator</th>
 <th>Use and boundary</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>R08, Dean and Barroso, CACM 56(2), 2013</td>
 <td><a href="https://barroso.org/publications/TheTailAtScale.pdf">Author PDF</a>, printed p. 76, Component-Level Variability Amplified By Scale and Reducing Component Variability</td>
 <td>Fan-out and head-of-line mechanisms. No published benchmark transferred. Direct author download resolved a web-reader timeout and the earlier access gap.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R09, Google SRE, 2016</td>
 <td><a href="https://sre.google/sre-book/handling-overload/">Chapter 21</a>, The Pitfalls of “Queries per Second” and Client-Side Throttling</td>
 <td>Resource-based capacity and nonzero rejection cost. Practice guidance.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R09, same book</td>
 <td><a href="https://sre.google/sre-book/addressing-cascading-failures/">Chapter 22</a>, Queue Management, Load Shedding and Graceful Degradation, Retries</td>
 <td>Queue trade-offs, useful work and retry feedback. No numerical queue-size prescription adopted.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R12, Armbrust et al., 2009</td>
 <td><a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2009/EECS-2009-28.pdf">University PDF</a>, §6.1 printed pp. 10–11</td>
 <td>Historical elasticity and provisioning-risk argument. No current prices asserted.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Original derivations and executed checks</td>
 <td>Tables and companion Python</td>
 <td>Six-job, fluid, probability and capacity-charge models; all inputs hypothetical.</td>
@@ -343,7 +347,7 @@ P(\max_i T_i&gt;d)=1-(1-0.02)^{20}\approx 0.3324.
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

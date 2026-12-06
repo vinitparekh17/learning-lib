@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f7f1">
+<meta name="color-scheme" content="light dark">
 <title>X09 — Safe configuration rollout and control-plane blast radius | SDE Foundations</title>
 <link rel="icon" href="/assets/mark.png" type="image/png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/catalog.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -18,8 +19,11 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
+<div class="theme-setting" hidden><label for="theme-choice">Theme</label>
+<select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</div>
 <a class="side-progress" href="/progress.html">
 <span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
@@ -44,29 +48,29 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID / revision / date</td>
 <td>X09 · 1.0 · 25 November 2026</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Prerequisites</td>
 <td>S06 overload control, X05 migration authority, X06 release evidence and X07 recovery proof</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Capability developed</td>
 <td>Treat configuration as executable behavior: validate its meaning, bound its rollout, preserve last-known-good state and keep rollback usable when the control plane or new configuration fails.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Evidence</td>
 <td>XR22–XR24. Production postmortem and current engineering guidance below.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Experiment</td>
 <td>Blast-radius arithmetic, promotion gates, version ordering, stale-state policy and rollback-dependency review in the <a href="/answers/x09.html">worked companion</a>.</td>
 </tr>
@@ -93,41 +97,41 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Purpose</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>epoch</code> and <code>version</code></td>
 <td>Establish total ordering within an authority generation</td>
 </tr>
-<tr class="even">
+<tr>
 <td>content digest</td>
 <td>Detect equal-version conflicts and prove what was applied</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>schema and target compatibility</td>
 <td>Reject values the binary cannot interpret</td>
 </tr>
-<tr class="even">
+<tr>
 <td>author, review and reason</td>
 <td>Preserve provenance and incident context</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>intended scope</td>
 <td>Name tenant, cell, zone, region or fleet boundaries</td>
 </tr>
-<tr class="even">
+<tr>
 <td>semantic budget</td>
 <td>Bound CPU, memory, fan-out, route weight or another domain cost</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>issued and expiry times</td>
 <td>Bound stale use where time semantics are safe</td>
 </tr>
-<tr class="even">
+<tr>
 <td>rollback artifact</td>
 <td>Identify the tested predecessor or disable action</td>
 </tr>
@@ -170,7 +174,7 @@
 </ul>
 <p>AWS Well-Architected guidance describes fractional deployment through a one-box stage, progressively larger fractions aligned to fault-isolation boundaries, and bake time after each stage. It explicitly warns that without bake time the change expands before problems surface. <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops04-bp01.html">AWS Well-Architected, OPS04-BP01, “Implementation guidance,” lines 37–42</a></p>
 <p>For an invented fleet with <code>N</code> targets, canary size <code>c</code>, detection time <code>d</code> and rollback time <code>r</code>, a simple upper bound is:</p>
-<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>c</mi><mi>a</mi><mi>n</mi><mi>a</mi><mi>r</mi><mi>y</mi></mrow></msub><mo>=</mo><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>+</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> target-minutes</mtext></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>E</mi><mrow><mi>g</mi><mi>l</mi><mi>o</mi><mi>b</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>+</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>c</mi><mi>a</mi><mi>n</mi><mi>a</mi><mi>r</mi><mi>y</mi></mrow></msub><mo>=</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>+</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> target-minutes</mtext></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>E</mi><mrow><mi>g</mi><mi>l</mi><mi>o</mi><mi>b</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>+</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
 E_{canary}=c(d+r)\text{ target-minutes}, \qquad E_{global}=N(d+r).
 </annotation></semantics></math></p>
 <p>This is exposure, not loss. Targets have different traffic and consequences, so real gates should weight requests, tenants or expected harm. The arithmetic forces the rollout to name its bound.</p>
@@ -210,24 +214,24 @@ E_{canary}=c(d+r)\text{ target-minutes}, \qquad E_{global}=N(d+r).
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Source</th>
 <th>Inspected locator</th>
 <th>Application boundary</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>XR22 · Cloudflare</td>
 <td><a href="https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/">2019 WAF outage postmortem</a>, “The events of July 2,” “What happened,” “How Cloudflare operates,” “WAF Threats,” “Quicksilver” and “What went wrong,” especially lines 886–922 and 935–981</td>
 <td>Documents the urgency constraint, passing functional tests, seconds-scale global distribution, CPU exhaustion, impaired operator access and mitigation. It does not describe Cloudflare’s current architecture or establish universal ring sizes.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>XR23 · Google SRE</td>
 <td><a href="https://sre.google/workbook/configuration-design/">Configuration Design and Best Practices</a>, “Semantic validation,” “Ownership and Change Tracking” and “Safe Configuration Change Application,” lines 143–182</td>
 <td>Grounds semantic validation, provenance, gradual application, rollback and loss-of-control concerns. It does not supply workload-specific limits or stale-state policy.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>XR24 · AWS Well-Architected</td>
 <td><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops04-bp01.html">OPS04-BP01</a>, “Implementation guidance,” lines 37–42 and implementation steps</td>
 <td>Current guidance for fault-aligned fractional stages, health signals and bake time. It is design guidance, not evidence that a particular deployment is safe.</td>
@@ -241,7 +245,7 @@ E_{canary}=c(d+r)\text{ target-minutes}, \qquad E_{global}=N(d+r).
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>
