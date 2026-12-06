@@ -18,10 +18,10 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link " href="/topics.html"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link active" href="/reference.html" aria-current="page"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link active" href="/reference.html" aria-current="page"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -43,37 +43,37 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID / revision / date</td>
 <td>Audit B · 1.0 · 2026-11-08</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Scope</td>
 <td>S01–S06 and C01, including all seven answer companions</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Authority</td>
 <td>SDE_Foundations_Library_v1.md, Run 15; SDE_Foundations_Scheduled_Prompt.md</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Basis</td>
 <td>Latest saved artifacts, targeted primary passages, manual trace review and rerun embedded Python checks</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Result</td>
 <td>One test-coverage wording correction in S04 answers; no remaining blocking finding in this scope</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Experiment status</td>
 <td>Seven existing check blocks executed in separate Python processes; corrected S04 block rerun. No live hardware, distributed-system, provider or security test</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Learner status</td>
 <td>Unknown; artifact audit does not establish learner readiness or mastery</td>
 </tr>
@@ -96,44 +96,44 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Pack</th>
 <th>Mechanism, counterexample and boundary reviewed</th>
 <th>Executed result</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>S01</td>
 <td>Line/page counting, working-set retention, address translation and batching. The two-line cache defeats “second pass means hits.” Audit A’s rate bounds remain explicit; a miss count is not elapsed time.</td>
 <td>Array/packed/scattered first-pass fills: 64/128/256 bytes; second-pass behavior, traversal, translation to 456 and batch/deadline checks passed.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>S02</td>
 <td>Immutable evidence versus current head, scan/index page accounting and atomic publication. Premature home-page installation defeats the stated NO-STEAL recovery model. Retaining a reference alone does not retain source bytes.</td>
 <td>SQLite query/publication results, page counts, three uncommitted prefixes, four committed home-write combinations and repeated recovery passed. No real disk crash was injected.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>S03</td>
 <td>Read dependencies, write skew, guard duration, epoch versus revision, receipts and clock direction. Disjoint writes can violate capacity; a revision-only guard cannot distinguish reopening.</td>
 <td>All 20 modeled snapshot histories: 18 violate capacity, two serial orders preserve it. Two guarded orders and 24 reopen/request orders preserve the invariant. Payload, replay and clock checks passed.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>S04</td>
 <td>Quorum overlap plus election/log rules, local append versus commitment versus reply, current-term restriction, suffix repair and historical receipt replay. A majority count alone is not the protocol.</td>
 <td>109 quorum pairs, freshness and append/repair examples, 54 synthetic predicate inputs and receipt cases passed. Coverage description corrected by B-01.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>S05</td>
 <td>Same offered workload/deadline across policies, exact-cost admission premise, startup, busy versus purchased capacity, and percentile population. Underestimated cost and correlated fan-out invalidate stronger interpretations.</td>
 <td>FIFO and six reorderings, admission failure, batching, two worker traces, five startup cases, fluid conservation and capacity thresholds passed. Fan-out calculation gives 0.332392 under independence.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>C01</td>
 <td>Approval uniqueness versus provider effect, stable payload-bound identities, durable intent, restoration and retention. Marker-before-call can lose an effect; marker-after-call can duplicate it. Unknown external outcomes cannot be resolved by more local replicas.</td>
 <td>Three competing delivery orders, stale/payload cases, historical replay, five crash cuts, provider repeats, identity expiry and indistinguishable local histories passed. Provider behavior remains an assumed contract.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>S06</td>
 <td>Current authority at commit, historical receipt access, revocation ordering, useful-outcome denominator and resource versus privilege isolation. Cached permission can violate the chosen revocation rule; a correct authorization predicate does not establish trustworthy inputs.</td>
 <td>256 Boolean cases, both revocation orders, stale-cache counterexample, SLI/budget/union/CPU arithmetic and shared/reserved worker traces passed.</td>
@@ -156,54 +156,54 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Source</th>
 <th>URL and exact locator</th>
 <th>Audit use</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>R04, OSTEP</td>
 <td><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf">Chapter 19</a>, §19.1, Figure 19.1, chapter-local pp. 1–2</td>
 <td>Translation-cache lookup and page-table fallback; distinguishes translation state from application data.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R05, CMU Fall 2025</td>
 <td><a href="https://15445.courses.cs.cmu.edu/fall2025/notes/21-logging.pdf">Lecture 21</a>, §2 pp. 1–2 and §6 pp. 4–5</td>
 <td>Buffer policies, log ordering and commit acknowledgement boundary for S02.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R05, same course</td>
 <td><a href="https://15445.courses.cs.cmu.edu/fall2025/notes/20-multiversioning.pdf">Lecture 20</a>, §1 pp. 1–2</td>
 <td>Snapshot isolation and write skew; MVCC alone is not a serializability claim.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R06, Lamport 1978</td>
 <td><a href="https://lamport.azurewebsites.net/pubs/time-clocks.pdf">Author PDF</a>, printed p. 560, Logical Clocks and Clock Condition</td>
 <td>Causal precedence implies increasing clocks; ordered clock values alone do not establish causality.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R07, extended May 2014 paper</td>
 <td><a href="https://raft.github.io/raft.pdf">Primary PDF</a>, Figure 2 p. 4; §5.4.1–5.4.2 pp. 8–9; §8 p. 13</td>
 <td>Election/log and current-term rules, B-01 coverage distinction, client retry identities and authoritative-read precautions.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R09, Google SRE</td>
 <td><a href="https://sre.google/sre-book/addressing-cascading-failures/">Chapter 22</a>, Queue Management and Load Shedding and Graceful Degradation</td>
 <td>Backlog costs, burst-dependent choices and useful-work objective; no queue-size recommendation transferred.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R09, same book</td>
 <td><a href="https://sre.google/sre-book/embracing-risk/">Chapter 3</a>, Forming Your Error Budget and Benefits</td>
 <td>Risk/release framework; S06’s target and numbers remain original examples.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R10, Saltzer, Reed and Clark</td>
 <td><a href="https://web.mit.edu/saltzer/www/publications/endtoend/endtoend.pdf">Author copy</a>, p. 2 principle and p. 6 Duplicate message suppression</td>
 <td>Placement and application-originated repeat distinction; not a proof of the hypothetical provider contract.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R11, Saltzer and Schroeder</td>
 <td><a href="https://web.mit.edu/saltzer/www/publications/protection/Basic.html">Basic Principles</a>, §I.A.3 b, c, f</td>
 <td>Permission defaults, mediation including cached decisions, and least privilege.</td>
@@ -223,7 +223,7 @@
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

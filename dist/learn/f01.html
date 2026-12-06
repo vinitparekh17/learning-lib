@@ -18,10 +18,10 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -44,41 +44,41 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID / revision</td>
 <td>F01 / 1.0</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Date</td>
 <td>2026-11-02</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Prerequisites</td>
 <td>Basic loops and equality; sets and induction bridge below</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Capability developed</td>
 <td>Derive an optimization, prove its correctness, and state its cost assumptions</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Source-check status</td>
 <td>R01 lecture notes 1, 2 and 4 opened; precise passages listed in §9</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Experiment status</td>
 <td>Python equivalents and bounded exhaustive checks executed; see answer file for reproduction and scope</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>State</td>
 <td>produced; formal curriculum Audit A still pending</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Companion</td>
 <td><a href="/answers/f01.html">Hints and worked answers</a></td>
 </tr>
@@ -101,32 +101,32 @@
 <p>For cost analysis initially assume each key fits in a constant number of machine words, equality and hashing cost constant time, and array access costs constant time. These are model premises, not measured facts about arbitrary document strings. Long text and custom equality require another cost model.</p>
 <h2 id="build-the-baseline-and-count-its-actual-work">3. Build the baseline and count its actual work</h2>
 <p>Compare each new key with every earlier key:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode python" tabindex="0" aria-label="Code example"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> duplicate_pairs(a):</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(a)):</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(j):</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> a[i] <span class="op">==</span> a[j]:</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                <span class="cf">return</span> <span class="va">True</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">False</span></span></code></pre></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python" tabindex="0" aria-label="Code example"><code class="sourceCode python"><span id="cb1-1"><a href="/learn/f01.html#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> duplicate_pairs(a):</span>
+<span id="cb1-2"><a href="/learn/f01.html#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(a)):</span>
+<span id="cb1-3"><a href="/learn/f01.html#cb1-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(j):</span>
+<span id="cb1-4"><a href="/learn/f01.html#cb1-4" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> a[i] <span class="op">==</span> a[j]:</span>
+<span id="cb1-5"><a href="/learn/f01.html#cb1-5" aria-hidden="true" tabindex="-1"></a>                <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb1-6"><a href="/learn/f01.html#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">False</span></span></code></pre></div>
 <p>The inner loop deliberately stops before j, so a key never matches itself. Before outer iteration j, if the function has not returned, the first j keys are pairwise distinct. During that iteration, the inner loop checks every possible earlier partner of <code>a[j]</code>. If a match is found, it supplies two different positions. If none is found, the prefix of length j+1 remains distinct. At termination the prefix is the whole sequence, so <code>False</code> is justified. The finite loop bounds establish termination separately from correctness.</p>
 <p>Count equality comparisons on an all-distinct input. The iterations perform 0, 1, 2, …, n−1 comparisons. Pair this sum with its reverse: each of the n positions sums to n−1. Therefore</p>
-<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 2C(n)=n(n-1),\qquad C(n)=\frac{n(n-1)}2.
 </annotation></semantics></math></p>
 <p>This is a derivation for this procedure, not a benchmark. At n=1,000 there are 499,500 comparisons; at n=2,000 there are 1,999,000. Doubling n almost quadruples the work. The no-duplicate case is worst-case quadratic, written Θ(n²). Θ describes a tight growth bound up to constant factors for sufficiently large n; O gives an upper bound. Neither notation states milliseconds.</p>
 <p>Early termination matters. <code>[8, 8]</code> needs one comparison; <code>[8, 3, 6, 3]</code> needs five: one at j=1, two at j=2, then two at j=3. A single fast example cannot establish a general cost claim. The baseline uses O(1) auxiliary space: the input already exists, and only loop indices and temporary references are added.</p>
 <h2 id="derive-remembered-state-before-choosing-a-container">4. Derive remembered state before choosing a container</h2>
 <p>At every step the expensive question is the same: “Does the next key occur anywhere in the prefix?” Repeated scanning reconstructs membership from scratch. For a yes/no answer, the earlier order and exact occurrence counts are irrelevant. The set of earlier keys is sufficient information.</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode python" tabindex="0" aria-label="Code example"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> duplicate_seen(a):</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    seen <span class="op">=</span> <span class="bu">set</span>()</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> x <span class="kw">in</span> a:</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> x <span class="kw">in</span> seen:</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="va">True</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        seen.add(x)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">False</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python" tabindex="0" aria-label="Code example"><code class="sourceCode python"><span id="cb2-1"><a href="/learn/f01.html#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> duplicate_seen(a):</span>
+<span id="cb2-2"><a href="/learn/f01.html#cb2-2" aria-hidden="true" tabindex="-1"></a>    seen <span class="op">=</span> <span class="bu">set</span>()</span>
+<span id="cb2-3"><a href="/learn/f01.html#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> x <span class="kw">in</span> a:</span>
+<span id="cb2-4"><a href="/learn/f01.html#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> x <span class="kw">in</span> seen:</span>
+<span id="cb2-5"><a href="/learn/f01.html#cb2-5" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb2-6"><a href="/learn/f01.html#cb2-6" aria-hidden="true" tabindex="-1"></a>        seen.add(x)</span>
+<span id="cb2-7"><a href="/learn/f01.html#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">False</span></span></code></pre></div>
 <p>Here <code>set()</code> is an illustrative Python implementation. The proof depends on the abstract operations membership and insertion. The performance depends on how those operations are implemented. A container named “set” could internally scan a list; naming the interface does not create a speedup. R01 lecture 2 makes this interface/representation distinction explicit.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: right;">Next position</th>
 <th style="text-align: right;">Key</th>
 <th>Set before membership check</th>
@@ -134,25 +134,25 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">8</td>
 <td>{}</td>
 <td>Absent; insert 8</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">3</td>
 <td>{8}</td>
 <td>Absent; insert 3</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">6</td>
 <td>{8, 3}</td>
 <td>Absent; insert 6</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">3</td>
 <td>{8, 3, 6}</td>
@@ -185,7 +185,7 @@
 <col style="width: 25%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Constraint</th>
 <th>Defensible option</th>
 <th>Cost or changed guarantee</th>
@@ -193,31 +193,31 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Small batch, tight auxiliary memory</td>
 <td>Pairwise baseline</td>
 <td>Θ(n²) worst-case comparisons; O(1) extra space</td>
 <td>Actual batch sizes or latency become unacceptable</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Large batch, sufficient memory, suitable keys</td>
 <td>Remembered membership with a hash set</td>
 <td>Expected linear total under stated conditions; O(n) extra keys</td>
 <td>Measured memory, collision behavior, key costs</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Known domain of U integer IDs</td>
 <td>U membership flags indexed by ID</td>
 <td>Initialize U flags, then scan: O(U+n) time; O(U) flags</td>
 <td>Domain grows or IDs become sparse/unbounded</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Only last W items matter</td>
 <td>Explicit rolling-window contract</td>
 <td>May forget older duplicates; must manage expiration correctly</td>
 <td>Requirement actually means “ever seen”</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Arbitrary long stream, exact all-history answer</td>
 <td>Retain enough history, possibly externally</td>
 <td>Memory or external-storage cost grows with information retained</td>
@@ -250,34 +250,34 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Claim / role</th>
 <th>Verified location</th>
 <th>Evidence type and limit</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>General correctness, induction, operation counting, asymptotic notation, Word-RAM assumptions</td>
 <td><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/477c78e0af2df61fa205bcc6cb613ceb_MIT6_006S20_lec1.pdf">Lecture 1</a>, pp. 2–3, Correctness / Efficiency / Model of Computation</td>
 <td>Teaching definitions and model; not wall-clock predictions</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Interface and implementation are distinct; amortization concerns sequences of operations</td>
 <td><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/79a07dc1cb47d76dae2ffedc701e3d2b_MIT6_006S20_lec2.pdf">Lecture 2</a>, p. 1 Data Structure Interfaces; p. 4 Amortized Analysis</td>
 <td>Abstract operations and analysis technique</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Direct indexing trades space for lookup; collisions and chain length affect work; dynamic hashing has expected amortized bounds</td>
 <td><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf">Lecture 4</a>, pp. 2–4, Direct Access Array / Chaining / Universal / Dynamic</td>
 <td>Conditional theoretical analysis; not a claim about current runtime internals</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Pairwise formula, loop proofs, traces, modified contracts, bounded-state argument</td>
 <td>§§2–7 of this pack</td>
 <td>Original derivations from explicit premises; fictional inputs</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Executable agreement and arithmetic</td>
 <td>Answer-file reproduction appendix</td>
 <td>Bounded exhaustive checks; no hardware-speed conclusion and no substitute for proof</td>
@@ -294,7 +294,7 @@
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

@@ -18,10 +18,10 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -44,33 +44,33 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID, revision, date</td>
 <td>S02 · 1.0 · 2026-11-05</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Prerequisites</td>
 <td>F01 for keys and invariants, S01 for locality and units of work. A row is one record. A page is a fixed-size unit of storage in this lesson.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Capability</td>
 <td>Design a revision-aware fact store, estimate two read paths, and explain what survives an acknowledged commit.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Evidence</td>
 <td>CMU 15-445/645 Fall 2025 (R05) and OSTEP’s journaling chapter (R04). Verified passages appear at the end.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Experiment</td>
 <td>Constructed workload and failure model. Companion checks use SQLite for relational results and a separate Python model for crash boundaries.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Companion</td>
 <td><a href="/answers/s02.html">Hints, worked answers, and reproducible checks</a></td>
 </tr>
@@ -86,29 +86,29 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Relation</th>
 <th>Key</th>
 <th>Other information and constraints</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Revision</td>
 <td>(doc, rev)</td>
 <td>Immutable source reference, content digest, extractor version, completion manifest such as the expected fact slots</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Fact</td>
 <td>(doc, rev, slot)</td>
 <td>Name, typed value, source locator. Foreign key to Revision. Slot identifies one occurrence within the frozen extraction.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Head</td>
 <td>doc</td>
 <td>Chosen published rev. The pair (doc, rev) references Revision.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>ApprovalEvidence</td>
 <td>(approval_id, evidence_no)</td>
 <td>Exact (doc, rev, slot) used, with a foreign key to Fact. Multiple pieces of evidence can support one approval.</td>
@@ -126,21 +126,21 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Page</th>
 <th>Four records in slot order, shown as row ID, document/revision, fact</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>P1</td>
 <td>1 D17/1 total · 2 D17/1 delivery X · 3 D08/1 total · 4 D08/1 delivery Y</td>
 </tr>
-<tr class="even">
+<tr>
 <td>P2</td>
 <td>5 D17/2 delivery X · 6 D09/1 total · 7 D09/1 delivery Z · 8 D10/1 total</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>P3</td>
 <td>9 D10/1 delivery Y · 10 D17/2 total · 11 D11/1 total · 12 D11/1 delivery X</td>
 </tr>
@@ -156,7 +156,7 @@
 <col style="width: 28%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Query</th>
 <th>Lookup trace</th>
 <th style="text-align: right;">Distinct pages</th>
@@ -164,19 +164,19 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Q1 by revision</td>
 <td>Root → leaf for (D17,2) → row 5 on P2 and row 10 on P3</td>
 <td style="text-align: right;">2 index + 2 heap = 4</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Q2 by delivery</td>
 <td>Root → leaf for X → rows 2, 5, 12 on P1, P2, P3</td>
 <td style="text-align: right;">2 index + 3 heap = 5</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Either by scan</td>
 <td>P1 → P2 → P3</td>
 <td style="text-align: right;">3 heap</td>
@@ -205,29 +205,29 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Last event before power loss</th>
 <th>What survives</th>
 <th>State after recovery</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Updates flushed, COMMIT absent</td>
 <td>Update records and old home pages</td>
 <td>D17/2 is current</td>
 </tr>
-<tr class="even">
+<tr>
 <td>COMMIT flushed, reply still in transit</td>
 <td>Complete transaction log, old home pages</td>
 <td>D17/3 is current. Client needs to resolve the uncertain outcome.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Client received success, only F3 reached home</td>
 <td>Complete log, new F3, home H still 2</td>
 <td>Replaying H publishes D17/3 with its evidence</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Both objects reached home, log still retained</td>
 <td>Complete log and new home values</td>
 <td>Repeated assignments preserve D17/3</td>
@@ -254,34 +254,34 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Basis</th>
 <th>Inspected locator</th>
 <th>Use and limit</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>R05, CMU Fall 2025</td>
 <td><a href="https://15445.courses.cs.cmu.edu/fall2025/notes/03-storage1.pdf">03, §§7–10, pp. 3–4</a></td>
 <td>Pages, heap layout, record IDs. Page sizes and occupancy here are assigned.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R05, same edition</td>
 <td><a href="https://15445.courses.cs.cmu.edu/fall2025/notes/08-indexes1.pdf">08, §§1–2, pp. 1–2</a></td>
 <td>Keys, routing, leaf payloads, insertion. Our posting lists and two-level counts are conditional.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R05, same edition</td>
 <td><a href="https://15445.courses.cs.cmu.edu/fall2025/notes/21-logging.pdf">21, §2 pp. 1–2 and §6 pp. 4–5</a> and <a href="https://15445.courses.cs.cmu.edu/fall2025/notes/22-recovery.pdf">22, pp. 5–6</a></td>
 <td>Buffer policies, log-before-data ordering, durable commit, scope of ARIES redo and undo.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R04, OSTEP</td>
 <td><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/file-journaling.pdf">Crash Consistency, chapter-local p. 11, data-journaling protocol and Recovery</a></td>
 <td>File-system analogy for commit versus checkpoint.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Original design and executed checks</td>
 <td>Companion below the six solutions</td>
 <td>Synthetic history and failure model. Actual storage barriers, corruption handling, concurrent publication, workload selectivity, and latency need separate verification.</td>
@@ -294,7 +294,7 @@
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

@@ -18,10 +18,10 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -44,33 +44,33 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID / revision / date</td>
 <td>S06 · 1.0 · 2026-11-08</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Prerequisites</td>
 <td>S03 atomic decisions and epochs; S04 failure/replication boundaries; S05 queues and denominators; C01 external effects</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Capability developed</td>
 <td>Define an observable service objective while preserving authority checks and limiting the damage from faulty components</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Source-check status</td>
 <td>R09 chapters 3–4, R11 introductory design principles and R10 placement principle inspected; locators below</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Experiment status</td>
 <td>Executed constructed authorization, budget and scheduling checks; no deployment or security certification</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Companion</td>
 <td><a href="/answers/s06.html">Hints, worked answers and checks</a></td>
 </tr>
@@ -89,39 +89,39 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Principal</th>
 <th>Permitted operation in this design</th>
 <th>Explicit limit</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Tenant A reviewer</td>
 <td>Read authorized A evidence; request approval for assigned A documents</td>
 <td>Cannot read B evidence or change grants</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Proposal worker</td>
 <td>Read the evidence subset authorized for its job; write a draft proposal</td>
 <td>Cannot approve, issue payments or change policy</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Approval authority</td>
 <td>Validate identity, current policy, tenant, epoch, revision and evidence; commit a valid decision</td>
 <td>Must not treat proposal text as authorization</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Payment dispatcher</td>
 <td>Execute already committed intents under C01’s contract</td>
 <td>Cannot invent a new approval or edit its amount</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Policy administrator</td>
 <td>Grant/revoke scoped reviewer access</td>
 <td>No automatic payment or evidence access merely from this role</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Audit reader</td>
 <td>Read approved audit metadata</td>
 <td>No mutation privilege; raw document access is separate</td>
@@ -153,29 +153,29 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Ordered event</th>
 <th>Current state</th>
 <th>Result</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>R opens the review page</td>
 <td>v=10 grants access</td>
 <td>Page displays evidence</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Administrator revokes R</td>
 <td>v=11 removes grant</td>
 <td>Revocation commits</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R’s delayed approval arrives with v=10</td>
 <td>Current policy is v=11</td>
 <td>Deny; no owner or intent created</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R retries unchanged request</td>
 <td>Grant still absent</td>
 <td>Deny again</td>
@@ -223,34 +223,34 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Source</th>
 <th>Inspected locator</th>
 <th>Use and limit</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>R09, Google SRE</td>
 <td><a href="https://sre.google/sre-book/service-level-objectives/">Chapter 4</a>, Indicators, Objectives, What Do You and Your Users Care About?, Collecting Indicators, Aggregation</td>
 <td>Measurement terminology and user-facing population; no vendor SLA or historical benchmark adopted</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R09, same book</td>
 <td><a href="https://sre.google/sre-book/embracing-risk/">Chapter 3</a>, Forming Your Error Budget and Benefits</td>
 <td>Risk/release framework; all numerical targets here are invented</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R11, Saltzer and Schroeder, 1975</td>
 <td><a href="https://web.mit.edu/saltzer/www/publications/protection/Basic.html">Basic Principles</a>, §I.A.3 design principles b, c, f; <a href="https://web.mit.edu/saltzer/www/publications/protection/">glossary</a></td>
 <td>Default denial, complete mediation, least privilege and principal terminology; historical design guidance</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R10, Saltzer, Reed and Clark, 1984</td>
 <td><a href="https://web.mit.edu/saltzer/www/publications/endtoend/endtoend.pdf">Author PDF</a>, p. 2 principle</td>
 <td>Function placement context; not a proof of this design</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Original models</td>
 <td>Revocation trace, SLI arithmetic and worker schedule; companion code</td>
 <td>Explicit assumptions and finite checks, not implementation validation</td>
@@ -268,7 +268,7 @@
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

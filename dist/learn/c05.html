@@ -18,10 +18,10 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -44,41 +44,41 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID</td>
 <td>C05</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Title</td>
 <td>How far should autonomy go?</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Revision</td>
 <td>1.0</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Date</td>
 <td>2026-11-14</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Prerequisites</td>
 <td>F02/F03; S03/S06; A05</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Capability developed</td>
 <td>Choose an adequate control structure using authority, capacity, expected loss and falsifiable evidence</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Source-check status</td>
 <td>R18, R11 and R03 primary passages inspected; locators below</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Experiment status</td>
 <td>Executed synthetic arithmetic, sensitivity and controller checks in companion; no deployed agent or learner assessment</td>
 </tr>
@@ -99,7 +99,7 @@
 <col style="width: 25%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Option</th>
 <th>Choice of next step</th>
 <th>Who commits routing?</th>
@@ -107,19 +107,19 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>W: fixed workflow</td>
 <td>Code follows version lookup, extraction, rule routing and exception branches</td>
 <td>Scoped workflow authority; human resolves exceptions</td>
 <td>Novel evidence layouts may remain unresolved</td>
 </tr>
-<tr class="even">
+<tr>
 <td>S: suggestion-only assistant</td>
 <td>Fixed retrieval plus one model suggestion</td>
 <td>Authorized human checks evidence and submits</td>
 <td>Human time and queue delay count, not just generation latency</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>A: bounded action-taking agent</td>
 <td>Model proposes subsequent reads and routing from observations</td>
 <td>External authority validates a proposed route</td>
@@ -133,7 +133,7 @@
 <p>Partition outcomes into three mutually exclusive categories: wrong route, late/unresolved without a wrong route, and correct on time. Wrong-route loss is 20 units and includes its correction/delay costs even when discovered late. Late/unresolved loss is 5 units. This hierarchy prevents charging the same delay twice. Separate labor numbers include routine review and oversight; the loss amounts exclude that already-counted labor. Unauthorized effects are a disqualifying boundary failure, not an inexpensive fourth category.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Input per eligible case</th>
 <th style="text-align: right;">W</th>
 <th style="text-align: right;">S</th>
@@ -141,37 +141,37 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Compute/tool cost</td>
 <td style="text-align: right;">0.20</td>
 <td style="text-align: right;">0.35</td>
 <td style="text-align: right;">0.80</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Human minutes</td>
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">4.0</td>
 <td style="text-align: right;">0.4</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Allocated maintenance cost</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0.30</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Wrong-route probability</td>
 <td style="text-align: right;">0.020</td>
 <td style="text-align: right;">0.010</td>
 <td style="text-align: right;">0.015</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Late/unresolved probability</td>
 <td style="text-align: right;">0.080</td>
 <td style="text-align: right;">0.020</td>
 <td style="text-align: right;">0.030</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Correct-on-time probability</td>
 <td style="text-align: right;">0.900</td>
 <td style="text-align: right;">0.970</td>
@@ -198,37 +198,37 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Ordered event</th>
 <th>Required behavior</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Agent submits operation K for revision 3</td>
 <td>Check current permission and state; commit route and receipt together</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Reply is lost</td>
 <td>Mark outcome unknown; do not generate a replacement operation</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Same K, identical payload, current receipt-read permission</td>
 <td>Return historical receipt; create no new route</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Same K, changed destination</td>
 <td>Reject operation-identity conflict</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Another operation targets occupied slot</td>
 <td>Reject competing route</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Grant revoked before a fresh commit</td>
 <td>Deny even if proposal was prepared earlier</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Revision changes before a fresh commit</td>
 <td>Reject stale proposal; new evidence/review required</td>
 </tr>
@@ -257,29 +257,29 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Source</th>
 <th>Inspected locator</th>
 <th>Supported use and limit</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><a href="https://arxiv.org/pdf/2210.03629v3">R18: ReAct, v3</a></td>
 <td>§§3.1–3.2, printed p.4</td>
 <td>Observation/action interaction in knowledge tasks; no invoice reliability or authorization inference</td>
 </tr>
-<tr class="even">
+<tr>
 <td><a href="https://web.mit.edu/saltzer/www/publications/protection/Basic.html">R11: Saltzer and Schroeder</a></td>
 <td>§I.A.3(b), (c), (f)</td>
 <td>Protection design principles; not certification of this proposed controller</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><a href="https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/">R03: Microsoft Research</a></td>
 <td>Formulate your Hypothesis and Success Metrics; Choose the Appropriate Unit of Randomization</td>
 <td>First-party experimental-design guidance; not measured gains for this service</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Original synthesis</td>
 <td>Ledgers, thresholds, trace and companion script</td>
 <td>Constructed and executed checks only; no production outcomes</td>
@@ -293,7 +293,7 @@
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

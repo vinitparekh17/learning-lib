@@ -18,10 +18,10 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -44,33 +44,33 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID / revision / date</td>
 <td>X01 · 1.0 · 2026-11-20</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Prerequisites</td>
 <td>F01 invariants; S02 revision identity; S03 interleavings. S06 and A03 are useful follow-ups.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Capability developed</td>
 <td>Find a stale-fill race, choose a cache consistency contract, and identify the assumptions a generation guard cannot enforce.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Source-check status</td>
 <td>XR01, original USENIX paper §3.2.1; XR02, RFC 9111 §§4.2, 4.4 and 6. Passages inspected 2026-11-20.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Experiment status</td>
 <td>Finite interleaving and boundary checks executed in the companion. No distributed cache or production workload tested.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Companion</td>
 <td><a href="/answers/x01.html">Hints, worked answers, and executable checks</a></td>
 </tr>
@@ -93,7 +93,7 @@
 <p>The initial cache is empty. The database holds revision 7. A reader uses the familiar sequence: check cache, read database on a miss, store the result. A writer commits to the database and then deletes the cache entry.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Step</th>
 <th>Reader A</th>
 <th>Writer B</th>
@@ -102,42 +102,42 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>1</td>
 <td>Cache miss</td>
 <td></td>
 <td>7</td>
 <td>empty</td>
 </tr>
-<tr class="even">
+<tr>
 <td>2</td>
 <td>Read revision 7 into local memory</td>
 <td></td>
 <td>7</td>
 <td>empty</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>3</td>
 <td>Paused before cache fill</td>
 <td>Commit revision 8</td>
 <td>8</td>
 <td>empty</td>
 </tr>
-<tr class="even">
+<tr>
 <td>4</td>
 <td></td>
 <td>Delete cached D17; report success</td>
 <td>8</td>
 <td>empty</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>5</td>
 <td>Store local revision 7</td>
 <td></td>
 <td>8</td>
 <td>7</td>
 </tr>
-<tr class="even">
+<tr>
 <td>6</td>
 <td>New reader C uses cached revision 7</td>
 <td></td>
@@ -180,34 +180,34 @@ fill(t, v):  if t == generation, store v; otherwise reject</code></pre>
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Use</th>
 <th>Acceptable contract to investigate</th>
 <th>Evidence that could change the choice</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Public descriptive text</td>
 <td>Explicitly bounded age may be acceptable</td>
 <td>Actual update frequency and cost of stale text</td>
 </tr>
-<tr class="even">
+<tr>
 <td>A document revision selected by ID</td>
 <td>Immutable revision content may be reusable</td>
 <td>Whether identity is immutable and all dependencies are included</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Current “latest revision” pointer</td>
 <td>Needs its own freshness/ordering contract</td>
 <td>Writer acknowledgement, invalidation delay and replica lag</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Approval permission</td>
 <td>Must match the declared revocation boundary</td>
 <td>Whether permission is checked at the protected action</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Generated answer from documents</td>
 <td>Reuse only under the required evidence and access context</td>
 <td>Source revisions, principal scope, retrieval/model configuration and current permission</td>
@@ -244,29 +244,29 @@ fill(t, v):  if t == generation, store v; otherwise reject</code></pre>
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>ID / type</th>
 <th>Inspected support</th>
 <th>Boundary</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>XR01 · primary historical paper</td>
 <td>Nishtala et al., <em>Scaling Memcache at Facebook</em>, NSDI 2013, §3.2.1, printed p.388: <a href="https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf">original PDF</a></td>
 <td>Token-check and delete-invalidation mechanism; no current implementation claim or reused benchmark</td>
 </tr>
-<tr class="even">
+<tr>
 <td>XR02 · primary standard</td>
 <td>RFC 9111, §§4.2–4.2.3, 4.4, 6: <a href="https://www.rfc-editor.org/rfc/rfc9111.html">full text</a></td>
 <td>HTTP age/freshness and invalidation scope; not a specification for our application cache</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Original derivation</td>
 <td>Histories, generation proof, TTL arithmetic and hit-rate arithmetic in this lesson and companion</td>
 <td>Finite atomic model with stated assumptions; not a distributed correctness proof</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Continuity</td>
 <td>F01, S02, S03, S05, S06 and A03</td>
 <td>Existing mechanisms reused; no learner mastery assumed</td>
@@ -280,7 +280,7 @@ fill(t, v):  if t == generation, store v; otherwise reject</code></pre>
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

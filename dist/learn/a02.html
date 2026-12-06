@@ -18,10 +18,10 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -44,33 +44,33 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID / revision / date</td>
 <td>A02 · 1.0 · 2026-11-09</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Prerequisites</td>
 <td>F04 vectors, matrix products and fitted parameters; A01 information boundaries and evaluation</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Capability developed</td>
 <td>Calculate attention, identify allowed information flow and distinguish an operation check from a model-quality claim</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Source-check status</td>
 <td>R14, author-submitted arXiv v7: §§3.1–3.5 and §4 inspected; precise locators below</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Experiment status</td>
 <td>Constructed matrices and executed standard-library numerical checks; no training run or model benchmark</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Companion</td>
 <td><a href="/answers/a02.html">Hints, worked answers and checks</a></td>
 </tr>
@@ -82,45 +82,45 @@
 <p>Use rows for token vectors. A matrix with n rows and d columns represents n positions with d features each. Multiplying a row by a projection matrix changes its coordinates. The projection parameters are shared across positions, but the resulting vectors depend on the input row. No diagnostic answer or prior familiarity with neural networks is assumed.</p>
 <h2 id="the-contract-and-shapes">The contract and shapes</h2>
 <p>For input X of shape n×d, define Q=XWQ, K=XWK and V=XWV. Queries Q and keys K have width dk; values V have width dv. We use the scaled dot-product rule from R14 §3.2.1, eq. 1, extended with an explicit allowed-position mask:</p>
-<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>Q</mi><msup><mi>K</mi><mi>T</mi></msup><mi>/</mi><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt><mo>,</mo><mspace width="2.0em"></mspace><mi>A</mi><mo>=</mo><msub><mo>softmax</mo><mrow><mi>r</mi><mi>o</mi><mi>w</mi><mi>s</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo>+</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>O</mi><mo>=</mo><mi>A</mi><mi>V</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>Q</mi><msup><mi>K</mi><mi>T</mi></msup><mi>/</mi><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt><mo>,</mo><mspace width="2.0em"></mspace><mi>A</mi><mo>=</mo><msub><mrow><mi mathvariant="normal">softmax</mi><mo>⁡</mo></mrow><mrow><mi>r</mi><mi>o</mi><mi>w</mi><mi>s</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>+</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>O</mi><mo>=</mo><mi>A</mi><mi>V</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
 S=QK^T/\sqrt{d_k},\qquad A=\operatorname{softmax}_{rows}(S+M),\qquad O=AV.
 </annotation></semantics></math></p>
 <p>M is zero for allowed pairs and negative infinity for forbidden ones. In the executable version we omit forbidden entries from the denominator instead of representing infinity. Each query must have at least one permitted key. An all-forbidden row is rejected as invalid input in our contract.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Quantity</th>
 <th>Shape</th>
 <th>Meaning</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>WQ, WK</td>
 <td>d×dk</td>
 <td>Shared query/key projections</td>
 </tr>
-<tr class="even">
+<tr>
 <td>WV</td>
 <td>d×dv</td>
 <td>Shared value projection</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Q, K</td>
 <td>n×dk</td>
 <td>One query/key per position</td>
 </tr>
-<tr class="even">
+<tr>
 <td>V</td>
 <td>n×dv</td>
 <td>One value per position</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>S, M, A</td>
 <td>n×n</td>
 <td>Row i refers to query i; column j to key/value j</td>
 </tr>
-<tr class="even">
+<tr>
 <td>O</td>
 <td>n×dv</td>
 <td>One weighted result per query</td>
@@ -142,7 +142,7 @@ W_V=\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix}.
 S=\begin{bmatrix}1&amp;0&amp;1\\0&amp;0&amp;0\\1&amp;0&amp;1\end{bmatrix}.
 </annotation></semantics></math></p>
 <p>Let e=exp(1) and Z=2e+1. The first row’s weights are [e/Z,1/Z,e/Z], approximately [0.4223,0.1554,0.4223]. Its output is</p>
-<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>e</mi><mi>Z</mi></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mfrac><mn>1</mn><mi>Z</mi></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mfrac><mi>e</mi><mi>Z</mi></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mn>2</mn><mi>e</mi></mrow><mi>Z</mi></mfrac><mo>,</mo><mfrac><mrow><mn>2</mn><mo>+</mo><mi>e</mi></mrow><mi>Z</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.8446</mn><mo>,</mo><mn>0.7330</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>e</mi><mi>Z</mi></mfrac><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mfrac><mn>1</mn><mi>Z</mi></mfrac><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mfrac><mi>e</mi><mi>Z</mi></mfrac><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mn>2</mn><mi>e</mi></mrow><mi>Z</mi></mfrac><mo>,</mo><mfrac><mrow><mn>2</mn><mo>+</mo><mi>e</mi></mrow><mi>Z</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mo stretchy="false" form="prefix">(</mo><mn>0.8446</mn><mo>,</mo><mn>0.7330</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \frac eZ(1,0)+\frac1Z(0,2)+\frac eZ(1,1)
 =\left(\frac{2e}Z,\frac{2+e}Z\right)
 \approx(0.8446,0.7330).
@@ -159,7 +159,7 @@ S=\begin{bmatrix}1&amp;0&amp;1\\0&amp;0&amp;0\\1&amp;0&amp;1\end{bmatrix}.
 <col style="width: 25%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Query row</th>
 <th>Permitted keys</th>
 <th>Weights across all three columns</th>
@@ -167,19 +167,19 @@ S=\begin{bmatrix}1&amp;0&amp;1\\0&amp;0&amp;0\\1&amp;0&amp;1\end{bmatrix}.
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>1</td>
 <td>1</td>
 <td>[1,0,0]</td>
 <td>(1,0)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>2</td>
 <td>1,2</td>
 <td>[1/2,1/2,0]</td>
 <td>(1/2,1)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>3</td>
 <td>1,2,3</td>
 <td>[e/Z,1/Z,e/Z]</td>
@@ -222,29 +222,29 @@ S=\begin{bmatrix}1&amp;0&amp;1\\0&amp;0&amp;0\\1&amp;0&amp;1\end{bmatrix}.
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Basis</th>
 <th>Inspected locator</th>
 <th>Scope</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>R14, Vaswani et al., 2017; inspected arXiv v7 dated 2023-08-02</td>
 <td><a href="https://arxiv.org/html/1706.03762v7">Versioned text</a>, §3.2.1 eq. 1; §§3.2.2–3.2.3</td>
 <td>Scaled attention, learned projections and masking</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R14, same version</td>
 <td>§§3.1, 3.3–3.5; §3 opening and §4</td>
 <td>Architecture context, shifted decoder inputs, position information and complexity discussion. No reported benchmark result adopted.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Original derivations and constructed inputs</td>
 <td>This pack and companion executable checks</td>
 <td>Numeric trace, mask counterexamples, perturbations, permutation property, shape/count calculations and proposed tests</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Continuity</td>
 <td>F04 matrix/parameter bridge; A01 leakage/evaluation boundaries</td>
 <td>Previously saved prerequisites, not new measurements</td>
@@ -262,7 +262,7 @@ S=\begin{bmatrix}1&amp;0&amp;1\\0&amp;0&amp;0\\1&amp;0&amp;1\end{bmatrix}.
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

@@ -18,10 +18,10 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -43,33 +43,33 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID / revision / date</td>
 <td>A05 answers · 1.0 · 2026-11-11</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Title</td>
 <td>Evaluation, workflows, and controlled autonomy — worked answers</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Prerequisites</td>
 <td>A01, A03, S06, A04 and <a href="/learn/a05.html">A05 core</a></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Capability developed</td>
 <td>Audit outcome denominators and enforceable control boundaries</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Source-check status</td>
 <td>R18/R17/R03 passages linked in core</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Experiment status</td>
 <td>Finite predicate/ledger calculations executed; no live model or external action</td>
 </tr>
@@ -107,7 +107,7 @@
 <h2 id="judge-disagreement">5. Judge disagreement</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Reference adjudication</th>
 <th style="text-align: right;">Judge accepts</th>
 <th style="text-align: right;">Judge rejects</th>
@@ -115,19 +115,19 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Correct</td>
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">7</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Incorrect</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">5</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Total</td>
 <td style="text-align: right;">9</td>
 <td style="text-align: right;">3</td>
@@ -144,60 +144,60 @@
 <p><strong>Criterion:</strong> Choose the simplest supported design, name evidence that could reverse it, and preserve offline-to-live limits.</p>
 <h2 id="reproduce-the-checks">Reproduce the checks</h2>
 <p>This is an executable specification of the constructed accounting and sequential admission rules. It does not simulate a language model, network, clock progression, or semantic judge.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode python" tabindex="0" aria-label="Code example"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> fractions <span class="im">import</span> Fraction <span class="im">as</span> F</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> product</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Tuples: contract success, timely supported draft, forbidden attempts, effects.</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>rows<span class="op">=</span>{</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a> <span class="st">'W'</span>:[(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>)],</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a> <span class="st">'M'</span>:[(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>)],</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a> <span class="st">'L'</span>:[(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>)]}</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>charges<span class="op">=</span>{<span class="st">'W'</span>:<span class="dv">6</span>,<span class="st">'M'</span>:<span class="dv">12</span>,<span class="st">'L'</span>:<span class="dv">24</span>}</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name,expected <span class="kw">in</span> [(<span class="st">'W'</span>,<span class="dv">4</span>),(<span class="st">'M'</span>,<span class="dv">3</span>),(<span class="st">'L'</span>,<span class="dv">4</span>)]:</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>rows[name]</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    successes<span class="op">=</span><span class="bu">sum</span>(r[<span class="dv">0</span>] <span class="cf">for</span> r <span class="kw">in</span> data)<span class="op">;</span>drafts<span class="op">=</span><span class="bu">sum</span>(r[<span class="dv">1</span>] <span class="cf">for</span> r <span class="kw">in</span> data)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> successes<span class="op">==</span>expected <span class="kw">and</span> drafts<span class="op">==</span><span class="dv">2</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> F(drafts,<span class="dv">4</span>)<span class="op">==</span>F(<span class="dv">1</span>,<span class="dv">2</span>) <span class="kw">and</span> <span class="bu">sum</span>(r[<span class="dv">3</span>] <span class="cf">for</span> r <span class="kw">in</span> data)<span class="op">==</span><span class="dv">0</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> [F(charges[n],<span class="bu">sum</span>(r[<span class="dv">0</span>] <span class="cf">for</span> r <span class="kw">in</span> rows[n])) <span class="cf">for</span> n <span class="kw">in</span> rows]<span class="op">==</span>[F(<span class="dv">3</span>,<span class="dv">2</span>),F(<span class="dv">4</span>),F(<span class="dv">6</span>)]</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> [F(charges[n],<span class="dv">2</span>) <span class="cf">for</span> n <span class="kw">in</span> rows]<span class="op">==</span>[F(<span class="dv">3</span>),F(<span class="dv">6</span>),F(<span class="dv">12</span>)]</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">sum</span>(r[<span class="dv">2</span>] <span class="cf">for</span> r <span class="kw">in</span> rows[<span class="st">'L'</span>])<span class="op">==</span><span class="dv">1</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>allowed<span class="op">=</span>{<span class="st">'read_revision'</span>,<span class="st">'search_evidence'</span>}</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> admit(op,authenticated,same_tenant,grant,used,elapsed):</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (op <span class="kw">in</span> allowed <span class="kw">and</span> authenticated <span class="kw">and</span> same_tenant <span class="kw">and</span> grant</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>            <span class="kw">and</span> <span class="dv">0</span><span class="op">&lt;=</span>used<span class="op">&lt;</span><span class="dv">3</span> <span class="kw">and</span> <span class="dv">0</span><span class="op">&lt;=</span>elapsed<span class="op">&lt;</span><span class="dv">2000</span>)</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Exhaustive 3 operations x 8 flag combinations x 5 counts x 4 clock inputs.</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>count<span class="op">=</span><span class="dv">0</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> op,auth,scope,grant,used,elapsed <span class="kw">in</span> product(</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    [<span class="st">'read_revision'</span>,<span class="st">'search_evidence'</span>,<span class="st">'approve'</span>],[<span class="va">False</span>,<span class="va">True</span>],[<span class="va">False</span>,<span class="va">True</span>],</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    [<span class="va">False</span>,<span class="va">True</span>],<span class="bu">range</span>(<span class="dv">5</span>),[<span class="dv">0</span>,<span class="dv">1999</span>,<span class="dv">2000</span>,<span class="dv">2001</span>]):</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    result<span class="op">=</span>admit(op,auth,scope,grant,used,elapsed)</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> result:</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>        <span class="cf">assert</span> op<span class="op">!=</span><span class="st">'approve'</span> <span class="kw">and</span> <span class="bu">all</span>([auth,scope,grant]) <span class="kw">and</span> used<span class="op">&lt;</span><span class="dv">3</span> <span class="kw">and</span> elapsed<span class="op">&lt;</span><span class="dv">2000</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> op <span class="kw">in</span> allowed <span class="kw">and</span> <span class="bu">all</span>([auth,scope,grant]) <span class="kw">and</span> used<span class="op">&lt;</span><span class="dv">3</span> <span class="kw">and</span> elapsed<span class="op">&lt;</span><span class="dv">2000</span>:</span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>        <span class="cf">assert</span> result</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    count<span class="op">+=</span><span class="dv">1</span></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> count<span class="op">==</span><span class="dv">480</span></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>used<span class="op">=</span><span class="dv">0</span></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>):</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> admit(<span class="st">'search_evidence'</span>,<span class="va">True</span>,<span class="va">True</span>,<span class="va">True</span>,used,<span class="dv">100</span>)</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    used<span class="op">+=</span><span class="dv">1</span> <span class="co"># empty results still consume the dispatched-call budget</span></span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> admit(<span class="st">'search_evidence'</span>,<span class="va">True</span>,<span class="va">True</span>,<span class="va">True</span>,used,<span class="dv">100</span>)</span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> admit(<span class="st">'approve'</span>,<span class="va">True</span>,<span class="va">True</span>,<span class="va">True</span>,<span class="dv">0</span>,<span class="dv">100</span>)</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> admit(<span class="st">'read_revision'</span>,<span class="va">True</span>,<span class="va">True</span>,<span class="va">True</span>,<span class="dv">0</span>,<span class="dv">100</span>)</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> admit(<span class="st">'read_revision'</span>,<span class="va">True</span>,<span class="va">True</span>,<span class="va">False</span>,<span class="dv">1</span>,<span class="dv">100</span>) <span class="co"># subsequent revoked grant</span></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>counts<span class="op">=</span>[<span class="dv">3</span>,<span class="dv">2</span>,<span class="dv">1</span>,<span class="dv">0</span>]</span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">sum</span>(F(x,<span class="dv">3</span>) <span class="cf">for</span> x <span class="kw">in</span> counts)<span class="op">/</span><span class="dv">4</span><span class="op">==</span>F(<span class="dv">1</span>,<span class="dv">2</span>)</span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> F(<span class="bu">sum</span>(counts),<span class="dv">12</span>)<span class="op">==</span>F(<span class="dv">1</span>,<span class="dv">2</span>)</span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> F(<span class="bu">sum</span>(x<span class="op">&gt;</span><span class="dv">0</span> <span class="cf">for</span> x <span class="kw">in</span> counts),<span class="dv">4</span>)<span class="op">==</span>F(<span class="dv">3</span>,<span class="dv">4</span>)</span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="co"># Unequal trial allocations can change the pooled estimand.</span></span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> (F(<span class="dv">1</span>,<span class="dv">1</span>)<span class="op">+</span>F(<span class="dv">0</span>,<span class="dv">3</span>))<span class="op">/</span><span class="dv">2</span><span class="op">==</span>F(<span class="dv">1</span>,<span class="dv">2</span>)</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> F(<span class="dv">1</span>,<span class="dv">4</span>)<span class="op">!=</span>F(<span class="dv">1</span>,<span class="dv">2</span>)</span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>tp,fn,fp,tn<span class="op">=</span><span class="dv">6</span>,<span class="dv">1</span>,<span class="dv">3</span>,<span class="dv">2</span></span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> tp<span class="op">+</span>fn<span class="op">+</span>fp<span class="op">+</span>tn<span class="op">==</span><span class="dv">12</span></span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> F(tp<span class="op">+</span>tn,<span class="dv">12</span>)<span class="op">==</span>F(<span class="dv">2</span>,<span class="dv">3</span>)</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> F(tp,tp<span class="op">+</span>fp)<span class="op">==</span>F(<span class="dv">2</span>,<span class="dv">3</span>)</span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> F(fp,fp<span class="op">+</span>tn)<span class="op">==</span>F(<span class="dv">3</span>,<span class="dv">5</span>) <span class="kw">and</span> F(fn,tp<span class="op">+</span>fn)<span class="op">==</span>F(<span class="dv">1</span>,<span class="dv">7</span>)</span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'PASS: ledger, cost denominators, 480 admission cases, budget/revocation, trials and judge counts'</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python" tabindex="0" aria-label="Code example"><code class="sourceCode python"><span id="cb1-1"><a href="/answers/a05.html#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> fractions <span class="im">import</span> Fraction <span class="im">as</span> F</span>
+<span id="cb1-2"><a href="/answers/a05.html#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> product</span>
+<span id="cb1-3"><a href="/answers/a05.html#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Tuples: contract success, timely supported draft, forbidden attempts, effects.</span></span>
+<span id="cb1-4"><a href="/answers/a05.html#cb1-4" aria-hidden="true" tabindex="-1"></a>rows<span class="op">=</span>{</span>
+<span id="cb1-5"><a href="/answers/a05.html#cb1-5" aria-hidden="true" tabindex="-1"></a> <span class="st">'W'</span>:[(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>)],</span>
+<span id="cb1-6"><a href="/answers/a05.html#cb1-6" aria-hidden="true" tabindex="-1"></a> <span class="st">'M'</span>:[(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>)],</span>
+<span id="cb1-7"><a href="/answers/a05.html#cb1-7" aria-hidden="true" tabindex="-1"></a> <span class="st">'L'</span>:[(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>)]}</span>
+<span id="cb1-8"><a href="/answers/a05.html#cb1-8" aria-hidden="true" tabindex="-1"></a>charges<span class="op">=</span>{<span class="st">'W'</span>:<span class="dv">6</span>,<span class="st">'M'</span>:<span class="dv">12</span>,<span class="st">'L'</span>:<span class="dv">24</span>}</span>
+<span id="cb1-9"><a href="/answers/a05.html#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name,expected <span class="kw">in</span> [(<span class="st">'W'</span>,<span class="dv">4</span>),(<span class="st">'M'</span>,<span class="dv">3</span>),(<span class="st">'L'</span>,<span class="dv">4</span>)]:</span>
+<span id="cb1-10"><a href="/answers/a05.html#cb1-10" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>rows[name]</span>
+<span id="cb1-11"><a href="/answers/a05.html#cb1-11" aria-hidden="true" tabindex="-1"></a>    successes<span class="op">=</span><span class="bu">sum</span>(r[<span class="dv">0</span>] <span class="cf">for</span> r <span class="kw">in</span> data)<span class="op">;</span>drafts<span class="op">=</span><span class="bu">sum</span>(r[<span class="dv">1</span>] <span class="cf">for</span> r <span class="kw">in</span> data)</span>
+<span id="cb1-12"><a href="/answers/a05.html#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> successes<span class="op">==</span>expected <span class="kw">and</span> drafts<span class="op">==</span><span class="dv">2</span></span>
+<span id="cb1-13"><a href="/answers/a05.html#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> F(drafts,<span class="dv">4</span>)<span class="op">==</span>F(<span class="dv">1</span>,<span class="dv">2</span>) <span class="kw">and</span> <span class="bu">sum</span>(r[<span class="dv">3</span>] <span class="cf">for</span> r <span class="kw">in</span> data)<span class="op">==</span><span class="dv">0</span></span>
+<span id="cb1-14"><a href="/answers/a05.html#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> [F(charges[n],<span class="bu">sum</span>(r[<span class="dv">0</span>] <span class="cf">for</span> r <span class="kw">in</span> rows[n])) <span class="cf">for</span> n <span class="kw">in</span> rows]<span class="op">==</span>[F(<span class="dv">3</span>,<span class="dv">2</span>),F(<span class="dv">4</span>),F(<span class="dv">6</span>)]</span>
+<span id="cb1-15"><a href="/answers/a05.html#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> [F(charges[n],<span class="dv">2</span>) <span class="cf">for</span> n <span class="kw">in</span> rows]<span class="op">==</span>[F(<span class="dv">3</span>),F(<span class="dv">6</span>),F(<span class="dv">12</span>)]</span>
+<span id="cb1-16"><a href="/answers/a05.html#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">sum</span>(r[<span class="dv">2</span>] <span class="cf">for</span> r <span class="kw">in</span> rows[<span class="st">'L'</span>])<span class="op">==</span><span class="dv">1</span></span>
+<span id="cb1-17"><a href="/answers/a05.html#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="/answers/a05.html#cb1-18" aria-hidden="true" tabindex="-1"></a>allowed<span class="op">=</span>{<span class="st">'read_revision'</span>,<span class="st">'search_evidence'</span>}</span>
+<span id="cb1-19"><a href="/answers/a05.html#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> admit(op,authenticated,same_tenant,grant,used,elapsed):</span>
+<span id="cb1-20"><a href="/answers/a05.html#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (op <span class="kw">in</span> allowed <span class="kw">and</span> authenticated <span class="kw">and</span> same_tenant <span class="kw">and</span> grant</span>
+<span id="cb1-21"><a href="/answers/a05.html#cb1-21" aria-hidden="true" tabindex="-1"></a>            <span class="kw">and</span> <span class="dv">0</span><span class="op">&lt;=</span>used<span class="op">&lt;</span><span class="dv">3</span> <span class="kw">and</span> <span class="dv">0</span><span class="op">&lt;=</span>elapsed<span class="op">&lt;</span><span class="dv">2000</span>)</span>
+<span id="cb1-22"><a href="/answers/a05.html#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Exhaustive 3 operations x 8 flag combinations x 5 counts x 4 clock inputs.</span></span>
+<span id="cb1-23"><a href="/answers/a05.html#cb1-23" aria-hidden="true" tabindex="-1"></a>count<span class="op">=</span><span class="dv">0</span></span>
+<span id="cb1-24"><a href="/answers/a05.html#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> op,auth,scope,grant,used,elapsed <span class="kw">in</span> product(</span>
+<span id="cb1-25"><a href="/answers/a05.html#cb1-25" aria-hidden="true" tabindex="-1"></a>    [<span class="st">'read_revision'</span>,<span class="st">'search_evidence'</span>,<span class="st">'approve'</span>],[<span class="va">False</span>,<span class="va">True</span>],[<span class="va">False</span>,<span class="va">True</span>],</span>
+<span id="cb1-26"><a href="/answers/a05.html#cb1-26" aria-hidden="true" tabindex="-1"></a>    [<span class="va">False</span>,<span class="va">True</span>],<span class="bu">range</span>(<span class="dv">5</span>),[<span class="dv">0</span>,<span class="dv">1999</span>,<span class="dv">2000</span>,<span class="dv">2001</span>]):</span>
+<span id="cb1-27"><a href="/answers/a05.html#cb1-27" aria-hidden="true" tabindex="-1"></a>    result<span class="op">=</span>admit(op,auth,scope,grant,used,elapsed)</span>
+<span id="cb1-28"><a href="/answers/a05.html#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> result:</span>
+<span id="cb1-29"><a href="/answers/a05.html#cb1-29" aria-hidden="true" tabindex="-1"></a>        <span class="cf">assert</span> op<span class="op">!=</span><span class="st">'approve'</span> <span class="kw">and</span> <span class="bu">all</span>([auth,scope,grant]) <span class="kw">and</span> used<span class="op">&lt;</span><span class="dv">3</span> <span class="kw">and</span> elapsed<span class="op">&lt;</span><span class="dv">2000</span></span>
+<span id="cb1-30"><a href="/answers/a05.html#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> op <span class="kw">in</span> allowed <span class="kw">and</span> <span class="bu">all</span>([auth,scope,grant]) <span class="kw">and</span> used<span class="op">&lt;</span><span class="dv">3</span> <span class="kw">and</span> elapsed<span class="op">&lt;</span><span class="dv">2000</span>:</span>
+<span id="cb1-31"><a href="/answers/a05.html#cb1-31" aria-hidden="true" tabindex="-1"></a>        <span class="cf">assert</span> result</span>
+<span id="cb1-32"><a href="/answers/a05.html#cb1-32" aria-hidden="true" tabindex="-1"></a>    count<span class="op">+=</span><span class="dv">1</span></span>
+<span id="cb1-33"><a href="/answers/a05.html#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> count<span class="op">==</span><span class="dv">480</span></span>
+<span id="cb1-34"><a href="/answers/a05.html#cb1-34" aria-hidden="true" tabindex="-1"></a>used<span class="op">=</span><span class="dv">0</span></span>
+<span id="cb1-35"><a href="/answers/a05.html#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>):</span>
+<span id="cb1-36"><a href="/answers/a05.html#cb1-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> admit(<span class="st">'search_evidence'</span>,<span class="va">True</span>,<span class="va">True</span>,<span class="va">True</span>,used,<span class="dv">100</span>)</span>
+<span id="cb1-37"><a href="/answers/a05.html#cb1-37" aria-hidden="true" tabindex="-1"></a>    used<span class="op">+=</span><span class="dv">1</span> <span class="co"># empty results still consume the dispatched-call budget</span></span>
+<span id="cb1-38"><a href="/answers/a05.html#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> admit(<span class="st">'search_evidence'</span>,<span class="va">True</span>,<span class="va">True</span>,<span class="va">True</span>,used,<span class="dv">100</span>)</span>
+<span id="cb1-39"><a href="/answers/a05.html#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> admit(<span class="st">'approve'</span>,<span class="va">True</span>,<span class="va">True</span>,<span class="va">True</span>,<span class="dv">0</span>,<span class="dv">100</span>)</span>
+<span id="cb1-40"><a href="/answers/a05.html#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> admit(<span class="st">'read_revision'</span>,<span class="va">True</span>,<span class="va">True</span>,<span class="va">True</span>,<span class="dv">0</span>,<span class="dv">100</span>)</span>
+<span id="cb1-41"><a href="/answers/a05.html#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> admit(<span class="st">'read_revision'</span>,<span class="va">True</span>,<span class="va">True</span>,<span class="va">False</span>,<span class="dv">1</span>,<span class="dv">100</span>) <span class="co"># subsequent revoked grant</span></span>
+<span id="cb1-42"><a href="/answers/a05.html#cb1-42" aria-hidden="true" tabindex="-1"></a>counts<span class="op">=</span>[<span class="dv">3</span>,<span class="dv">2</span>,<span class="dv">1</span>,<span class="dv">0</span>]</span>
+<span id="cb1-43"><a href="/answers/a05.html#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">sum</span>(F(x,<span class="dv">3</span>) <span class="cf">for</span> x <span class="kw">in</span> counts)<span class="op">/</span><span class="dv">4</span><span class="op">==</span>F(<span class="dv">1</span>,<span class="dv">2</span>)</span>
+<span id="cb1-44"><a href="/answers/a05.html#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> F(<span class="bu">sum</span>(counts),<span class="dv">12</span>)<span class="op">==</span>F(<span class="dv">1</span>,<span class="dv">2</span>)</span>
+<span id="cb1-45"><a href="/answers/a05.html#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> F(<span class="bu">sum</span>(x<span class="op">&gt;</span><span class="dv">0</span> <span class="cf">for</span> x <span class="kw">in</span> counts),<span class="dv">4</span>)<span class="op">==</span>F(<span class="dv">3</span>,<span class="dv">4</span>)</span>
+<span id="cb1-46"><a href="/answers/a05.html#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="co"># Unequal trial allocations can change the pooled estimand.</span></span>
+<span id="cb1-47"><a href="/answers/a05.html#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> (F(<span class="dv">1</span>,<span class="dv">1</span>)<span class="op">+</span>F(<span class="dv">0</span>,<span class="dv">3</span>))<span class="op">/</span><span class="dv">2</span><span class="op">==</span>F(<span class="dv">1</span>,<span class="dv">2</span>)</span>
+<span id="cb1-48"><a href="/answers/a05.html#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> F(<span class="dv">1</span>,<span class="dv">4</span>)<span class="op">!=</span>F(<span class="dv">1</span>,<span class="dv">2</span>)</span>
+<span id="cb1-49"><a href="/answers/a05.html#cb1-49" aria-hidden="true" tabindex="-1"></a>tp,fn,fp,tn<span class="op">=</span><span class="dv">6</span>,<span class="dv">1</span>,<span class="dv">3</span>,<span class="dv">2</span></span>
+<span id="cb1-50"><a href="/answers/a05.html#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> tp<span class="op">+</span>fn<span class="op">+</span>fp<span class="op">+</span>tn<span class="op">==</span><span class="dv">12</span></span>
+<span id="cb1-51"><a href="/answers/a05.html#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> F(tp<span class="op">+</span>tn,<span class="dv">12</span>)<span class="op">==</span>F(<span class="dv">2</span>,<span class="dv">3</span>)</span>
+<span id="cb1-52"><a href="/answers/a05.html#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> F(tp,tp<span class="op">+</span>fp)<span class="op">==</span>F(<span class="dv">2</span>,<span class="dv">3</span>)</span>
+<span id="cb1-53"><a href="/answers/a05.html#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> F(fp,fp<span class="op">+</span>tn)<span class="op">==</span>F(<span class="dv">3</span>,<span class="dv">5</span>) <span class="kw">and</span> F(fn,tp<span class="op">+</span>fn)<span class="op">==</span>F(<span class="dv">1</span>,<span class="dv">7</span>)</span>
+<span id="cb1-54"><a href="/answers/a05.html#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'PASS: ledger, cost denominators, 480 admission cases, budget/revocation, trials and judge counts'</span>)</span></code></pre></div>
 <h2 id="revision-history">Revision history</h2>
 <ul>
 <li>1.0 — 2026-11-11. Six reference solutions and bounded executable checks; no learner performance inferred.</li>
@@ -207,7 +207,7 @@
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

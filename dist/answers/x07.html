@@ -18,10 +18,10 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 32</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -47,44 +47,44 @@
 <p>Start dependency-free stages at minute zero:</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Stage</th>
 <th style="text-align: right;">Earliest start</th>
 <th style="text-align: right;">Earliest finish</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Identity and KMS</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">6</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Network and DNS</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">8</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Database restore</td>
 <td style="text-align: right;">max(6, 8) = 8</td>
 <td style="text-align: right;">50</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Object-store validation</td>
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">24</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Application deployment</td>
 <td style="text-align: right;">max(50, 8) = 50</td>
 <td style="text-align: right;">62</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Smoke tests and reconciliation</td>
 <td style="text-align: right;">max(62, 24) = 62</td>
 <td style="text-align: right;">77</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Traffic shift</td>
 <td style="text-align: right;">77</td>
 <td style="text-align: right;">82</td>
@@ -114,75 +114,75 @@
 <p>To transfer the result to production, preserve exact artifact sizes and ages, service quotas, dependency versions, manual approval times, start/end timestamps, corruption injections and validation output. Record every pre-existing resource or warm cache that made the drill easier. A pass under smaller data or privileged test shortcuts establishes only that narrower path.</p>
 <h2 id="reproduce-the-recovery-checks">Reproduce the recovery checks</h2>
 <p>This deterministic script checks the invented loss window, dependency graph, incremental closure and reconciliation classification.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode python" tabindex="0" aria-label="Code example"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>failure <span class="op">=</span> datetime.fromisoformat(<span class="st">"2026-11-23T02:18:30"</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>recovery_point <span class="op">=</span> datetime.fromisoformat(<span class="st">"2026-11-23T02:17:40"</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>loss_seconds <span class="op">=</span> <span class="bu">int</span>((failure <span class="op">-</span> recovery_point).total_seconds())</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> loss_seconds <span class="op">==</span> <span class="dv">50</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> loss_seconds <span class="op">&lt;=</span> <span class="dv">60</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>stages <span class="op">=</span> {</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"identity"</span>: ([], <span class="dv">6</span>),</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"network"</span>: ([], <span class="dv">8</span>),</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"database"</span>: ([<span class="st">"identity"</span>, <span class="st">"network"</span>], <span class="dv">42</span>),</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"objects"</span>: ([<span class="st">"identity"</span>], <span class="dv">18</span>),</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"application"</span>: ([<span class="st">"database"</span>, <span class="st">"network"</span>], <span class="dv">12</span>),</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"validation"</span>: ([<span class="st">"application"</span>, <span class="st">"objects"</span>], <span class="dv">15</span>),</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"traffic"</span>: ([<span class="st">"validation"</span>], <span class="dv">5</span>),</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>finish <span class="op">=</span> {}</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>start <span class="op">=</span> {}</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, (dependencies, duration) <span class="kw">in</span> stages.items():</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    start[name] <span class="op">=</span> <span class="bu">max</span>((finish[item] <span class="cf">for</span> item <span class="kw">in</span> dependencies), default<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    finish[name] <span class="op">=</span> start[name] <span class="op">+</span> duration</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> start <span class="op">==</span> {</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">"identity"</span>: <span class="dv">0</span>,</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">"network"</span>: <span class="dv">0</span>,</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="st">"database"</span>: <span class="dv">8</span>,</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">"objects"</span>: <span class="dv">6</span>,</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">"application"</span>: <span class="dv">50</span>,</span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="st">"validation"</span>: <span class="dv">62</span>,</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="st">"traffic"</span>: <span class="dv">77</span>,</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> finish[<span class="st">"traffic"</span>] <span class="op">==</span> <span class="dv">82</span></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">sum</span>(duration <span class="cf">for</span> dependencies, duration <span class="kw">in</span> stages.values()) <span class="op">==</span> <span class="dv">106</span></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> finish[<span class="st">"traffic"</span>] <span class="op">&lt;=</span> <span class="dv">90</span></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>parents <span class="op">=</span> {<span class="st">"F0"</span>: <span class="va">None</span>, <span class="st">"I1"</span>: <span class="st">"F0"</span>, <span class="st">"I2"</span>: <span class="st">"I1"</span>, <span class="st">"I3"</span>: <span class="st">"I2"</span>}</span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>retained <span class="op">=</span> {<span class="st">"F0"</span>, <span class="st">"I2"</span>, <span class="st">"I3"</span>}  <span class="co"># I1 expired</span></span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> chain_is_closed(candidate):</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    seen <span class="op">=</span> <span class="bu">set</span>()</span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    current <span class="op">=</span> candidate</span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> current <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> current <span class="kw">in</span> seen <span class="kw">or</span> current <span class="kw">not</span> <span class="kw">in</span> retained:</span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="va">False</span></span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>        seen.add(current)</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>        current <span class="op">=</span> parents[current]</span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">True</span></span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> chain_is_closed(<span class="st">"F0"</span>)</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> chain_is_closed(<span class="st">"I3"</span>)</span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>restored <span class="op">=</span> {<span class="st">"P100"</span>, <span class="st">"P101"</span>}</span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>provider <span class="op">=</span> {<span class="st">"P100"</span>, <span class="st">"P101"</span>, <span class="st">"P102"</span>}</span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>journal <span class="op">=</span> {<span class="st">"P100"</span>, <span class="st">"P101"</span>, <span class="st">"P102"</span>, <span class="st">"P103"</span>}</span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>external_orphans <span class="op">=</span> provider <span class="op">-</span> restored</span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>unresolved_intents <span class="op">=</span> journal <span class="op">-</span> provider</span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> external_orphans <span class="op">==</span> {<span class="st">"P102"</span>}</span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> unresolved_intents <span class="op">==</span> {<span class="st">"P103"</span>}</span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"PASS: recovery point, critical path, chain closure and reconciliation checked"</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python" tabindex="0" aria-label="Code example"><code class="sourceCode python"><span id="cb1-1"><a href="/answers/x07.html#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime</span>
+<span id="cb1-2"><a href="/answers/x07.html#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="/answers/x07.html#cb1-3" aria-hidden="true" tabindex="-1"></a>failure <span class="op">=</span> datetime.fromisoformat(<span class="st">"2026-11-23T02:18:30"</span>)</span>
+<span id="cb1-4"><a href="/answers/x07.html#cb1-4" aria-hidden="true" tabindex="-1"></a>recovery_point <span class="op">=</span> datetime.fromisoformat(<span class="st">"2026-11-23T02:17:40"</span>)</span>
+<span id="cb1-5"><a href="/answers/x07.html#cb1-5" aria-hidden="true" tabindex="-1"></a>loss_seconds <span class="op">=</span> <span class="bu">int</span>((failure <span class="op">-</span> recovery_point).total_seconds())</span>
+<span id="cb1-6"><a href="/answers/x07.html#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> loss_seconds <span class="op">==</span> <span class="dv">50</span></span>
+<span id="cb1-7"><a href="/answers/x07.html#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> loss_seconds <span class="op">&lt;=</span> <span class="dv">60</span></span>
+<span id="cb1-8"><a href="/answers/x07.html#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="/answers/x07.html#cb1-9" aria-hidden="true" tabindex="-1"></a>stages <span class="op">=</span> {</span>
+<span id="cb1-10"><a href="/answers/x07.html#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"identity"</span>: ([], <span class="dv">6</span>),</span>
+<span id="cb1-11"><a href="/answers/x07.html#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"network"</span>: ([], <span class="dv">8</span>),</span>
+<span id="cb1-12"><a href="/answers/x07.html#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"database"</span>: ([<span class="st">"identity"</span>, <span class="st">"network"</span>], <span class="dv">42</span>),</span>
+<span id="cb1-13"><a href="/answers/x07.html#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"objects"</span>: ([<span class="st">"identity"</span>], <span class="dv">18</span>),</span>
+<span id="cb1-14"><a href="/answers/x07.html#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"application"</span>: ([<span class="st">"database"</span>, <span class="st">"network"</span>], <span class="dv">12</span>),</span>
+<span id="cb1-15"><a href="/answers/x07.html#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"validation"</span>: ([<span class="st">"application"</span>, <span class="st">"objects"</span>], <span class="dv">15</span>),</span>
+<span id="cb1-16"><a href="/answers/x07.html#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"traffic"</span>: ([<span class="st">"validation"</span>], <span class="dv">5</span>),</span>
+<span id="cb1-17"><a href="/answers/x07.html#cb1-17" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-18"><a href="/answers/x07.html#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="/answers/x07.html#cb1-19" aria-hidden="true" tabindex="-1"></a>finish <span class="op">=</span> {}</span>
+<span id="cb1-20"><a href="/answers/x07.html#cb1-20" aria-hidden="true" tabindex="-1"></a>start <span class="op">=</span> {}</span>
+<span id="cb1-21"><a href="/answers/x07.html#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, (dependencies, duration) <span class="kw">in</span> stages.items():</span>
+<span id="cb1-22"><a href="/answers/x07.html#cb1-22" aria-hidden="true" tabindex="-1"></a>    start[name] <span class="op">=</span> <span class="bu">max</span>((finish[item] <span class="cf">for</span> item <span class="kw">in</span> dependencies), default<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-23"><a href="/answers/x07.html#cb1-23" aria-hidden="true" tabindex="-1"></a>    finish[name] <span class="op">=</span> start[name] <span class="op">+</span> duration</span>
+<span id="cb1-24"><a href="/answers/x07.html#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="/answers/x07.html#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> start <span class="op">==</span> {</span>
+<span id="cb1-26"><a href="/answers/x07.html#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">"identity"</span>: <span class="dv">0</span>,</span>
+<span id="cb1-27"><a href="/answers/x07.html#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">"network"</span>: <span class="dv">0</span>,</span>
+<span id="cb1-28"><a href="/answers/x07.html#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="st">"database"</span>: <span class="dv">8</span>,</span>
+<span id="cb1-29"><a href="/answers/x07.html#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">"objects"</span>: <span class="dv">6</span>,</span>
+<span id="cb1-30"><a href="/answers/x07.html#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">"application"</span>: <span class="dv">50</span>,</span>
+<span id="cb1-31"><a href="/answers/x07.html#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="st">"validation"</span>: <span class="dv">62</span>,</span>
+<span id="cb1-32"><a href="/answers/x07.html#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="st">"traffic"</span>: <span class="dv">77</span>,</span>
+<span id="cb1-33"><a href="/answers/x07.html#cb1-33" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-34"><a href="/answers/x07.html#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> finish[<span class="st">"traffic"</span>] <span class="op">==</span> <span class="dv">82</span></span>
+<span id="cb1-35"><a href="/answers/x07.html#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">sum</span>(duration <span class="cf">for</span> dependencies, duration <span class="kw">in</span> stages.values()) <span class="op">==</span> <span class="dv">106</span></span>
+<span id="cb1-36"><a href="/answers/x07.html#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> finish[<span class="st">"traffic"</span>] <span class="op">&lt;=</span> <span class="dv">90</span></span>
+<span id="cb1-37"><a href="/answers/x07.html#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="/answers/x07.html#cb1-38" aria-hidden="true" tabindex="-1"></a>parents <span class="op">=</span> {<span class="st">"F0"</span>: <span class="va">None</span>, <span class="st">"I1"</span>: <span class="st">"F0"</span>, <span class="st">"I2"</span>: <span class="st">"I1"</span>, <span class="st">"I3"</span>: <span class="st">"I2"</span>}</span>
+<span id="cb1-39"><a href="/answers/x07.html#cb1-39" aria-hidden="true" tabindex="-1"></a>retained <span class="op">=</span> {<span class="st">"F0"</span>, <span class="st">"I2"</span>, <span class="st">"I3"</span>}  <span class="co"># I1 expired</span></span>
+<span id="cb1-40"><a href="/answers/x07.html#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="/answers/x07.html#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> chain_is_closed(candidate):</span>
+<span id="cb1-42"><a href="/answers/x07.html#cb1-42" aria-hidden="true" tabindex="-1"></a>    seen <span class="op">=</span> <span class="bu">set</span>()</span>
+<span id="cb1-43"><a href="/answers/x07.html#cb1-43" aria-hidden="true" tabindex="-1"></a>    current <span class="op">=</span> candidate</span>
+<span id="cb1-44"><a href="/answers/x07.html#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> current <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb1-45"><a href="/answers/x07.html#cb1-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> current <span class="kw">in</span> seen <span class="kw">or</span> current <span class="kw">not</span> <span class="kw">in</span> retained:</span>
+<span id="cb1-46"><a href="/answers/x07.html#cb1-46" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb1-47"><a href="/answers/x07.html#cb1-47" aria-hidden="true" tabindex="-1"></a>        seen.add(current)</span>
+<span id="cb1-48"><a href="/answers/x07.html#cb1-48" aria-hidden="true" tabindex="-1"></a>        current <span class="op">=</span> parents[current]</span>
+<span id="cb1-49"><a href="/answers/x07.html#cb1-49" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb1-50"><a href="/answers/x07.html#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-51"><a href="/answers/x07.html#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> chain_is_closed(<span class="st">"F0"</span>)</span>
+<span id="cb1-52"><a href="/answers/x07.html#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> chain_is_closed(<span class="st">"I3"</span>)</span>
+<span id="cb1-53"><a href="/answers/x07.html#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-54"><a href="/answers/x07.html#cb1-54" aria-hidden="true" tabindex="-1"></a>restored <span class="op">=</span> {<span class="st">"P100"</span>, <span class="st">"P101"</span>}</span>
+<span id="cb1-55"><a href="/answers/x07.html#cb1-55" aria-hidden="true" tabindex="-1"></a>provider <span class="op">=</span> {<span class="st">"P100"</span>, <span class="st">"P101"</span>, <span class="st">"P102"</span>}</span>
+<span id="cb1-56"><a href="/answers/x07.html#cb1-56" aria-hidden="true" tabindex="-1"></a>journal <span class="op">=</span> {<span class="st">"P100"</span>, <span class="st">"P101"</span>, <span class="st">"P102"</span>, <span class="st">"P103"</span>}</span>
+<span id="cb1-57"><a href="/answers/x07.html#cb1-57" aria-hidden="true" tabindex="-1"></a>external_orphans <span class="op">=</span> provider <span class="op">-</span> restored</span>
+<span id="cb1-58"><a href="/answers/x07.html#cb1-58" aria-hidden="true" tabindex="-1"></a>unresolved_intents <span class="op">=</span> journal <span class="op">-</span> provider</span>
+<span id="cb1-59"><a href="/answers/x07.html#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> external_orphans <span class="op">==</span> {<span class="st">"P102"</span>}</span>
+<span id="cb1-60"><a href="/answers/x07.html#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> unresolved_intents <span class="op">==</span> {<span class="st">"P103"</span>}</span>
+<span id="cb1-61"><a href="/answers/x07.html#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-62"><a href="/answers/x07.html#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"PASS: recovery point, critical path, chain closure and reconciliation checked"</span>)</span></code></pre></div>
 <p>A complete answer says exactly which failure was tested, keeps the original authority fenced, stops the RTO clock at a user-relevant validation gate, and distinguishes reconstructing internal state from reconciling irreversible effects. These checks do not record learner mastery.</p>
 </article></div><aside class="toc-side"><nav aria-label="On this page"><p>On this page</p><ol><li class="h2"><a href="#measure-the-recoverable-loss-window">1. Measure the recoverable loss window</a></li><li class="h2"><a href="#find-the-critical-dependency-path">2. Find the critical dependency path</a></li><li class="h2"><a href="#reject-a-broken-incremental-chain">3. Reject a broken incremental chain</a></li><li class="h2"><a href="#reconcile-effects-by-operation-identity">4. Reconcile effects by operation identity</a></li><li class="h2"><a href="#build-a-regional-drill-claim">5. Build a regional drill claim</a></li><li class="h2"><a href="#reproduce-the-recovery-checks">Reproduce the recovery checks</a></li></ol></nav></aside></div></main>
 <footer class="site-footer"><a href="/">SDE Foundations</a><a href="/reference/sources.html">Source register</a><a href="/reference/execution-index.html">Execution index</a></footer>
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

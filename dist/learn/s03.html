@@ -18,10 +18,10 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -44,33 +44,33 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID / revision / date</td>
 <td>S03 · 1.0 · 2026-11-06</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Prerequisites</td>
 <td>F01 invariants and S02 revision identity, transactions, and recovery. Notation bridge below.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Capability developed</td>
 <td>Expose a violating interleaving, choose an enforcement boundary, and separate causality from request validity.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Source-check status</td>
 <td>R05, CMU Fall 2025 lectures 17, 18, 20, and R06, Lamport 1978. Supporting passages inspected 2026-11-06.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Experiment status</td>
 <td>Executed finite Python history and state-machine checks in the companion. No concurrent database or network deployment tested.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Companion</td>
 <td><a href="/answers/s03.html">Hints, worked answers, and reproducible checks</a></td>
 </tr>
@@ -89,7 +89,7 @@ a+b\leq 1,\qquad a,b\in\{0,1\}.
 <p>Assume each transaction reads a committed snapshot taken at its first read, sees its own writes, and stages writes privately until commit. Concurrent writers to the same row cannot both commit, but no rule validates the other rows they read. This is the simplified snapshot-isolation model used for the example.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: right;">Step</th>
 <th>Transaction A</th>
 <th>Transaction B</th>
@@ -97,37 +97,37 @@ a+b\leq 1,\qquad a,b\in\{0,1\}.
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td style="text-align: right;">1</td>
 <td>Read a=0, b=0</td>
 <td></td>
 <td>(0,0)</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: right;">2</td>
 <td></td>
 <td>Read a=0, b=0</td>
 <td>(0,0)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: right;">3</td>
 <td>Stage a=1</td>
 <td></td>
 <td>(0,0)</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: right;">4</td>
 <td>Commit</td>
 <td></td>
 <td>(1,0)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: right;">5</td>
 <td></td>
 <td>Stage b=1 using its snapshot</td>
 <td>(1,0)</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: right;">6</td>
 <td></td>
 <td>Commit</td>
@@ -143,29 +143,29 @@ a+b\leq 1,\qquad a,b\in\{0,1\}.
 <p>For a small, auditable design, create a guard row for every document. Every operation that changes its approval round, selected revision, or acceptance first obtains the same exclusive transaction lock. Keep that lock through commit or abort. After acquiring it, read the current committed state, validate the request, and write the complete decision with its S02 evidence references in the same transaction. Precomputed extraction can happen outside this boundary.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: right;">Step</th>
 <th>A</th>
 <th>B</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td style="text-align: right;">1</td>
 <td>Acquire D17 guard, read free slot</td>
 <td>Request guard, wait</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: right;">2</td>
 <td>Record acceptance and evidence, commit</td>
 <td>Still waiting</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: right;">3</td>
 <td>Release guard</td>
 <td>Acquire guard, read occupied slot</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: right;">4</td>
 <td></td>
 <td>Decline, finish, release guard</td>
@@ -183,7 +183,7 @@ a+b\leq 1,\qquad a,b\in\{0,1\}.
 <col style="width: 25%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Choice</th>
 <th>Useful condition</th>
 <th>Cost to investigate</th>
@@ -191,19 +191,19 @@ a+b\leq 1,\qquad a,b\in\{0,1\}.
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Shared guard held through commit</td>
 <td>Short decisions for one document</td>
 <td>Wait time and long lock holders</td>
 <td>Most latency is waiting on unrelated work inside the transaction</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Conditional token transition</td>
 <td>Invariant fits one token and atomic receipt</td>
 <td>Repeated failed attempts under contention</td>
 <td>Retries dominate useful completions</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Serializable multirow transaction</td>
 <td>Invariant spans changing rows or predicates</td>
 <td>Aborts, retries, implementation semantics</td>
@@ -223,24 +223,24 @@ a+b\leq 1,\qquad a,b\in\{0,1\}.
 <col style="width: 30%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: right;">Authority order</th>
 <th>Received operation</th>
 <th>State/result</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td style="text-align: right;">1</td>
 <td>Reopen D17 after correction</td>
 <td>(8,3,empty)</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: right;">2</td>
 <td>Old approval expecting (7,2) arrives</td>
 <td>Reject stale request, leave state unchanged</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: right;">3</td>
 <td>New approval expecting (8,3)</td>
 <td>Accept if still free, bind evidence to D17/3</td>
@@ -254,44 +254,44 @@ a+b\leq 1,\qquad a,b\in\{0,1\}.
 <p>Use counters starting at zero. Increment for local/send events. On receipt of timestamp t, assign <code>max(local,t)+1</code>. In this constructed trace P is the old requester, Q the administrator, and D the authority.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Event</th>
 <th>Action</th>
 <th style="text-align: right;">Logical clock</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>p1</td>
 <td>P sends old approval to D, delayed</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr>
 <td>p2</td>
 <td>P performs unrelated local work</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>q1</td>
 <td>Q sends reopen to D</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr>
 <td>d1</td>
 <td>D receives q1</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>d2</td>
 <td>D applies reopen</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="even">
+<tr>
 <td>d3</td>
 <td>D receives p1</td>
 <td style="text-align: right;">4</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>d4</td>
 <td>D rejects the old approval</td>
 <td style="text-align: right;">5</td>
@@ -319,34 +319,34 @@ a+b\leq 1,\qquad a,b\in\{0,1\}.
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Basis</th>
 <th>Inspected locator</th>
 <th>Supported use and limit</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>R05, CMU Fall 2025</td>
 <td><a href="https://15445.courses.cs.cmu.edu/fall2025/notes/17-concurrencycontrol.pdf">17, §3 p. 2 and §6 pp. 3–4</a></td>
 <td>Transaction boundary, schedules, conflict graph. External actions fall outside database rollback.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R05, same edition</td>
 <td><a href="https://15445.courses.cs.cmu.edu/fall2025/notes/18-twophaselocking.pdf">18, §§1–3 pp. 1–3</a></td>
 <td>Exclusive locks, 2PL, rigorous retention, deadlock. No engine-specific SQL contract asserted.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R05, same edition</td>
 <td><a href="https://15445.courses.cs.cmu.edu/fall2025/notes/20-multiversioning.pdf">20, §1 pp. 1–2</a></td>
 <td>Versions, snapshot isolation, write skew. The two-bit history is original.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R06, Lamport 1978</td>
 <td><a href="https://lamport.azurewebsites.net/pubs/time-clocks.pdf">Printed pp. 559–561, Partial Ordering, Logical Clocks, Ordering the Events Totally</a></td>
 <td>Formal event model, clock condition, implementation rules, tie breaking, protocol assumptions.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Original design and derivation</td>
 <td>Histories, guard, epoch/receipt contract, clock trace, companion checks</td>
 <td>Constructed inputs and bounded executed models. No empirical throughput or deployed correctness claim.</td>
@@ -365,7 +365,7 @@ a+b\leq 1,\qquad a,b\in\{0,1\}.
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

@@ -18,10 +18,10 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -44,37 +44,37 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID / title</td>
 <td>C03 · Which optimization buys useful capacity?</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Revision / date</td>
 <td>1.0 · 2026-11-13</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Prerequisites</td>
 <td>S01 resource models; S05 queues and offered-load accounting; A04 inference memory/scheduling; B02 useful-outcome economics</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Capability developed</td>
 <td>Select an optimization using workload, deadline and cost constraints, then revise it when the workload changes</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Source-check status</td>
 <td>R16 v1 §§4.1–4.3 and §4.5; R09 chapter 21 resource-capacity discussion inspected</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Experiment status</td>
 <td>Deterministic scheduling and exact cost checks executed; no hardware benchmark or model evaluation</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Companion</td>
 <td><a href="/answers/c03.html">Worked analysis and reproducible checks</a></td>
 </tr>
@@ -91,7 +91,7 @@
 <h2 id="resource-feasibility-before-timing">2. Resource feasibility before timing</h2>
 <p>Reuse A04’s hypothetical device layout: 24 GiB total, 12 GiB weights, 4 GiB other-memory reserve, leaving 8 GiB for KV state. The cache coefficient is 128 KiB per retained position. Each request has a conservative peak cap of 4,096 positions, including prompt and generated positions for both output scenarios. Thus a request needs at most 512 MiB and four active requests need 2 GiB. Queued requests retain their inputs off-device and hold no KV state. Each replica stores its own weights and cache; its memory is not pooled with another replica.</p>
 <p>The feasibility check is local to each device:</p>
-<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GiB</mtext></mrow><mo>+</mo><mn>4</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GiB</mtext></mrow><mo>+</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>4096</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>128</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> KiB</mtext></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>18</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GiB</mtext></mrow><mo>≤</mo><mn>24</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GiB</mtext></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GiB</mtext></mrow><mo>+</mo><mn>4</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GiB</mtext></mrow><mo>+</mo><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mn>4096</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>128</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> KiB</mtext></mrow><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>18</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GiB</mtext></mrow><mo>≤</mo><mn>24</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GiB</mtext></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
 12\text{ GiB}+4\text{ GiB}+4(4096)(128\text{ KiB})=18\text{ GiB}\le24\text{ GiB}.
 </annotation></semantics></math></p>
 <p>The reserve must actually bound workspace, runtime state and metadata. Memory headroom does not establish a latency guarantee. R16’s block-based mapping separates logical KV positions from physical allocations, and its scheduling discussion addresses growth beyond available blocks. These mechanisms motivate measuring allocation and growth; the paper does not supply our timing law.</p>
@@ -99,11 +99,11 @@
 <p>S01’s operation/byte bounds explain what cannot be faster than the available resources permit. Here we additionally assign elapsed service laws so that a trace can be computed. An operation lower bound alone would not justify those durations. R09 chapter 21 cautions that requests differ in resource demand; the same request count need not imply the same capacity requirement.</p>
 <h2 id="the-three-policies-and-their-mechanism">3. The three policies and their mechanism</h2>
 <p>Let b be batch size and d the number of decode rounds after prefill. In the baseline law, prefill takes 8+2b ms and each decode round takes 4+b ms. Prefill emits the first token; a task returns d+1 tokens in this small abstraction. Sequential phase durations add because there is no overlap.</p>
-<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>B</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>8</mn><mo>+</mo><mn>2</mn><mi>b</mi><mo>+</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>B</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>8</mn><mo>+</mo><mn>2</mn><mi>b</mi><mo>+</mo><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
 s_B(b,d)=8+2b+d(4+b).
 </annotation></semantics></math></p>
 <p>P halves only prefill time, holding decoding, output quality and all other costs fixed:</p>
-<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn><mo>+</mo><mi>b</mi><mo>+</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>4</mn><mo>+</mo><mi>b</mi><mo>+</mo><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
 s_P(b,d)=4+b+d(4+b).
 </annotation></semantics></math></p>
 <p>This is a proposed performance effect to validate, not a claim that a particular kernel or cache will provide it. R uses two unchanged replicas. Each processes one batch of four at time zero. B and P use one replica with two batches of four in FIFO order; the second begins when the first finishes. No batch-formation delay occurs because all requests already exist.</p>
@@ -116,7 +116,7 @@ s_P(b,d)=4+b+d(4+b).
 <col style="width: 26%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Starting workload: d=4</th>
 <th style="text-align: right;">B: one baseline replica</th>
 <th style="text-align: right;">P: faster prefill, one replica</th>
@@ -124,43 +124,43 @@ s_P(b,d)=4+b+d(4+b).
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Batch service time</td>
 <td style="text-align: right;">48 ms</td>
 <td style="text-align: right;">40 ms</td>
 <td style="text-align: right;">48 ms</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Task completion times</td>
 <td style="text-align: right;">48×4, 96×4 ms</td>
 <td style="text-align: right;">40×4, 80×4 ms</td>
 <td style="text-align: right;">48×8 ms</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Timely correct tasks / offered</td>
 <td style="text-align: right;">4/8</td>
 <td style="text-align: right;">8/8</td>
 <td style="text-align: right;">8/8</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Mean serving response</td>
 <td style="text-align: right;">72 ms</td>
 <td style="text-align: right;">60 ms</td>
 <td style="text-align: right;">48 ms</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Last completion</td>
 <td style="text-align: right;">96 ms</td>
 <td style="text-align: right;">80 ms</td>
 <td style="text-align: right;">48 ms</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Total busy replica-time</td>
 <td style="text-align: right;">96 ms</td>
 <td style="text-align: right;">80 ms</td>
 <td style="text-align: right;">96 ms</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Purchased replica-time</td>
 <td style="text-align: right;">200 ms</td>
 <td style="text-align: right;">200 ms</td>
@@ -181,7 +181,7 @@ C=200k+5N,
 <p>Now require d=8 decode rounds, retaining eight arrivals, the 90 ms deadline, the same 4,096-position cap and the same per-round law. Longer complete outputs are required by the changed workload; prompt processing is unchanged. This is a controlled sensitivity case, not an assertion that real decoding time is independent of growing sequence length.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Longer output: d=8</th>
 <th style="text-align: right;">B</th>
 <th style="text-align: right;">P</th>
@@ -189,31 +189,31 @@ C=200k+5N,
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Batch duration</td>
 <td style="text-align: right;">80 ms</td>
 <td style="text-align: right;">72 ms</td>
 <td style="text-align: right;">80 ms</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Completions</td>
 <td style="text-align: right;">80×4, 160×4</td>
 <td style="text-align: right;">72×4, 144×4</td>
 <td style="text-align: right;">80×8</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Timely correct / offered</td>
 <td style="text-align: right;">4/8</td>
 <td style="text-align: right;">4/8</td>
 <td style="text-align: right;">8/8</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Mean response</td>
 <td style="text-align: right;">120 ms</td>
 <td style="text-align: right;">108 ms</td>
 <td style="text-align: right;">80 ms</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Modeled cost / useful task</td>
 <td style="text-align: right;">60 U</td>
 <td style="text-align: right;">60 U</td>
@@ -245,24 +245,24 @@ C=200k+5N,
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Basis</th>
 <th>Verified locator, inspected 2026-11-13</th>
 <th>Scope</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>R16 Kwon et al., 2023</td>
 <td><a href="https://arxiv.org/pdf/2309.06180v1">arXiv v1 paper</a>, §§4.1–4.3 pp. 5–6; §4.5 p. 8</td>
 <td>Block allocation/mapping and growth-related scheduling constraints; no paper speedup or current implementation default adopted</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R09 Google SRE, 2016</td>
 <td><a href="https://sre.google/sre-book/handling-overload/">Chapter 21</a>, The Pitfalls of Queries per Second</td>
 <td>Resource-dependent request cost; practitioner guidance rather than this fixture’s service law</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Original conditional model</td>
 <td>Equations, schedules, billing window, sensitivity and companion code</td>
 <td>All numerical inputs invented; checks execute arithmetic and policy traces, not hardware performance</td>
@@ -281,7 +281,7 @@ C=200k+5N,
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

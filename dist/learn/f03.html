@@ -18,10 +18,10 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -44,37 +44,37 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID and revision</td>
 <td>F03 · 1.1</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Date</td>
 <td>2026-11-03</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Prerequisite</td>
 <td>F02, especially conditional proportions and the cost of errors</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Capability</td>
 <td>Design a comparison, identify which claim it supports, and decide what evidence would justify rollout</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Source check</td>
 <td>Microsoft Research R03 and the R13 Python edition’s Chapter 5 author lab. Passage locators appear at the end.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Experiment status</td>
 <td>Constructed data and executed arithmetic. The live study is a proposed design.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Companion</td>
 <td><a href="/answers/f03.html">Hints and worked answers</a></td>
 </tr>
@@ -84,24 +84,24 @@
 <p>A purchasing team is comparing two pipelines that extract invoice evidence for an approver. A handles today’s workflow. B adds a retrieval step and attaches supporting passages. Imagine the team introduced B in the exceptions queue first. A dashboard then compared their success rates. Every number in this lesson is a teaching input.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Document type</th>
 <th style="text-align: right;">A, correct / eligible</th>
 <th style="text-align: right;">B, correct / eligible</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Routine</td>
 <td style="text-align: right;">72 / 80 = 90%</td>
 <td style="text-align: right;">19 / 20 = 95%</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Exception</td>
 <td style="text-align: right;">12 / 20 = 60%</td>
 <td style="text-align: right;">52 / 80 = 65%</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>All</td>
 <td style="text-align: right;">84 / 100 = 84%</td>
 <td style="text-align: right;">71 / 100 = 71%</td>
@@ -131,41 +131,41 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Design choice</th>
 <th>Proposed specification for the fictional teams</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Effect of interest</td>
 <td>Difference in the mean participating team’s fraction of eligible cases correctly resolved within two business days under assignment to B versus A. Each team gets equal weight.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Assignment</td>
 <td>Use stable team IDs. Form pairs of teams using baseline volume, exception share, and historical success rates. Randomly assign one team in each pair to B and its partner to A.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Exposure and unit</td>
 <td>A team and its dedicated reviewer queue stay in one arm throughout. The case is the measurement unit. The team is the assignment unit. Shared reviewers or queues require regrouping before launch.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Duration and size</td>
 <td>Candidate window of four working weeks plus two business days for final outcomes. Before launch, use historical team-level variability to plan enough independent pairs for a meaningful gain. Freeze the required team count and duration. If the size is infeasible, call the study a pilot.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Outcomes</td>
 <td>Primary as defined above. Secondary measures include active review time per eligible case, cost per verified success, and the distribution of resolution times. Guardrails include severe errors and missing telemetry.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Exclusions and missing data</td>
 <td>Apply the same intake rules to both arms. Retain crossovers, retries, failures, and unverified cases in their assigned arm. Flag missing adjudication separately and show sensitivity to its assumed outcome.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Analysis</td>
 <td>For each pair subtract A’s team success rate from B’s. Average those differences. Display pair-level data and a 95% interval accounting for pairing, plus counts for each arm. Prespecify routine/exception and new/existing supplier summaries.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Decision and stop</td>
 <td>One efficacy analysis after outcomes mature. Example gate agreed in advance: lower interval bound above +2 points, cost within budget, and acceptable severe-error rate. Define actual budget and severity limits with owners before launch. Pause exposure immediately for a severe unauthorized recommendation or broken assignment logging.</td>
 </tr>
@@ -199,29 +199,29 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Basis</th>
 <th>Inspected passage</th>
 <th>How this pack uses it</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>R03 · Machmouchi, Gupta, Zhang and Fabijan, Microsoft Research (2020)</td>
 <td>“Formulate your Hypothesis and Success Metrics,” “Choose the Appropriate Unit of Randomization,” “Set Up Counterfactual Logging,” and “Review Engineering Design Choices to Avoid Bias.” <a href="https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/">Primary article</a></td>
 <td>Practitioner guidance on units, guardrails, consistent exposure definitions, and shared infrastructure. The proposed invoice study is an application of these ideas.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>R13 · James, Witten, Hastie, Tibshirani and Taylor, ISL with Python (2023)</td>
 <td>Chapter 5 author lab, “The Validation Set Approach,” alternative split, and “The Bootstrap,” function <code>boot_SE</code>. <a href="https://github.com/intro-stat-learning/ISLP_labs/blob/stable/Ch05-resample-lab.ipynb">Author notebook</a></td>
 <td>Holdout variability and resampling with replacement. The paired supplier resampling design is our adaptation to related documents.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>R24 · NIST/SEMATECH e-Handbook</td>
 <td><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm">§1.3.5.2, Confidence Limits for the Mean</a>, definition and interpretation, inspected 2026-11-04</td>
 <td>Mean-interval formula. Pair-level application and randomization enumeration are explicitly qualified original analysis.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Original examples and study design</td>
 <td>Tables, arithmetic, interval scenario, protocol, and solutions in this pack</td>
 <td>All counts, thresholds, and costs are hypothetical. The companion contains the executed checks.</td>
@@ -240,7 +240,7 @@
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>

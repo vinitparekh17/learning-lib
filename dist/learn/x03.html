@@ -18,10 +18,10 @@
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>SDE Foundations</strong><small>Private learning library</small></span></a>
 <nav aria-label="Main navigation">
 <div class="sidebar-label">Learn</div><a class="nav-link " href="/"><span class="ico home" aria-hidden="true"></span>Overview</a><a class="nav-link " href="/paths.html"><span class="ico route" aria-hidden="true"></span>Study paths</a><a class="nav-link active" href="/topics.html" aria-current="page"><span class="ico grid" aria-hidden="true"></span>Browse topics</a><a class="nav-link " href="/reference/extensions.html"><span class="ico books" aria-hidden="true"></span>Extensions</a><a class="nav-link " href="/progress.html"><span class="ico progress" aria-hidden="true"></span>My progress</a>
-<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
+<div class="sidebar-label reference-nav">Library</div><a class="nav-link " href="/concepts.html"><span class="ico grid" aria-hidden="true"></span>Concept index</a><a class="nav-link " href="/reference.html"><span class="ico books" aria-hidden="true"></span>Reference</a><a class="nav-link " href="/reference/sources.html"><span class="ico source" aria-hidden="true"></span>Source register</a>
 </nav>
 <a class="side-progress" href="/progress.html">
-<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 28</strong></span>
+<span class="side-progress-label"><span>Your study progress</span><strong data-side-count>0 / 33</strong></span>
 <span class="meter"><span data-meter></span></span>
 <span class="side-progress-note">Modules with a recorded level</span>
 </a>
@@ -44,29 +44,29 @@
 <col style="width: 50%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>ID / revision / date</td>
 <td>X03 · 1.0 · 20 November 2026</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Prerequisites</td>
 <td>F01 invariants, F02 base rates and S02 state identity</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Capability developed</td>
 <td>Decide when a one-sided probabilistic membership filter saves expensive negative work without turning incomplete state into false certainty.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Evidence</td>
 <td>XR05 and XR06. Primary passages and scope below.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Experiment</td>
 <td>Deterministic sizing, load and stale-snapshot checks in the <a href="/answers/x03.html">worked companion</a>.</td>
 </tr>
@@ -82,19 +82,19 @@
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Filter answer</th>
 <th>What follows</th>
 <th>Safe action</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>At least one tested bit is 0</td>
 <td>The identifier was not inserted</td>
 <td>Skip the expensive lookup, provided the filter belongs to the same complete snapshot</td>
 </tr>
-<tr class="even">
+<tr>
 <td>All tested bits are 1</td>
 <td>The identifier may have been inserted</td>
 <td>Check the authoritative index or store</td>
@@ -111,7 +111,7 @@
 <li>For a query, compute the same positions. Any zero means definitely absent under the snapshot premises. All ones mean maybe present.</li>
 </ol>
 <p>With uniform independent positions, the approximate false-positive probability is</p>
-<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≈</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>k</mi><mi>n</mi><mi>/</mi><mi>m</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≈</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>k</mi><mi>n</mi><mi>/</mi><mi>m</mi></mrow></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
 p \approx (1-e^{-kn/m})^k.
 </annotation></semantics></math></p>
 <p>For a fixed number of bits per inserted key, <code>b = m/n</code>, the useful integer probe count is near <code>b ln 2</code>. Adding probes beyond that point sets too many bits and can make the filter worse. Bloom derives the corresponding occupancy and false-acceptance relationship in equations 16–17 and identifies the minimum-space point where half the field remains zero. <a href="https://courses.cs.washington.edu/courses/csep521/21wi/readings/bloom_cacm.pdf">Bloom 1970, printed pp. 425–426</a></p>
@@ -121,7 +121,7 @@ p \approx (1-e^{-kn/m})^k.
 <p>If 3,000,000 definitely absent identifiers are queried each day, the filter sends about 24,581 of them to the authoritative lookup and rejects about 2,975,419. At an invented 2 ms of service time per slow lookup, that avoids about 5,951 service-seconds per day. These figures are deterministic teaching inputs, not a capacity claim about object storage or vector databases.</p>
 <p>Moving from 10 to 12 bits per key uses another 0.25 MB. With 8 probes, the modeled false-positive probability falls to about 0.314%, so the same negative workload sends about 9,427 lookups through. The extra memory prevents roughly 15,154 additional slow lookups. Whether that is worthwhile depends on the measured latency, I/O, cache churn and memory opportunity cost. Optimize the whole path rather than the false-positive rate alone.</p>
 <p>The expected useful saving for negative queries can be sketched as</p>
-<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mrow><mi>n</mi><mi>e</mi><mi>g</mi><mi>a</mi><mi>t</mi><mi>i</mi><mi>v</mi><mi>e</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>c</mi><mrow><mi>s</mi><mi>l</mi><mi>o</mi><mi>w</mi></mrow></msub><mo>−</mo><msub><mi>q</mi><mrow><mi>a</mi><mi>l</mi><mi>l</mi></mrow></msub><msub><mi>c</mi><mrow><mi>p</mi><mi>r</mi><mi>o</mi><mi>b</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>c</mi><mrow><mi>m</mi><mi>e</mi><mi>m</mi><mi>o</mi><mi>r</mi><mi>y</mi></mrow></msub><mo>−</mo><msub><mi>c</mi><mrow><mi>b</mi><mi>u</mi><mi>i</mi><mi>l</mi><mi>d</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p class="math-scroll" tabindex="0" role="region" aria-label="Equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mrow><mi>n</mi><mi>e</mi><mi>g</mi><mi>a</mi><mi>t</mi><mi>i</mi><mi>v</mi><mi>e</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>c</mi><mrow><mi>s</mi><mi>l</mi><mi>o</mi><mi>w</mi></mrow></msub><mo>−</mo><msub><mi>q</mi><mrow><mi>a</mi><mi>l</mi><mi>l</mi></mrow></msub><msub><mi>c</mi><mrow><mi>p</mi><mi>r</mi><mi>o</mi><mi>b</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>c</mi><mrow><mi>m</mi><mi>e</mi><mi>m</mi><mi>o</mi><mi>r</mi><mi>y</mi></mrow></msub><mo>−</mo><msub><mi>c</mi><mrow><mi>b</mi><mi>u</mi><mi>i</mi><mi>l</mi><mi>d</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
 q_{negative}(1-p)c_{slow} - q_{all}c_{probe} - c_{memory} - c_{build}.
 </annotation></semantics></math></p>
 <p>Use distributions for the real decision. One disk miss, remote request or GPU-side retrieval stage can have a heavy-tailed cost that an average hides.</p>
@@ -156,19 +156,19 @@ q_{negative}(1-p)c_{slow} - q_{all}c_{probe} - c_{memory} - c_{build}.
 <col style="width: 33%">
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Source</th>
 <th>Inspected locator</th>
 <th>Application boundary</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>XR05 · Burton H. Bloom</td>
 <td><a href="https://courses.cs.washington.edu/courses/csep521/21wi/readings/bloom_cacm.pdf">Space/Time Trade-offs in Hash Coding with Allowable Errors</a>, printed pp. 422–423 and 425–426, equations 16–17 and Table I</td>
 <td>Defines the one-sided membership mechanism and modeled trade-off. Independence and uniformity are analytical assumptions; system freshness is outside the paper.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>XR06 · Chang et al., Google</td>
 <td><a href="https://research.google.com/archive/bigtable-osdi06.pdf">Bigtable: A Distributed Storage System for Structured Data</a>, §6 “Bloom filters,” proceedings p. 211 / PDF printed p. 7</td>
 <td>Documents a deployed storage decision and qualitative outcome. It does not provide a universal bits-per-key setting or measured percentage reduction.</td>
@@ -182,7 +182,7 @@ q_{negative}(1-p)c_{slow} - q_{all}c_{probe} - c_{memory} - c_{build}.
 </div>
 <dialog id="search-dialog" aria-labelledby="search-name">
 <div class="search-head"><span class="ico search" aria-hidden="true"></span><label id="search-name" class="sr-only" for="search-input">Search library</label><input id="search-input" type="search" placeholder="Search titles, concepts, or source IDs…" autocomplete="off"><button type="button" class="close-search" aria-label="Close search">×</button></div>
-<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Lessons and reference</option><option value="modules">Lessons only</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
+<div class="search-filter"><label for="search-scope">Search in</label><select id="search-scope"><option value="library">Library</option><option value="modules">Lessons only</option><option value="concepts">Concepts</option><option value="references">Reference and sources</option><option value="answers">Worked answers</option></select></div>
 <div class="search-output" aria-live="polite"><p>Try <strong>invariants</strong>, <strong>tail latency</strong>, or a source ID like <strong>R07</strong>.</p></div>
 </dialog>
 </body>
